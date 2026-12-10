@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2f6fed"/>
-  <path d="M14 24h24v16H14zM38 29h8l4 5v6H38z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
-  <circle cx="22" cy="43" r="4" fill="#fff"/>
-  <circle cx="44" cy="43" r="4" fill="#fff"/>
+  <defs>
+    <linearGradient id="gcGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d078"/>
+      <stop offset="50%" stop-color="#d49b35"/>
+      <stop offset="100%" stop-color="#9e6b16"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#gcGold)"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff" letter-spacing="-1">GC</text>
 </svg>
