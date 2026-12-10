@@ -1,0 +1,21 @@
+:root { --navy:#10253f; --navy-2:#173657; --blue:#2667ff; --bg:#f4f7fb; }
+body { background:var(--bg); color:#172033; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+.app-shell { min-height:100vh; display:flex; }
+.sidebar { width:245px; position:fixed; inset:0 auto 0 0; background:var(--navy); color:#fff; padding:22px 14px; z-index:1040; transition:transform .25s ease; }
+.brand { display:flex; align-items:center; gap:12px; color:#fff; font-size:1.25rem; font-weight:700; text-decoration:none; padding:0 10px 28px; }
+.brand-mark { width:38px; height:38px; display:grid; place-items:center; background:var(--blue); border-radius:10px; }
+.sidebar-label { padding:0 12px 10px; color:#8196ad; font-size:.68rem; letter-spacing:.12em; font-weight:700; }
+.sidebar .nav-link { color:#b9c6d5; display:flex; align-items:center; gap:12px; padding:11px 13px; border-radius:8px; margin-bottom:3px; }
+.sidebar .nav-link:hover,.sidebar .nav-link.active { color:#fff; background:var(--navy-2); }
+.sidebar .nav-link.active { box-shadow:inset 3px 0 var(--blue); }
+.main-area { margin-left:245px; width:calc(100% - 245px); min-height:100vh; display:flex; flex-direction:column; }
+.topbar { height:68px; display:flex; align-items:center; padding:0 28px; background:#fff; border-bottom:1px solid #e6ebf2; }
+.content { padding:28px; flex:1; }
+.card { border-radius:12px; }
+.stat-card { position:relative; overflow:hidden; }
+.stat-icon { width:44px; height:44px; display:grid; place-items:center; border-radius:10px; background:#eaf0ff; color:var(--blue); font-size:1.25rem; }
+.table thead th { color:#667085; font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; border-bottom-width:1px; }
+.table td { font-size:.9rem; }
+.btn-primary { background:var(--blue); border-color:var(--blue); }
+@media (max-width:991.98px) { .sidebar { transform:translateX(-100%); } .sidebar.show { transform:translateX(0); } .main-area { margin-left:0; width:100%; } .content { padding:20px 14px; } }
+@media print { .sidebar,.topbar,footer,.no-print,.btn { display:none!important; } .main-area { margin:0; width:100%; } .content { padding:0; } body { background:#fff; } .card { box-shadow:none!important; border:1px solid #ddd!important; } }

@@ -1,0 +1,10 @@
+{
+  "description": "Manage fleet vehicles, drivers, trips, fuel, maintenance, deliveries, expenses, and reports in one dashboard for transport teams.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
