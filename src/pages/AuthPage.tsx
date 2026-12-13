@@ -96,175 +96,219 @@ export function AuthPage({
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-white">
-      <section className="hidden lg:flex flex-col justify-between p-12 bg-[#0f1e36] text-white">
-        <div className="flex items-center gap-3">
-          <img src="/gc-logo.jpg" alt="Golden Choice" className="h-10 rounded-lg bg-white px-2 py-1 object-contain" />
-          <div>
-            <div className="font-bold text-lg tracking-tight">FleetCore</div>
-            <div className="text-xs text-slate-400">Golden Choice Operations</div>
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#F5F3EF] text-[#1A1C20]" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+      <aside className="hidden lg:flex lg:col-span-7 relative bg-[#121316] text-white overflow-hidden flex-col justify-between p-12">
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(180deg, rgba(18,19,22,0.72) 0%, rgba(18,19,22,0.55) 45%, rgba(18,19,22,0.96) 100%)' }}
+        />
+
+        <div className="relative z-10 flex items-center justify-between border-b border-white/20 pb-6">
+          <div className="flex items-center gap-4">
+            <img src="/gc-logo.jpg" alt="Golden Choice Logo" className="h-12 w-auto rounded-lg bg-white px-2 py-1 object-contain flex-shrink-0" />
+            <div>
+              <p className="italic font-bold text-2xl tracking-tight text-[#F5C451] leading-none uppercase" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>
+                Golden Choice
+              </p>
+              <p className="text-xs tracking-widest uppercase text-white/90 mt-1">
+                Saver&apos;s Trade and General Merchandise Corporation
+              </p>
+            </div>
           </div>
         </div>
-        <div className="max-w-md space-y-4">
-          <span className="text-xs font-semibold tracking-widest uppercase text-blue-400">Logistics Control Center</span>
-          <h1 className="text-4xl font-bold leading-tight">Every vehicle. Every route. One view.</h1>
-          <p className="text-slate-300 text-sm leading-relaxed">
-            Manage fleet dispatch, driver compliance, fuel efficiency, preventive maintenance, and delivery performance from one unified workspace.
+
+        <div className="relative z-10 space-y-8 max-w-2xl">
+          <div>
+            <h2 className="text-4xl xl:text-5xl font-bold leading-tight text-white" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>
+              Centralized fleet control for Philippine logistics.
+            </h2>
+            <p className="text-base text-white/85 mt-4 leading-relaxed max-w-xl">
+              Monitor active vehicles, driver assignments, trip dispatches, fuel consumption, and preventive maintenance from one unified platform.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-6 pt-6 border-t border-white/20">
+            <div className="bg-[#1C1E24]/85 border border-white/15 rounded-lg p-5">
+              <p className="font-semibold text-sm text-[#F5C451] mb-1.5">Role-Based Access Control</p>
+              <p className="text-xs text-white/80 leading-relaxed">Admin and Staff permissions for dispatch and fleet operations.</p>
+            </div>
+            <div className="bg-[#1C1E24]/85 border border-white/15 rounded-lg p-5">
+              <p className="font-semibold text-sm text-[#F5C451] mb-1.5">Live Dispatch &amp; Telemetry</p>
+              <p className="text-xs text-white/80 leading-relaxed">Real-time trip status, maintenance alerts, and delivery tracking.</p>
+            </div>
+          </div>
+
+          <p className="text-xs tracking-wide uppercase text-white/75">
+            FleetCore PH · Enterprise Fleet Management System
           </p>
         </div>
-        <p className="text-xs text-slate-500">© 2025 Golden Choice · FleetCore Operations</p>
-      </section>
+      </aside>
 
-      <section className="flex items-center justify-center p-6 sm:p-10 bg-slate-50">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-7 space-y-5">
-          {(authMode === 'signin' || authMode === 'signup') && (
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
-              <button
-                type="button"
-                onClick={() => { setAuthError(''); setAuthMode('signin'); }}
-                className={`py-2 text-sm font-semibold rounded-lg transition ${authMode === 'signin' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'}`}
-              >
-                Log In
-              </button>
-              <button
-                type="button"
-                onClick={() => { setAuthError(''); setAuthMode('signup'); }}
-                className={`py-2 text-sm font-semibold rounded-lg transition ${authMode === 'signup' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'}`}
-              >
-                Sign Up
-              </button>
-            </div>
-          )}
+      <main className="lg:col-span-5 flex flex-col items-center justify-center p-6 sm:p-10 bg-[#F5F3EF]">
+        <div className="w-full max-w-md space-y-6">
+          <div className="flex lg:hidden flex-col items-center text-center mb-2">
+            <img src="/gc-logo.jpg" alt="Golden Choice Logo" className="h-12 w-auto rounded-lg object-contain" />
+          </div>
 
-          {authMode === 'signin' && (
-            <form onSubmit={handleSignIn} className="space-y-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">Welcome back</p>
-                <h2 className="text-2xl font-bold text-slate-900">Sign in to FleetCore</h2>
-              </div>
-              <label className="block space-y-1.5 text-sm font-medium text-slate-700">
-                <span>Email Address</span>
-                <input name="email" type="email" required autoFocus placeholder="alex@goldenchoice.ph" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </label>
-              <label className="block space-y-1.5 text-sm font-medium text-slate-700">
-                <span>Password</span>
-                <div className="relative">
-                  <input type={showPassword ? 'text' : 'password'} required placeholder="Password" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-xs text-slate-500 hover:text-slate-800">
-                    {showPassword ? 'Hide' : 'Show'}
-                  </button>
-                </div>
-              </label>
-              <div className="flex justify-end">
-                <button type="button" onClick={() => { setResetSent(false); setAuthError(''); setAuthMode('forgot'); }} className="text-xs font-semibold text-blue-600 hover:underline">
-                  Forgot password?
+          <div>
+            <h1 className="text-3xl font-bold text-[#1A1C20]" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>
+              {authMode === 'signin'
+                ? 'Sign in to your account'
+                : authMode === 'signup'
+                  ? 'Create an account'
+                  : authMode === 'verify'
+                    ? 'Confirm your email'
+                    : 'Reset Password'}
+            </h1>
+            <p className="text-sm text-[#5B606B] mt-1.5">
+              {authMode === 'signin'
+                ? 'Enter your work email and password to continue.'
+                : authMode === 'signup'
+                  ? 'Fill in your details to register your Golden Choice account.'
+                  : authMode === 'verify'
+                    ? 'Enter the 6-digit verification code sent to your email.'
+                    : 'Enter your work email to receive a password reset link.'}
+            </p>
+          </div>
+
+          <section className="bg-white border border-[#DFDBD2] rounded-xl p-7 shadow-sm space-y-5">
+            {(authMode === 'signin' || authMode === 'signup') && (
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F5F3EF] rounded-lg">
+                <button
+                  type="button"
+                  onClick={() => { setAuthError(''); setAuthMode('signin'); }}
+                  className={`py-2 text-xs font-semibold rounded-md transition cursor-pointer ${authMode === 'signin' ? 'bg-[#121316] text-white' : 'text-[#5B606B]'}`}
+                >
+                  Log In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setAuthError(''); setAuthMode('signup'); }}
+                  className={`py-2 text-xs font-semibold rounded-md transition cursor-pointer ${authMode === 'signup' ? 'bg-[#121316] text-white' : 'text-[#5B606B]'}`}
+                >
+                  Sign Up
                 </button>
               </div>
-              <button className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer">
-                Sign in
-              </button>
-            </form>
-          )}
+            )}
 
-          {authMode === 'signup' && (
-            <form onSubmit={handleSignUp} className="space-y-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">Get started</p>
-                <h2 className="text-2xl font-bold text-slate-900">Create your account</h2>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <label className="block text-xs font-medium text-slate-700">
-                  First Name <span className="text-rose-600">*</span>
-                  <input name="firstName" required placeholder="Alex" className="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-                </label>
-                <label className="block text-xs font-medium text-slate-700">
-                  Middle Name
-                  <input name="middleName" placeholder="Optional" className="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-                </label>
-              </div>
-              <div className="grid grid-cols-3 gap-2.5">
-                <label className="col-span-2 block text-xs font-medium text-slate-700">
-                  Last Name <span className="text-rose-600">*</span>
-                  <input name="lastName" required placeholder="Santos" className="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-                </label>
-                <label className="block text-xs font-medium text-slate-700">
-                  Ext.
-                  <input name="extension" placeholder="Jr., III" className="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-                </label>
-              </div>
-              <label className="block text-xs font-medium text-slate-700">
-                Email <span className="text-rose-600">*</span>
-                <input name="email" type="email" required placeholder="alex@gmail.com" className="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-              </label>
-              <label className="block text-xs font-medium text-slate-700">
-                Password <span className="text-rose-600">*</span>
-                <div className="relative mt-1">
-                  <input type={showPassword ? 'text' : 'password'} required value={signupPassword} onChange={(e) => { setSignupPassword(e.target.value); setAuthError(''); }} placeholder="8+ chars, A-Z, a-z, 0-9, symbol" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm pr-12" />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2 text-xs text-slate-500">
-                    {showPassword ? 'Hide' : 'Show'}
-                  </button>
+            {authMode === 'signin' && (
+              <form onSubmit={handleSignIn} className="space-y-4">
+                <div>
+                  <label className="block font-semibold text-xs uppercase tracking-wider text-[#1A1C20] mb-1.5">
+                    Email Address <span className="text-[#C93B3B]">*</span>
+                  </label>
+                  <input name="email" type="email" required autoFocus placeholder="carlos.mendoza@fleetcore.ph" className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm text-[#1A1C20] focus:outline-none focus:border-[#D99B26]" />
                 </div>
-              </label>
-              {signupPassword.length > 0 && !strongPasswordRegex.test(signupPassword) && (
-                <p className="text-xs text-amber-600 font-medium">Use 8+ characters with uppercase, lowercase, number, and symbol.</p>
-              )}
-              <label className="block text-xs font-medium text-slate-700">
-                Confirm Password <span className="text-rose-600">*</span>
-                <div className="relative mt-1">
-                  <input type={showConfirm ? 'text' : 'password'} required value={signupConfirm} onChange={(e) => { setSignupConfirm(e.target.value); setAuthError(''); }} placeholder="Re-enter password" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm pr-12" />
-                  <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-2 text-xs text-slate-500">
-                    {showConfirm ? 'Hide' : 'Show'}
-                  </button>
+                <div>
+                  <label className="block font-semibold text-xs uppercase tracking-wider text-[#1A1C20] mb-1.5">
+                    Password <span className="text-[#C93B3B]">*</span>
+                  </label>
+                  <div className="relative">
+                    <input type={showPassword ? 'text' : 'password'} required placeholder="Enter your password" className="w-full px-3.5 py-2.5 pr-12 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm text-[#1A1C20] focus:outline-none focus:border-[#D99B26]" />
+                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-xs font-medium text-[#5B606B] hover:text-[#1A1C20]">
+                      {showPassword ? 'Hide' : 'Show'}
+                    </button>
+                  </div>
+                  <div className="flex justify-end mt-2">
+                    <button type="button" onClick={() => { setResetSent(false); setAuthError(''); setAuthMode('forgot'); }} className="font-semibold text-xs text-[#1A1C20] hover:text-[#D99B26] underline cursor-pointer">
+                      Forgot password?
+                    </button>
+                  </div>
                 </div>
-              </label>
-              {signupConfirm.length > 0 && (
-                <p className={`text-xs font-semibold ${signupPassword === signupConfirm ? 'text-emerald-600' : 'text-rose-600'}`}>
-                  {signupPassword === signupConfirm ? 'Passwords match.' : 'Passwords do not match.'}
-                </p>
-              )}
-              {authError && <p className="text-xs text-rose-600 font-semibold">{authError}</p>}
-              <button className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer">
-                Create account
-              </button>
-            </form>
-          )}
+                <button className="w-full py-3 px-4 rounded-lg bg-[#121316] text-white hover:bg-[#D99B26] hover:text-[#121316] font-semibold text-sm transition-colors cursor-pointer">
+                  Sign In
+                </button>
+              </form>
+            )}
 
-          {authMode === 'verify' && pendingUser && (
-            <form onSubmit={handleVerify} className="space-y-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">Email confirmation</p>
-                <h2 className="text-2xl font-bold text-slate-900">Confirm your email</h2>
-              </div>
-              <p className="text-sm text-slate-600 bg-blue-50 border border-blue-200 rounded-xl p-3">
-                We sent a 6-digit code to <strong>{pendingUser.email}</strong>. Enter it below to activate your account.
-              </p>
-              <input required autoFocus maxLength={6} value={verifyCode} onChange={(e) => { setVerifyCode(e.target.value); setAuthError(''); }} placeholder="6-digit code" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-              {authError && <p className="text-xs text-rose-600 font-semibold">{authError}</p>}
-              <button className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm cursor-pointer">Verify &amp; continue</button>
-              <button type="button" onClick={() => setAuthMode('signup')} className="w-full py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 cursor-pointer">Back to Sign Up</button>
-            </form>
-          )}
+            {authMode === 'signup' && (
+              <form onSubmit={handleSignUp} className="space-y-3">
+                <div className="grid grid-cols-2 gap-2.5">
+                  <label className="block text-xs font-semibold text-[#1A1C20]">
+                    First Name <span className="text-[#C93B3B]">*</span>
+                    <input name="firstName" required placeholder="Alex" className="mt-1 w-full px-3 py-2 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm font-normal" />
+                  </label>
+                  <label className="block text-xs font-semibold text-[#1A1C20]">
+                    Middle Name
+                    <input name="middleName" placeholder="Optional" className="mt-1 w-full px-3 py-2 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm font-normal" />
+                  </label>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  <label className="col-span-2 block text-xs font-semibold text-[#1A1C20]">
+                    Last Name <span className="text-[#C93B3B]">*</span>
+                    <input name="lastName" required placeholder="Santos" className="mt-1 w-full px-3 py-2 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm font-normal" />
+                  </label>
+                  <label className="block text-xs font-semibold text-[#1A1C20]">
+                    Ext.
+                    <input name="extension" placeholder="Jr., III" className="mt-1 w-full px-3 py-2 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm font-normal" />
+                  </label>
+                </div>
+                <label className="block text-xs font-semibold text-[#1A1C20]">
+                  Email <span className="text-[#C93B3B]">*</span>
+                  <input name="email" type="email" required placeholder="alex@gmail.com" className="mt-1 w-full px-3 py-2 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm font-normal" />
+                </label>
+                <label className="block text-xs font-semibold text-[#1A1C20]">
+                  Password <span className="text-[#C93B3B]">*</span>
+                  <div className="relative mt-1">
+                    <input type={showPassword ? 'text' : 'password'} required value={signupPassword} onChange={(e) => { setSignupPassword(e.target.value); setAuthError(''); }} placeholder="8+ chars, A-Z, a-z, 0-9, symbol" className="w-full px-3 py-2 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm font-normal pr-12" />
+                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2 text-xs text-[#5B606B]">
+                      {showPassword ? 'Hide' : 'Show'}
+                    </button>
+                  </div>
+                </label>
+                {signupPassword.length > 0 && !strongPasswordRegex.test(signupPassword) && (
+                  <p className="text-xs text-[#D99B26] font-medium">Use 8+ characters with uppercase, lowercase, number, and symbol.</p>
+                )}
+                <label className="block text-xs font-semibold text-[#1A1C20]">
+                  Confirm Password <span className="text-[#C93B3B]">*</span>
+                  <div className="relative mt-1">
+                    <input type={showConfirm ? 'text' : 'password'} required value={signupConfirm} onChange={(e) => { setSignupConfirm(e.target.value); setAuthError(''); }} placeholder="Re-enter password" className="w-full px-3 py-2 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm font-normal pr-12" />
+                    <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-2 text-xs text-[#5B606B]">
+                      {showConfirm ? 'Hide' : 'Show'}
+                    </button>
+                  </div>
+                </label>
+                {signupConfirm.length > 0 && (
+                  <p className={`text-xs font-semibold ${signupPassword === signupConfirm ? 'text-emerald-700' : 'text-[#C93B3B]'}`}>
+                    {signupPassword === signupConfirm ? 'Passwords match.' : 'Passwords do not match.'}
+                  </p>
+                )}
+                {authError && <p className="text-xs text-[#C93B3B] font-semibold">{authError}</p>}
+                <button className="w-full py-2.5 rounded-lg bg-[#121316] text-white hover:bg-[#D99B26] hover:text-[#121316] font-semibold text-sm transition-colors cursor-pointer">
+                  Create account
+                </button>
+              </form>
+            )}
 
-          {authMode === 'forgot' && (
-            <form onSubmit={handleForgot} className="space-y-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">Account recovery</p>
-                <h2 className="text-2xl font-bold text-slate-900">Reset your password</h2>
-              </div>
-              {resetSent ? (
-                <p className="text-sm text-blue-800 bg-blue-50 border border-blue-200 rounded-xl p-3">
-                  Password reset instructions have been sent to <strong>{resetEmail}</strong>.
+            {authMode === 'verify' && pendingUser && (
+              <form onSubmit={handleVerify} className="space-y-4">
+                <p className="text-sm text-[#1A1C20] bg-[#F5F3EF] border border-[#DFDBD2] rounded-lg p-3">
+                  We sent a 6-digit code to <strong>{pendingUser.email}</strong>. Enter it below to activate your account.
                 </p>
-              ) : (
-                <input type="email" required autoFocus value={resetEmail} onChange={(e) => setResetEmail(e.target.value)} placeholder="yourname@gmail.com" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-              )}
-              {authError && <p className="text-xs text-rose-600 font-semibold">{authError}</p>}
-              {!resetSent && <button className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm cursor-pointer">Send reset link</button>}
-              <button type="button" onClick={() => setAuthMode('signin')} className="w-full py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 cursor-pointer">Back to Sign In</button>
-            </form>
-          )}
+                <input required autoFocus maxLength={6} value={verifyCode} onChange={(e) => { setVerifyCode(e.target.value); setAuthError(''); }} placeholder="6-digit code" className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm" />
+                {authError && <p className="text-xs text-[#C93B3B] font-semibold">{authError}</p>}
+                <button className="w-full py-2.5 rounded-lg bg-[#121316] text-white hover:bg-[#D99B26] hover:text-[#121316] font-semibold text-sm cursor-pointer">Verify &amp; continue</button>
+                <button type="button" onClick={() => setAuthMode('signup')} className="w-full py-2 rounded-lg border border-[#DFDBD2] text-sm font-semibold text-[#5B606B] cursor-pointer">Back to Sign Up</button>
+              </form>
+            )}
+
+            {authMode === 'forgot' && (
+              <form onSubmit={handleForgot} className="space-y-4">
+                {resetSent ? (
+                  <p className="text-sm text-[#1A1C20] bg-[#F5F3EF] border border-[#DFDBD2] rounded-lg p-3">
+                    Password reset instructions have been sent to <strong>{resetEmail}</strong>.
+                  </p>
+                ) : (
+                  <input type="email" required autoFocus value={resetEmail} onChange={(e) => setResetEmail(e.target.value)} placeholder="name@fleetcore.ph" className="w-full px-3.5 py-2.5 rounded-lg border border-[#DFDBD2] bg-[#F5F3EF]/50 text-sm" />
+                )}
+                {authError && <p className="text-xs text-[#C93B3B] font-semibold">{authError}</p>}
+                {!resetSent && <button className="w-full py-2.5 rounded-lg bg-[#121316] text-white hover:bg-[#D99B26] hover:text-[#121316] font-semibold text-sm cursor-pointer">Send Reset Link</button>}
+                <button type="button" onClick={() => setAuthMode('signin')} className="w-full py-2 rounded-lg border border-[#DFDBD2] text-sm font-semibold text-[#5B606B] cursor-pointer">Back to Sign In</button>
+              </form>
+            )}
+          </section>
         </div>
-      </section>
+      </main>
     </div>
   );
 }
