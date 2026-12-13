@@ -1,0 +1,1495 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuel Management — Golden Choice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7e3461320aa318===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141619',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FEF6E7',
+        'on-primary-container': '#141619',
+        'dark-navy': '#141619',
+        'on-dark-navy': '#F5C451',
+        'accent-green': '#15803D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-dark': '#991B1B',
+        'on-danger-dark': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'warning': '#D99B26',
+        'on-warning': '#141619',
+        'warning-container': '#FEF6E7',
+        'on-warning-container': '#784F00',
+        'background': '#F4F1EA',
+        'on-background': '#1A1C20',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C20',
+        'surface-subtle': '#EDE9E0',
+        'on-surface-subtle': '#2E323A',
+        'on-surface-variant': '#5B606B',
+        'muted-text': '#787C87',
+        'border': '#DFDBD2',
+        'border-strong': '#C7C1B5',
+        'scrim': '#141619',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+        'toast-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scrollbar-gutter: stable; }
+    html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+    dialog { overscroll-behavior: contain; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(20, 22, 25, 0.72); }
+    @keyframes toast-enter {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-enter { animation: toast-enter 200ms cubic-bezier(0.2, 0, 0, 1); }
+    .overlay-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    .overlay-scroll:hover { scrollbar-color: #CBD5E1 transparent; }
+    #app-sidebar[data-collapsed="true"] { width: 5rem; }
+    #app-sidebar[data-collapsed="true"] .sidebar-label,
+    #app-sidebar[data-collapsed="true"] #sidebar-collapse-btn,
+    #app-sidebar[data-collapsed="true"] .sidebar-footer { display: none; }
+    #app-sidebar[data-collapsed="true"] .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    #app-sidebar[data-collapsed="true"] nav a { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    @media (min-width: 1024px) {
+      #app-sidebar[data-collapsed="true"] + div.flex-1 {
+        padding-left: 5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overlay-scroll">
+  <div class="min-h-screen flex bg-background">
+    <aside id="app-sidebar" data-collapsed="false" class="overscroll-contain hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 w-64 flex-shrink-0 bg-dark-navy border-r border-on-surface-subtle">
+      <div class="flex-1 min-h-0 flex flex-col">
+        <div class="sidebar-header h-16 px-gutter-lg flex items-center justify-between gap-gutter-sm border-b border-on-surface-subtle">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <button type="button" onclick="if (document.getElementById(&#39;app-sidebar&#39;).getAttribute(&#39;data-collapsed&#39;) === &#39;true&#39;) FleetUI.toggleSidebar();" aria-label="Golden Choice" class="flex-shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-9 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+            </button>
+            <div class="sidebar-label min-w-0">
+              <p class="font-headline font-bold italic text-title-md tracking-tight leading-none uppercase text-on-dark-navy">Golden Choice</p>
+            </div>
+          </div>
+          <button id="sidebar-collapse-btn" type="button" onclick="FleetUI.toggleSidebar()" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-dark-navy hover:bg-on-surface-subtle flex-shrink-0"><i id="sidebar-collapse-icon" data-lucide="panel-left-close" class="w-4 h-4"></i></button>
+        </div>
+        <nav aria-label="Primary Navigation" class="overscroll-contain overlay-scroll flex-1 px-gutter-md py-gutter-lg space-y-gutter-lg overflow-y-auto">
+          <div>
+            <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Main</p>
+            <div class="space-y-gutter-xs">
+              <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Dashboard</span></a>
+              <a href="../gps-yolo-cartography/GpsYoloCartography.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">GPS Monitoring</span></a>
+            </div>
+          </div>
+          <div>
+            <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Fleet Management</p>
+            <div class="space-y-gutter-xs">
+              <a href="../vehicles/Vehicles.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="car" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Vehicles</span></a>
+              <a href="../drivers/Drivers.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="id-card" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Drivers</span></a>
+              <a href="../trips/Trips.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="route" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Trips</span></a>
+            </div>
+          </div>
+          <div>
+            <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Operations</p>
+            <div class="space-y-gutter-xs">
+              <a href="../fuel-management/FuelManagement.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-warning text-on-warning font-semibold"><i data-lucide="fuel" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Fuel Management</span></a>
+              <a href="../maintenance/Maintenance.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="wrench" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Maintenance</span></a>
+              <a href="../deliveries/Deliveries.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="package-check" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Deliveries</span></a>
+              <a href="../expenses/Expenses.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="receipt" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Expenses</span></a>
+            </div>
+          </div>
+          <div>
+            <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Analytics</p>
+            <div class="space-y-gutter-xs">
+              <a href="../reports/Reports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="bar-chart-3" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Reports</span></a>
+            </div>
+          </div>
+          <div>
+            <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Administration</p>
+            <div class="space-y-gutter-xs">
+              <a href="../user-management/UserManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="users" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">User Management</span></a>
+              <a href="../activity-logs/ActivityLogs.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="history" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Activity Logs</span></a>
+            </div>
+          </div>
+        </nav>
+        <div class="sidebar-footer px-gutter-lg py-gutter-md border-t border-on-surface-subtle">
+          <div class="sidebar-label min-w-0">
+            <p class="font-label text-label-lg text-on-dark-navy leading-tight">Carlos Mendoza</p>
+            <p class="font-label text-label-sm text-border-strong leading-tight">Admin</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="FleetUI.openDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface"><i data-lucide="menu" class="w-5 h-5"></i></button>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">Fuel Management</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-64">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            <input type="search" oninput="document.getElementById(&#39;fuel-search-input&#39;).value = this.value; FleetUI.filterFuelLogs();" placeholder="Search unit, station, or receipt..." aria-label="Search fuel logs" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </div>
+          <div class="relative">
+            <button type="button" id="notifications-btn" onclick="FleetUI.toggleNotificationsMenu()" aria-label="Notifications" aria-expanded="false" aria-controls="notifications-popover" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-dark-navy transition-colors duration-state-change">
+              <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+              <span id="notifications-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger text-white font-mono text-[10px] leading-none flex items-center justify-center font-semibold">2</span>
+            </button>
+            <div id="notifications-popover" role="dialog" aria-label="Fuel notifications" hidden class="absolute right-0 mt-gutter-sm w-80 bg-surface text-on-surface border border-border rounded-md shadow-xl z-50 overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between bg-background">
+                <span class="font-title text-title-sm text-dark-navy">Fuel Alerts</span>
+                <button type="button" onclick="FleetUI.markAllNotificationsRead()" class="font-label text-label-sm text-primary hover:underline">Mark read</button>
+              </div>
+              <div class="divide-y divide-border">
+                <button type="button" onclick="FleetUI.toggleNotificationsMenu(); document.getElementById(&#39;fuel-status-filter&#39;).value=&#39;Pending&#39;; FleetUI.syncCustomSelects(); FleetUI.filterFuelLogs();" class="w-full text-left px-gutter-lg py-gutter-md hover:bg-surface-subtle transition-colors">
+                  <p class="font-title text-title-sm text-dark-navy">2 Receipts Awaiting Verification</p>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-0.5">FL-014 (Shell SLEX) and FL-033 (Caltex Valenzuela) need fleet card sign-off.</p>
+                </button>
+                <button type="button" onclick="FleetUI.toggleNotificationsMenu(); FleetUI.showToast(&#39;info&#39;, &#39;Diesel Benchmark&#39;, &#39;Fleet average efficiency improved +0.3 km/L to 6.4 km/L this month.&#39;);" class="w-full text-left px-gutter-lg py-gutter-md hover:bg-surface-subtle transition-colors">
+                  <p class="font-title text-title-sm text-dark-navy">Efficiency Benchmark Up</p>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-0.5">NLEX corridor units averaging 6.6 km/L in December.</p>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label overflow-hidden" title="Carlos Mendoza · Admin"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+            <div class="relative">
+              <button type="button" id="account-menu-btn" onclick="FleetUI.toggleAccountMenu()" aria-label="Account menu" aria-expanded="false" aria-controls="account-menu-modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+
+              <!-- Account Menu Backdrop & Modal (Settings, History, Log Out) -->
+              <div id="account-menu-backdrop" hidden onclick="FleetUI.closeAccountMenu()" class="fixed inset-0 bg-dark-navy/45 backdrop-blur-[2px] z-40"></div>
+              <div id="account-menu-modal" role="dialog" aria-labelledby="account-menu-title" hidden class="absolute right-0 mt-gutter-sm w-64 bg-surface opacity-100 text-on-surface border border-border rounded-md shadow-xl z-50 overflow-hidden">
+                <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between gap-gutter-sm bg-background">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label flex-shrink-0 overflow-hidden"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+                    <div class="min-w-0">
+                      <p id="account-menu-title" class="font-title text-title-sm text-dark-navy leading-tight">Carlos Mendoza</p>
+                      <p class="font-label text-label-sm text-on-surface-variant">Admin · Golden Choice</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="FleetUI.closeAccountMenu()" aria-label="Close account menu" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="p-gutter-xs divide-y divide-border">
+                  <div class="pb-gutter-xs space-y-0.5">
+                    <a href="../profile-settings/ProfileSettings.html" onclick="FleetUI.closeAccountMenu()" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change text-left">
+                      <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">Settings</p>
+                        <p class="text-label-sm text-on-surface-variant">Manage your profile &amp; password</p>
+                      </div>
+                    </a>
+                    <a href="../activity-logs/ActivityLogs.html" onclick="FleetUI.closeAccountMenu()" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                      <i data-lucide="history" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">History</p>
+                        <p class="text-label-sm text-on-surface-variant">Activity logs &amp; audit trail</p>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="pt-gutter-xs">
+                    <button type="button" onclick="FleetUI.closeAccountMenu(); FleetUI.confirmLogout();" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-danger-dark hover:bg-danger-container transition-colors duration-state-change text-left">
+                      <i data-lucide="log-out" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+                      <span>Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-page-margin space-y-gutter-xl max-w-7xl w-full mx-auto">
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-navy">Fuel Consumption &amp; Refill Logs</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Track diesel refills, Petron/Shell fleet card receipts, and km/L efficiency across units.</p>
+          </div>
+          <button id="log-fuel-btn" type="button" onclick="FleetUI.openLogFuelModal()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Log Fuel Refill</span>
+          </button>
+        </section>
+
+        <div id="pending-receipt-banner" role="alert" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-warning-container border border-warning text-on-warning-container">
+          <div class="flex items-start gap-gutter-md">
+            <i data-lucide="receipt" class="w-5 h-5 flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm">Pending Fleet Card Receipt Verification</p>
+              <p id="pending-receipt-banner-text" data-design-text-token="body-sm" class="font-body text-body-sm mt-gutter-xs">2 fuel receipts (FL-014 Shell SLEX and FL-033 Caltex Valenzuela) are awaiting finance sign-off.</p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;fuel-status-filter&#39;).value=&#39;Pending&#39;; FleetUI.syncCustomSelects(); FleetUI.filterFuelLogs();" class="px-gutter-md py-gutter-xs rounded bg-surface border border-border-strong text-on-surface font-label text-label-md hover:bg-surface-subtle flex-shrink-0">Review Pending</button>
+        </div>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Monthly Fuel Spend</span>
+            <p id="kpi-fuel-spend" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">₱248,400</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">December 2026</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Total Liters</span>
+            <p id="kpi-fuel-liters" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">4,105 L</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Avg ₱60.51 / L diesel</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Fleet Efficiency</span>
+            <p class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">6.4 km/L</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">+0.3 km/L vs last month</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Pending Receipts</span>
+            <p id="kpi-pending-count" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">2</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Awaiting verification</p>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-8 bg-surface border border-border rounded-md p-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Unit Fuel Efficiency</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">December average km/L against 6.0 km/L fleet benchmark</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-background border border-border font-mono text-label-sm text-on-surface-variant">Target: 6.0 km/L</span>
+            </div>
+            <div class="mt-gutter-lg space-y-gutter-md">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy">FL-021 · NBF 9034</span>
+                    <span class="font-body text-body-sm text-on-surface-variant truncate">Rico Bautista · Euro-5 Diesel</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md flex-shrink-0 font-mono text-mono-md tabular-nums">
+                    <span class="text-on-surface-variant">82.4 L</span>
+                    <span class="font-semibold text-success">6.6 km/L</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-accent-green" style="width: 82.5%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy">FL-014 · NGA 4821</span>
+                    <span class="font-body text-body-sm text-on-surface-variant truncate">Mateo Santos · Diesel</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md flex-shrink-0 font-mono text-mono-md tabular-nums">
+                    <span class="text-on-surface-variant">64.0 L</span>
+                    <span class="font-semibold text-success">6.2 km/L</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-accent-green" style="width: 77.5%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy">FL-033 · NDO 1180</span>
+                    <span class="font-body text-body-sm text-on-surface-variant truncate">Jerome Villanueva · Diesel</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md flex-shrink-0 font-mono text-mono-md tabular-nums">
+                    <span class="text-on-surface-variant">71.5 L</span>
+                    <span class="font-semibold text-on-warning-container">5.9 km/L</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 73.75%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy">FL-019 · NGA 7712</span>
+                    <span class="font-body text-body-sm text-on-surface-variant truncate">Daniel Reyes · 10W Wing Van</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md flex-shrink-0 font-mono text-mono-md tabular-nums">
+                    <span class="text-on-surface-variant">95.0 L</span>
+                    <span class="font-semibold text-on-warning-container">5.4 km/L</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 67.5%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-surface border border-border rounded-md p-gutter-xl flex flex-col justify-between">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Fleet Card Mix</h3>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Spend share by partner station</p>
+              <div class="mt-gutter-lg space-y-gutter-md">
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-dark-navy">Petron Fleet Card</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Avg ₱60.50 / L · 57% share</p>
+                  </div>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱141,588</span>
+                </div>
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-dark-navy">Shell Fleet Card</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Avg ₱60.50 / L · 24% share</p>
+                  </div>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱59,616</span>
+                </div>
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-dark-navy">Caltex StarCard</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Avg ₱60.50 / L · 19% share</p>
+                  </div>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱47,196</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-surface border border-border rounded-md overflow-hidden">
+          <div class="px-gutter-xl py-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Fuel Refill Ledger</h3>
+              <p id="fuel-count-label" class="font-label text-label-sm text-on-surface-variant mt-0.5">Showing 4 of 4 transactions</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-full sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                <input id="fuel-search-input" type="search" oninput="FleetUI.filterFuelLogs()" placeholder="Filter unit, station, or ref..." aria-label="Filter fuel transactions" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+              </div>
+              <div class="w-40">
+                <select id="fuel-status-filter" onchange="FleetUI.filterFuelLogs()" aria-label="Filter by receipt status" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-xs text-body-sm text-on-surface">
+                  <option value="All">All Statuses</option>
+                  <option value="Verified">Verified</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-background border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span class="font-label text-label-md text-on-surface-variant uppercase">Ref &amp; Date</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span class="font-label text-label-md text-on-surface-variant uppercase">Unit &amp; Driver</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span class="font-label text-label-md text-on-surface-variant uppercase">Station &amp; Fuel</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span class="font-label text-label-md text-on-surface-variant uppercase">Volume</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span class="font-label text-label-md text-on-surface-variant uppercase">Total Cost</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span class="font-label text-label-md text-on-surface-variant uppercase">Efficiency</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span class="font-label text-label-md text-on-surface-variant uppercase">Status</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span class="font-label text-label-md text-on-surface-variant uppercase">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="fuel-table-body" class="divide-y divide-border">
+                <tr data-fuel-ref="FLR-2026-412" data-fuel-status="Verified" data-fuel-unit="FL-021 · NBF 9034" data-fuel-driver="Rico Bautista" data-fuel-station="Petron NLEX Marilao" data-fuel-type="Euro-5 Diesel" data-fuel-liters="82.4" data-fuel-cost="4985.20" data-fuel-odometer="64210" data-fuel-efficiency="6.6" data-fuel-date="Dec 13, 07:40 AM" data-fuel-notes="Fleet card #FC-021 matched with POS slip." class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">FLR-2026-412</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Dec 13, 07:40 AM</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-unit-label class="font-mono text-mono-md font-medium text-dark-navy tabular-nums">FL-021 · NBF 9034</p>
+                    <p data-fuel-driver-label class="font-body text-body-sm text-on-surface-variant mt-0.5">Rico Bautista</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-station-label class="font-body text-body-sm font-medium text-on-surface">Petron NLEX Marilao</p>
+                    <p class="font-label text-label-sm text-on-surface-variant mt-0.5">Euro-5 Diesel · 64,210 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-liters-label class="font-mono text-mono-md text-on-surface tabular-nums">82.4 L</p>
+                    <p data-fuel-rate-label class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-0.5">₱60.50/L</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-cost-label class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱4,985.20</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <span data-fuel-eff-label class="font-mono text-mono-md font-medium text-success tabular-nums">6.6 km/L</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <span data-fuel-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openFuelDrawer(this.closest(&#39;tr&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Details</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-fuel-ref="FLR-2026-411" data-fuel-status="Pending" data-fuel-unit="FL-014 · NGA 4821" data-fuel-driver="Mateo Santos" data-fuel-station="Shell SLEX Mamplasan" data-fuel-type="Diesel" data-fuel-liters="64.0" data-fuel-cost="3872.00" data-fuel-odometer="48320" data-fuel-efficiency="6.2" data-fuel-date="Dec 13, 06:15 AM" data-fuel-notes="Driver uploaded thermal receipt; awaiting fleet card reconciliation." class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">FLR-2026-411</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Dec 13, 06:15 AM</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-unit-label class="font-mono text-mono-md font-medium text-dark-navy tabular-nums">FL-014 · NGA 4821</p>
+                    <p data-fuel-driver-label class="font-body text-body-sm text-on-surface-variant mt-0.5">Mateo Santos</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-station-label class="font-body text-body-sm font-medium text-on-surface">Shell SLEX Mamplasan</p>
+                    <p class="font-label text-label-sm text-on-surface-variant mt-0.5">Diesel · 48,320 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-liters-label class="font-mono text-mono-md text-on-surface tabular-nums">64.0 L</p>
+                    <p data-fuel-rate-label class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-0.5">₱60.50/L</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-cost-label class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱3,872.00</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <span data-fuel-eff-label class="font-mono text-mono-md font-medium text-on-surface tabular-nums">6.2 km/L</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <span data-fuel-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openFuelDrawer(this.closest(&#39;tr&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+                      <button type="button" data-fuel-verify-btn onclick="FleetUI.confirmVerifyReceipt(this.closest(&#39;tr&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Verify</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-fuel-ref="FLR-2026-410" data-fuel-status="Pending" data-fuel-unit="FL-033 · NDO 1180" data-fuel-driver="Jerome Villanueva" data-fuel-station="Caltex Valenzuela" data-fuel-type="Diesel" data-fuel-liters="71.5" data-fuel-cost="4325.75" data-fuel-odometer="31450" data-fuel-efficiency="5.9" data-fuel-date="Dec 12, 05:25 PM" data-fuel-notes="Pre-dispatch full tank prior to Laguna Technopark run." class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">FLR-2026-410</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Dec 12, 05:25 PM</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-unit-label class="font-mono text-mono-md font-medium text-dark-navy tabular-nums">FL-033 · NDO 1180</p>
+                    <p data-fuel-driver-label class="font-body text-body-sm text-on-surface-variant mt-0.5">Jerome Villanueva</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-station-label class="font-body text-body-sm font-medium text-on-surface">Caltex Valenzuela</p>
+                    <p class="font-label text-label-sm text-on-surface-variant mt-0.5">Diesel · 31,450 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-liters-label class="font-mono text-mono-md text-on-surface tabular-nums">71.5 L</p>
+                    <p data-fuel-rate-label class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-0.5">₱60.50/L</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-cost-label class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱4,325.75</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <span data-fuel-eff-label class="font-mono text-mono-md font-medium text-on-surface tabular-nums">5.9 km/L</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <span data-fuel-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openFuelDrawer(this.closest(&#39;tr&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+                      <button type="button" data-fuel-verify-btn onclick="FleetUI.confirmVerifyReceipt(this.closest(&#39;tr&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Verify</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-fuel-ref="FLR-2026-409" data-fuel-status="Verified" data-fuel-unit="FL-019 · NGA 7712" data-fuel-driver="Daniel Reyes" data-fuel-station="Petron SCTEX Concepcion" data-fuel-type="Euro-5 Diesel" data-fuel-liters="95.0" data-fuel-cost="5747.50" data-fuel-odometer="112840" data-fuel-efficiency="5.4" data-fuel-date="Dec 12, 02:10 PM" data-fuel-notes="10-wheeler wing van heavy container load." class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">FLR-2026-409</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Dec 12, 02:10 PM</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-unit-label class="font-mono text-mono-md font-medium text-dark-navy tabular-nums">FL-019 · NGA 7712</p>
+                    <p data-fuel-driver-label class="font-body text-body-sm text-on-surface-variant mt-0.5">Daniel Reyes</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-station-label class="font-body text-body-sm font-medium text-on-surface">Petron SCTEX Concepcion</p>
+                    <p class="font-label text-label-sm text-on-surface-variant mt-0.5">Euro-5 Diesel · 112,840 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-liters-label class="font-mono text-mono-md text-on-surface tabular-nums">95.0 L</p>
+                    <p data-fuel-rate-label class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-0.5">₱60.50/L</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-cost-label class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱5,747.50</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <span data-fuel-eff-label class="font-mono text-mono-md font-medium text-on-surface tabular-nums">5.4 km/L</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <span data-fuel-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openFuelDrawer(this.closest(&#39;tr&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Details</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="fuel-empty-state" hidden class="p-gutter-xl text-center border-t border-border">
+            <p class="font-title text-title-sm text-dark-navy">No matching fuel transactions</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Try clearing the search query or selecting a different receipt status.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Log Fuel Refill Modal -->
+  <dialog id="log-fuel-modal" aria-labelledby="log-fuel-title" class="overscroll-contain m-auto w-full max-w-2xl bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-border">
+      <div>
+        <h2 id="log-fuel-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Log Fuel Refill</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Record fleet card diesel/gasoline refill, odometer reading, and station receipt.</p>
+      </div>
+      <button type="button" onclick="FleetUI.closeLogFuelModal()" aria-label="Close log fuel form" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <form id="log-fuel-form" novalidate class="space-y-gutter-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="fuel-unit-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Vehicle Unit <span class="text-danger">*</span></label>
+          <select id="fuel-unit-select" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface">
+            <option value="FL-021 · NBF 9034">FL-021 · NBF 9034</option>
+            <option value="FL-014 · NGA 4821">FL-014 · NGA 4821</option>
+            <option value="FL-033 · NDO 1180">FL-033 · NDO 1180</option>
+            <option value="FL-019 · NGA 7712">FL-019 · NGA 7712</option>
+            <option value="FL-027 · NDO 3319">FL-027 · NDO 3319</option>
+          </select>
+        </div>
+        <div>
+          <label for="fuel-driver-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Driver <span class="text-danger">*</span></label>
+          <select id="fuel-driver-select" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface">
+            <option value="Rico Bautista">Rico Bautista</option>
+            <option value="Mateo Santos">Mateo Santos</option>
+            <option value="Jerome Villanueva">Jerome Villanueva</option>
+            <option value="Daniel Reyes">Daniel Reyes</option>
+          </select>
+        </div>
+        <div>
+          <label for="fuel-station-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Fuel Station <span class="text-danger">*</span></label>
+          <input id="fuel-station-input" type="text" placeholder="e.g. Petron NLEX Marilao" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          <p id="err-fuel-station-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Fuel station name is required.</p>
+        </div>
+        <div>
+          <label for="fuel-type-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Fuel Type</label>
+          <select id="fuel-type-select" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface">
+            <option value="Euro-5 Diesel">Euro-5 Diesel</option>
+            <option value="Diesel">Diesel</option>
+            <option value="Gasoline">Gasoline</option>
+          </select>
+        </div>
+        <div>
+          <label for="fuel-liters-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Volume (Liters) <span class="text-danger">*</span></label>
+          <input id="fuel-liters-input" type="number" step="0.1" min="1" placeholder="e.g. 75.5" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          <p id="err-fuel-liters-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Enter volume in liters.</p>
+        </div>
+        <div>
+          <label for="fuel-cost-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Total Amount (₱) <span class="text-danger">*</span></label>
+          <input id="fuel-cost-input" type="number" step="0.01" min="1" placeholder="e.g. 4567.75" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          <p id="fuel-ppl-helper" class="font-mono text-label-sm text-on-surface-variant mt-1">Rate: — / L</p>
+          <p id="err-fuel-cost-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Enter total receipt amount.</p>
+        </div>
+        <div>
+          <label for="fuel-odometer-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Odometer (km) <span class="text-danger">*</span></label>
+          <input id="fuel-odometer-input" type="number" min="0" placeholder="e.g. 64520" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          <p id="err-fuel-odometer-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Odometer reading is required.</p>
+        </div>
+        <div>
+          <label for="fuel-status-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Receipt Status</label>
+          <select id="fuel-status-select" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface">
+            <option value="Pending">Pending Verification</option>
+            <option value="Verified">Verified</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="fuel-notes-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Receipt Reference &amp; Notes</label>
+          <input id="fuel-notes-input" type="text" placeholder="Fleet card number, OR#, or trip corridor..." class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="FleetUI.closeLogFuelModal()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="reset" id="fuel-reset-btn" disabled onclick="FleetUI.clearLogFuelErrors()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-surface font-label text-label-lg transition-opacity duration-state-change">Reset</button>
+        <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Save Fuel Log</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Fuel Transaction Detail Drawer -->
+  <dialog id="fuel-detail-drawer" aria-labelledby="drawer-fuel-title" class="overscroll-contain m-auto w-full max-w-2xl bg-surface text-on-surface border border-border rounded-md shadow-xl p-0 overflow-hidden">
+    <form onsubmit="FleetUI.saveFuelDrawer(event)" class="flex flex-col">
+      <header class="px-gutter-xl py-gutter-lg border-b border-border bg-background flex items-start justify-between gap-gutter-md">
+        <div>
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="drawer-fuel-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">FLR-2026-412</h2>
+            <span id="drawer-fuel-status-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+          </div>
+          <p id="drawer-fuel-subtitle" class="font-mono text-label-sm text-on-surface-variant mt-1">FL-021 · Petron NLEX Marilao</p>
+        </div>
+        <button type="button" onclick="FleetUI.closeFuelDrawer()" aria-label="Close fuel details" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="p-gutter-xl space-y-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="drawer-fuel-unit" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Vehicle Unit</label>
+            <select id="drawer-fuel-unit" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface">
+              <option value="FL-021 · NBF 9034">FL-021 · NBF 9034</option>
+              <option value="FL-014 · NGA 4821">FL-014 · NGA 4821</option>
+              <option value="FL-033 · NDO 1180">FL-033 · NDO 1180</option>
+              <option value="FL-019 · NGA 7712">FL-019 · NGA 7712</option>
+              <option value="FL-027 · NDO 3319">FL-027 · NDO 3319</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-fuel-driver" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Driver</label>
+            <select id="drawer-fuel-driver" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface">
+              <option value="Rico Bautista">Rico Bautista</option>
+              <option value="Mateo Santos">Mateo Santos</option>
+              <option value="Jerome Villanueva">Jerome Villanueva</option>
+              <option value="Daniel Reyes">Daniel Reyes</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-fuel-station" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Fuel Station</label>
+            <input id="drawer-fuel-station" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-fuel-status" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Receipt Status</label>
+            <select id="drawer-fuel-status" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface">
+              <option value="Verified">Verified</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-fuel-liters" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Volume (Liters)</label>
+            <input id="drawer-fuel-liters" type="number" step="0.1" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-fuel-cost" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Total Amount (₱)</label>
+            <input id="drawer-fuel-cost" type="number" step="0.01" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="drawer-fuel-notes" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Receipt Notes</label>
+            <input id="drawer-fuel-notes" type="text" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+      </div>
+
+      <footer class="px-gutter-xl py-gutter-lg border-t border-border bg-surface flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="FleetUI.closeFuelDrawer()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">
+          <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Save Changes</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Standardized Confirmation Modal -->
+  <dialog id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc" class="overscroll-contain m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="confirm-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Confirm Action</h2>
+        <p id="confirm-desc" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Proceed with this change?</p>
+      </div>
+      <button type="button" id="confirm-close-btn" aria-label="Close dialog" class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </header>
+    <footer class="flex items-center justify-end gap-gutter-md pt-gutter-lg border-t border-border">
+      <button type="button" id="confirm-cancel-btn" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong font-label text-label-lg">Cancel</button>
+      <button type="button" id="confirm-ok-btn" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg"><span id="confirm-ok-label">Confirm</span></button>
+    </footer>
+  </dialog>
+
+  <!-- Profile Settings Modal -->
+  <dialog id="profile-settings-modal" aria-labelledby="profile-settings-title" class="overscroll-contain m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="profile-settings-title" class="font-headline text-headline-md text-dark-navy">Profile Settings</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Update your personal details and account password.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" aria-label="Close profile settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form onsubmit="FleetUI.saveProfileSettings(event)" class="space-y-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="profile-name-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name</label>
+          <input id="profile-name-input" type="text" value="Carlos Mendoza" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+        <div>
+          <label for="profile-role-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Position</label>
+          <input id="profile-role-input" type="text" value="Admin" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+      <div>
+        <label for="profile-email-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Email Address</label>
+        <input id="profile-email-input" type="email" value="carlos.mendoza@goldenchoice.ph" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-phone-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Contact Number</label>
+        <input id="profile-phone-input" type="tel" value="+63 917 555 0142" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-password-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">New Password (optional)</label>
+        <input id="profile-password-input" type="password" placeholder="Leave blank to keep current password" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Save Profile</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 mr-auto min-h-screen w-72 bg-surface text-on-surface border-r border-border shadow-xl p-gutter-lg">
+    <header class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-border">
+      <h2 id="mobile-drawer-title" class="font-headline text-title-md text-dark-navy">Golden Choice</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </header>
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="../dashboard/Dashboard.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Dashboard</a>
+      <a href="../gps-yolo-cartography/GpsYoloCartography.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">GPS Monitoring</a>
+      <a href="../vehicles/Vehicles.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Vehicles</a>
+      <a href="../drivers/Drivers.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Drivers</a>
+      <a href="../trips/Trips.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Trips</a>
+      <a href="../fuel-management/FuelManagement.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Fuel Management</a>
+      <a href="../maintenance/Maintenance.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Maintenance</a>
+      <a href="../deliveries/Deliveries.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Deliveries</a>
+      <a href="../expenses/Expenses.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Expenses</a>
+      <a href="../reports/Reports.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Reports</a>
+      <a href="../user-management/UserManagement.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">User Management</a>
+      <a href="../activity-logs/ActivityLogs.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Activity Logs</a>
+    </nav>
+  </dialog>
+
+  <!-- Floating Log Fuel Refill Button (shown when scrolled) -->
+  <button id="floating-log-fuel-btn" type="button" hidden onclick="FleetUI.openLogFuelModal()" aria-label="Log Fuel Refill" class="fixed bottom-6 right-6 z-30 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-dark-navy shadow-xl border border-dark-navy/15 transition-all duration-200">
+    <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+    <span class="font-label text-label-lg">Log Fuel Refill</span>
+  </button>
+
+  <div id="toast-container" aria-live="polite" class="fixed top-4 inset-x-4 sm:inset-x-auto sm:top-5 sm:right-5 sm:w-96 z-50 flex flex-col gap-gutter-md pointer-events-none"></div>
+
+  <script>
+    const FleetUI = (() => {
+      const modal = document.getElementById('confirm-modal');
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const okLabel = document.getElementById('confirm-ok-label');
+      const toastContainer = document.getElementById('toast-container');
+      let activeOnConfirm = null;
+      let activeFuelCard = null;
+      let fuelSeq = 413;
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => modal.close());
+      document.getElementById('confirm-close-btn').addEventListener('click', () => modal.close());
+      okBtn.addEventListener('click', async () => { if (activeOnConfirm) { await activeOnConfirm(); modal.close(); } });
+
+      function useConfirm({ title, message, confirmLabel = 'Confirm', onConfirm }) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = message;
+        okLabel.textContent = confirmLabel;
+        okBtn.className = 'px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg';
+        activeOnConfirm = onConfirm;
+        modal.showModal();
+      }
+
+      function showToast(type, title, desc) {
+        const styles = {
+          success: { wrap: 'bg-success-container text-success', bar: 'bg-accent-green', icon: 'check-circle-2' },
+          info:    { wrap: 'bg-primary-container text-primary', bar: 'bg-primary', icon: 'info' }
+        };
+        const cfg = styles[type] || styles.info;
+        const toast = document.createElement('div');
+        toast.className = 'toast-enter pointer-events-auto relative overflow-hidden bg-surface border border-border rounded shadow-lg p-gutter-lg flex items-start gap-gutter-md';
+        toast.innerHTML = `<div class="w-8 h-8 rounded-full ${cfg.wrap} flex items-center justify-center flex-shrink-0"><i data-lucide="${cfg.icon}" class="w-4 h-4"></i></div><div class="flex-1 min-w-0"><p class="font-title text-title-sm text-on-surface">${title}</p><p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">${desc}</p></div><div class="absolute bottom-0 left-0 h-1 w-full ${cfg.bar}"></div>`;
+        toastContainer.prepend(toast);
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { if (toast.isConnected) toast.remove(); }, 4500);
+      }
+
+      function closeCustomSelects(exceptWrap = null) {
+        document.querySelectorAll('[data-custom-select]').forEach((wrap) => {
+          if (exceptWrap && wrap === exceptWrap) return;
+          const menu = wrap.querySelector('[data-custom-select-menu]');
+          const trigger = wrap.querySelector('[data-custom-select-trigger]');
+          const chevron = wrap.querySelector('[data-custom-select-chevron]');
+          if (menu) menu.hidden = true;
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.classList.remove('rotate-180');
+        });
+      }
+
+      function syncCustomSelects() {
+        document.querySelectorAll('[data-custom-select]').forEach((wrap) => {
+          const select = wrap.querySelector('select');
+          const valueSpan = wrap.querySelector('[data-custom-select-value]');
+          const menu = wrap.querySelector('[data-custom-select-menu]');
+          if (!select || !valueSpan || !menu) return;
+          const selectedOption = select.options[select.selectedIndex] || select.options[0];
+          valueSpan.textContent = selectedOption ? selectedOption.textContent : '';
+          menu.querySelectorAll('[data-custom-select-option]').forEach((optBtn) => {
+            const isSelected = optBtn.getAttribute('data-value') === select.value;
+            optBtn.className = isSelected
+              ? 'w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm text-left text-body-sm font-medium bg-primary-container text-primary transition-colors duration-state-change'
+              : 'w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm text-left text-body-sm text-on-surface hover:bg-surface-subtle transition-colors duration-state-change';
+            const check = optBtn.querySelector('[data-custom-select-check]');
+            if (check) check.classList.toggle('opacity-0', !isSelected);
+          });
+        });
+      }
+
+      function initCustomSelects() {
+        document.querySelectorAll('select').forEach((select) => {
+          if (select.dataset.customized === 'true') return;
+          select.dataset.customized = 'true';
+          const wrap = document.createElement('div');
+          wrap.className = 'relative';
+          wrap.setAttribute('data-custom-select', 'true');
+          select.parentNode.insertBefore(wrap, select);
+          wrap.appendChild(select);
+          select.classList.add('sr-only');
+          select.tabIndex = -1;
+
+          const trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.setAttribute('data-custom-select-trigger', 'true');
+          trigger.setAttribute('aria-haspopup', 'listbox');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.className = 'w-full flex items-center justify-between gap-gutter-sm rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface hover:border-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change text-left';
+
+          const valueSpan = document.createElement('span');
+          valueSpan.setAttribute('data-custom-select-value', 'true');
+          valueSpan.className = 'truncate';
+          const chevron = document.createElement('i');
+          chevron.setAttribute('data-lucide', 'chevron-down');
+          chevron.setAttribute('data-custom-select-chevron', 'true');
+          chevron.setAttribute('aria-hidden', 'true');
+          chevron.className = 'w-4 h-4 text-on-surface-variant flex-shrink-0 transition-transform duration-150';
+          trigger.appendChild(valueSpan);
+          trigger.appendChild(chevron);
+
+          const menu = document.createElement('div');
+          menu.setAttribute('data-custom-select-menu', 'true');
+          menu.setAttribute('role', 'listbox');
+          menu.hidden = true;
+          menu.className = 'fixed z-[70] bg-surface border border-border-strong rounded-md shadow-xl py-1 max-h-60 overflow-y-auto overlay-scroll';
+
+          Array.from(select.options).forEach((opt) => {
+            const optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            optBtn.setAttribute('data-custom-select-option', 'true');
+            optBtn.setAttribute('data-value', opt.value);
+            optBtn.setAttribute('role', 'option');
+            optBtn.innerHTML = `<span class="truncate">${opt.textContent}</span><i data-lucide="check" data-custom-select-check="true" class="w-4 h-4 text-primary flex-shrink-0 opacity-0" aria-hidden="true"></i>`;
+            optBtn.addEventListener('click', () => {
+              select.value = opt.value;
+              select.dispatchEvent(new Event('change', { bubbles: true }));
+              syncCustomSelects();
+              closeCustomSelects();
+              trigger.focus();
+            });
+            menu.appendChild(optBtn);
+          });
+
+          trigger.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const willOpen = menu.hidden;
+            closeCustomSelects(wrap);
+            if (!willOpen) {
+              menu.hidden = true;
+              trigger.setAttribute('aria-expanded', 'false');
+              chevron.classList.remove('rotate-180');
+              return;
+            }
+            const rect = trigger.getBoundingClientRect();
+            menu.style.width = `${Math.max(rect.width, 180)}px`;
+            menu.style.left = `${rect.left}px`;
+            menu.hidden = false;
+            const menuH = menu.offsetHeight || 160;
+            const spaceBelow = window.innerHeight - rect.bottom;
+            menu.style.top = (spaceBelow < menuH + 12 && rect.top > menuH + 12)
+              ? `${rect.top - menuH - 4}px`
+              : `${rect.bottom + 4}px`;
+            trigger.setAttribute('aria-expanded', 'true');
+            chevron.classList.add('rotate-180');
+          });
+
+          select.addEventListener('change', () => syncCustomSelects());
+          if (select.form) {
+            select.form.addEventListener('reset', () => setTimeout(() => syncCustomSelects(), 0));
+          }
+          wrap.appendChild(trigger);
+          wrap.appendChild(menu);
+        });
+        syncCustomSelects();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function statusPillClasses(status) {
+        if (status === 'Verified') return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm flex-shrink-0';
+        return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm flex-shrink-0';
+      }
+
+      function updatePendingCount() {
+        const pendingRows = document.querySelectorAll('#fuel-table-body tr[data-fuel-status="Pending"]').length;
+        const kpi = document.getElementById('kpi-pending-count');
+        if (kpi) kpi.textContent = String(pendingRows);
+        const banner = document.getElementById('pending-receipt-banner');
+        if (banner) banner.hidden = pendingRows === 0;
+      }
+
+      function filterFuelLogs() {
+        const q = (document.getElementById('fuel-search-input')?.value || '').trim().toLowerCase();
+        const st = document.getElementById('fuel-status-filter')?.value || 'All';
+        const rows = document.querySelectorAll('#fuel-table-body tr');
+        let visible = 0;
+        rows.forEach((row) => {
+          const text = (row.textContent + ' ' + (row.getAttribute('data-fuel-driver') || '') + ' ' + (row.getAttribute('data-fuel-station') || '')).toLowerCase();
+          const rowSt = row.getAttribute('data-fuel-status') || '';
+          const match = (!q || text.includes(q)) && (st === 'All' || rowSt === st);
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+        const label = document.getElementById('fuel-count-label');
+        if (label) label.textContent = `Showing ${visible} of ${rows.length} transactions`;
+        const empty = document.getElementById('fuel-empty-state');
+        if (empty) empty.hidden = visible > 0;
+      }
+
+      function applyFuelStatus(row, nextStatus) {
+        if (!row) return;
+        row.setAttribute('data-fuel-status', nextStatus);
+        const pill = row.querySelector('[data-fuel-status-pill]');
+        if (pill) {
+          pill.textContent = nextStatus;
+          pill.className = statusPillClasses(nextStatus);
+        }
+        const verifyBtn = row.querySelector('[data-fuel-verify-btn]');
+        if (verifyBtn) verifyBtn.hidden = nextStatus === 'Verified';
+        updatePendingCount();
+        filterFuelLogs();
+      }
+
+      function clearLogFuelErrors() {
+        ['fuel-station-input', 'fuel-liters-input', 'fuel-cost-input', 'fuel-odometer-input'].forEach((id) => {
+          const el = document.getElementById(id);
+          const err = document.getElementById('err-' + id);
+          if (el) {
+            el.classList.remove('border-danger');
+            el.classList.add('border-border-strong');
+          }
+          if (err) err.hidden = true;
+        });
+      }
+
+      function updateRateHelper() {
+        const liters = parseFloat(document.getElementById('fuel-liters-input')?.value || '0');
+        const cost = parseFloat(document.getElementById('fuel-cost-input')?.value || '0');
+        const helper = document.getElementById('fuel-ppl-helper');
+        if (!helper) return;
+        if (liters > 0 && cost > 0) {
+          helper.textContent = `Rate: ₱${(cost / liters).toFixed(2)} / L`;
+        } else {
+          helper.textContent = 'Rate: — / L';
+        }
+      }
+
+      function updateFuelResetState() {
+        const resetBtn = document.getElementById('fuel-reset-btn');
+        if (!resetBtn) return;
+        const complete = ['fuel-station-input', 'fuel-liters-input', 'fuel-cost-input', 'fuel-odometer-input']
+          .every((id) => Boolean((document.getElementById(id)?.value || '').trim()));
+        resetBtn.disabled = !complete;
+      }
+
+      const logFuelForm = document.getElementById('log-fuel-form');
+      if (logFuelForm) {
+        logFuelForm.addEventListener('input', () => {
+          updateRateHelper();
+          updateFuelResetState();
+        });
+        logFuelForm.addEventListener('change', updateFuelResetState);
+        logFuelForm.addEventListener('reset', () => setTimeout(() => {
+          updateRateHelper();
+          updateFuelResetState();
+        }, 0));
+
+        logFuelForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          clearLogFuelErrors();
+          const requiredIds = ['fuel-station-input', 'fuel-liters-input', 'fuel-cost-input', 'fuel-odometer-input'];
+          let valid = true;
+          requiredIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el || !el.value.trim()) {
+              valid = false;
+              if (el) {
+                el.classList.remove('border-border-strong');
+                el.classList.add('border-danger');
+                const err = document.getElementById('err-' + id);
+                if (err) err.hidden = false;
+              }
+            }
+          });
+          if (!valid) {
+            showToast('info', 'Missing Required Fields', 'Please complete station, volume, amount, and odometer.');
+            return;
+          }
+
+          const unit = document.getElementById('fuel-unit-select').value;
+          const driver = document.getElementById('fuel-driver-select').value;
+          const station = document.getElementById('fuel-station-input').value.trim();
+          const fuelType = document.getElementById('fuel-type-select').value;
+          const liters = parseFloat(document.getElementById('fuel-liters-input').value);
+          const cost = parseFloat(document.getElementById('fuel-cost-input').value);
+          const odometer = document.getElementById('fuel-odometer-input').value.trim();
+          const status = document.getElementById('fuel-status-select').value;
+          const notes = (document.getElementById('fuel-notes-input')?.value || '').trim();
+          const ref = `FLR-2026-${fuelSeq}`;
+          const formattedCost = cost.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const ratePerLiter = (cost / liters).toFixed(2);
+          const formattedOdo = Number(odometer).toLocaleString('en-US');
+
+          useConfirm({
+            title: 'Save Fuel Refill Log?',
+            message: `Log ${liters.toFixed(1)} L (₱${formattedCost}) for ${unit} at ${station}?`,
+            confirmLabel: 'Confirm & Save',
+            onConfirm: () => {
+              fuelSeq += 1;
+              const tbody = document.getElementById('fuel-table-body');
+              if (tbody) {
+                const row = document.createElement('tr');
+                row.setAttribute('data-fuel-ref', ref);
+                row.setAttribute('data-fuel-status', status);
+                row.setAttribute('data-fuel-unit', unit);
+                row.setAttribute('data-fuel-driver', driver);
+                row.setAttribute('data-fuel-station', station);
+                row.setAttribute('data-fuel-type', fuelType);
+                row.setAttribute('data-fuel-liters', liters.toFixed(1));
+                row.setAttribute('data-fuel-cost', cost.toFixed(2));
+                row.setAttribute('data-fuel-odometer', odometer);
+                row.setAttribute('data-fuel-efficiency', '6.3');
+                row.setAttribute('data-fuel-notes', notes);
+                row.className = 'hover:bg-background transition-colors duration-state-change';
+                row.innerHTML = `
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">${ref}</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Just now</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-unit-label class="font-mono text-mono-md font-medium text-dark-navy tabular-nums">${unit}</p>
+                    <p data-fuel-driver-label class="font-body text-body-sm text-on-surface-variant mt-0.5">${driver}</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <p data-fuel-station-label class="font-body text-body-sm font-medium text-on-surface">${station}</p>
+                    <p class="font-label text-label-sm text-on-surface-variant mt-0.5">${fuelType} · ${formattedOdo} km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-liters-label class="font-mono text-mono-md text-on-surface tabular-nums">${liters.toFixed(1)} L</p>
+                    <p data-fuel-rate-label class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-0.5">₱${ratePerLiter}/L</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <p data-fuel-cost-label class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱${formattedCost}</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <span data-fuel-eff-label class="font-mono text-mono-md font-medium text-on-surface tabular-nums">6.3 km/L</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top">
+                    <span data-fuel-status-pill class="${statusPillClasses(status)}">${status}</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md align-top text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openFuelDrawer(this.closest('tr'))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+                      <button type="button" data-fuel-verify-btn ${status === 'Verified' ? 'hidden' : ''} onclick="FleetUI.confirmVerifyReceipt(this.closest('tr'))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Verify</button>
+                    </div>
+                  </td>
+                `;
+                tbody.prepend(row);
+              }
+              logFuelForm.reset();
+              clearLogFuelErrors();
+              syncCustomSelects();
+              updateRateHelper();
+              updateFuelResetState();
+              updatePendingCount();
+              filterFuelLogs();
+              const dlg = document.getElementById('log-fuel-modal');
+              if (dlg && dlg.open) dlg.close();
+              showToast('success', 'Fuel Entry Saved', `${ref} (${liters.toFixed(1)} L · ₱${formattedCost}) logged.`);
+            }
+          });
+        });
+      }
+
+      return {
+        initCustomSelects,
+        syncCustomSelects,
+        closeCustomSelects,
+        filterFuelLogs,
+        clearLogFuelErrors,
+        openLogFuelModal: () => {
+          clearLogFuelErrors();
+          updateRateHelper();
+          updateFuelResetState();
+          const dlg = document.getElementById('log-fuel-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        closeLogFuelModal: () => {
+          closeCustomSelects();
+          const dlg = document.getElementById('log-fuel-modal');
+          if (dlg && dlg.open) dlg.close();
+        },
+        openFuelDrawer: (row) => {
+          if (!row) return;
+          activeFuelCard = row;
+          const ref = row.getAttribute('data-fuel-ref') || '';
+          const status = row.getAttribute('data-fuel-status') || 'Pending';
+          const unit = row.getAttribute('data-fuel-unit') || '';
+          const driver = row.getAttribute('data-fuel-driver') || '';
+          const station = row.getAttribute('data-fuel-station') || '';
+          const liters = row.getAttribute('data-fuel-liters') || '';
+          const cost = row.getAttribute('data-fuel-cost') || '';
+          const notes = row.getAttribute('data-fuel-notes') || '';
+
+          document.getElementById('drawer-fuel-title').textContent = ref;
+          document.getElementById('drawer-fuel-subtitle').textContent = `${unit} · ${station}`;
+          const badge = document.getElementById('drawer-fuel-status-badge');
+          if (badge) {
+            badge.textContent = status;
+            badge.className = statusPillClasses(status);
+          }
+
+          document.getElementById('drawer-fuel-unit').value = unit;
+          document.getElementById('drawer-fuel-driver').value = driver;
+          document.getElementById('drawer-fuel-station').value = station;
+          document.getElementById('drawer-fuel-status').value = status;
+          document.getElementById('drawer-fuel-liters').value = liters;
+          document.getElementById('drawer-fuel-cost').value = cost;
+          document.getElementById('drawer-fuel-notes').value = notes;
+          syncCustomSelects();
+
+          const dlg = document.getElementById('fuel-detail-drawer');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        closeFuelDrawer: () => {
+          closeCustomSelects();
+          const dlg = document.getElementById('fuel-detail-drawer');
+          if (dlg && dlg.open) dlg.close();
+        },
+        saveFuelDrawer: (e) => {
+          e.preventDefault();
+          const ref = document.getElementById('drawer-fuel-title').textContent;
+          const unit = document.getElementById('drawer-fuel-unit').value;
+          const driver = document.getElementById('drawer-fuel-driver').value;
+          const station = document.getElementById('drawer-fuel-station').value.trim();
+          const status = document.getElementById('drawer-fuel-status').value;
+          const liters = parseFloat(document.getElementById('drawer-fuel-liters').value);
+          const cost = parseFloat(document.getElementById('drawer-fuel-cost').value);
+          const notes = document.getElementById('drawer-fuel-notes').value.trim();
+          const formattedCost = cost.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const ratePerLiter = (cost / liters).toFixed(2);
+
+          useConfirm({
+            title: 'Save Fuel Log Changes?',
+            message: `Update ${ref} (${unit} · ₱${formattedCost} · ${status})?`,
+            confirmLabel: 'Save Changes',
+            onConfirm: () => {
+              if (activeFuelCard) {
+                activeFuelCard.setAttribute('data-fuel-unit', unit);
+                activeFuelCard.setAttribute('data-fuel-driver', driver);
+                activeFuelCard.setAttribute('data-fuel-station', station);
+                activeFuelCard.setAttribute('data-fuel-liters', liters.toFixed(1));
+                activeFuelCard.setAttribute('data-fuel-cost', cost.toFixed(2));
+                activeFuelCard.setAttribute('data-fuel-notes', notes);
+                const uEl = activeFuelCard.querySelector('[data-fuel-unit-label]');
+                const dEl = activeFuelCard.querySelector('[data-fuel-driver-label]');
+                const sEl = activeFuelCard.querySelector('[data-fuel-station-label]');
+                const lEl = activeFuelCard.querySelector('[data-fuel-liters-label]');
+                const rEl = activeFuelCard.querySelector('[data-fuel-rate-label]');
+                const cEl = activeFuelCard.querySelector('[data-fuel-cost-label]');
+                if (uEl) uEl.textContent = unit;
+                if (dEl) dEl.textContent = driver;
+                if (sEl) sEl.textContent = station;
+                if (lEl) lEl.textContent = `${liters.toFixed(1)} L`;
+                if (rEl) rEl.textContent = `₱${ratePerLiter}/L`;
+                if (cEl) cEl.textContent = `₱${formattedCost}`;
+                applyFuelStatus(activeFuelCard, status);
+              }
+              const dlg = document.getElementById('fuel-detail-drawer');
+              if (dlg && dlg.open) dlg.close();
+              showToast('success', 'Fuel Log Updated', `${ref} details and receipt status saved.`);
+            }
+          });
+        },
+        confirmVerifyReceipt: (card) => {
+          const ref = card?.getAttribute('data-fuel-ref') || 'Receipt';
+          useConfirm({
+            title: 'Verify Fuel Receipt?',
+            message: `Confirm fleet card reconciliation for ${ref}?`,
+            confirmLabel: 'Verify Receipt',
+            onConfirm: () => {
+              applyFuelStatus(card, 'Verified');
+              showToast('success', 'Receipt Verified', `${ref} has been marked verified.`);
+            }
+          });
+        },
+        toggleNotificationsMenu: () => {
+          const pop = document.getElementById('notifications-popover');
+          const btn = document.getElementById('notifications-btn');
+          if (!pop) return;
+          const willOpen = pop.hidden;
+          pop.hidden = !willOpen;
+          if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        },
+        markAllNotificationsRead: () => {
+          const badge = document.getElementById('notifications-badge');
+          if (badge) badge.hidden = true;
+          const pop = document.getElementById('notifications-popover');
+          if (pop) pop.hidden = true;
+          showToast('info', 'Notifications Cleared', 'All fuel alerts marked as read.');
+        },
+        toggleAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (!dlg) return;
+          const willOpen = dlg.hidden;
+          dlg.hidden = !willOpen;
+          if (backdrop) backdrop.hidden = !willOpen;
+          if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        },
+        openProfileSettings: () => {
+          const dlg = document.getElementById('profile-settings-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        saveProfileSettings: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('profile-name-input').value.trim();
+          const role = document.getElementById('profile-role-input').value.trim();
+          const footer = document.querySelector('.sidebar-footer .sidebar-label');
+          if (footer && name && role) {
+            const ps = footer.querySelectorAll('p');
+            if (ps[0]) ps[0].textContent = name;
+            if (ps[1]) ps[1].textContent = role;
+          }
+          const menuTitle = document.getElementById('account-menu-title');
+          if (menuTitle && name) menuTitle.textContent = name;
+          document.getElementById('profile-settings-modal').close();
+          FleetUI.showToast('success', 'Profile Updated', 'Your personal profile settings have been saved.');
+        },
+        closeAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (dlg) dlg.hidden = true;
+          if (backdrop) backdrop.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        },
+        openDrawer: () => document.getElementById('mobile-drawer').showModal(),
+        toggleSidebar: () => {
+          const s = document.getElementById('app-sidebar');
+          const next = s.getAttribute('data-collapsed') !== 'true';
+          s.setAttribute('data-collapsed', next ? 'true' : 'false');
+          const icon = document.getElementById('sidebar-collapse-icon');
+          if (icon) icon.setAttribute('data-lucide', next ? 'panel-left-open' : 'panel-left-close');
+          if (window.lucide) lucide.createIcons();
+          try { localStorage.setItem('fleetcore_sidebar_collapsed', next ? '1' : '0'); } catch (_) {}
+        },
+        confirmLogout: () => useConfirm({
+          title: 'Log Out?',
+          message: 'Are you sure you want to log out of your account?',
+          confirmLabel: 'Log Out',
+          onConfirm: () => showToast('info', 'Signed Out', 'Your session has been securely closed.')
+        }),
+        showToast
+      };
+    })();
+    document.addEventListener('click', (e) => {
+      const dlg = document.getElementById('account-menu-modal');
+      const btn = document.getElementById('account-menu-btn');
+      if (dlg && !dlg.hidden && !dlg.contains(e.target) && btn && !btn.contains(e.target)) {
+        FleetUI.closeAccountMenu();
+      }
+      const pop = document.getElementById('notifications-popover');
+      const nBtn = document.getElementById('notifications-btn');
+      if (pop && !pop.hidden && !pop.contains(e.target) && nBtn && !nBtn.contains(e.target)) {
+        pop.hidden = true;
+        if (nBtn) nBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!e.target.closest || !e.target.closest('[data-custom-select]')) {
+        FleetUI.closeCustomSelects();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        FleetUI.closeAccountMenu();
+        FleetUI.closeCustomSelects();
+      }
+    });
+    window.addEventListener('resize', () => FleetUI.closeCustomSelects());
+    window.addEventListener('scroll', () => FleetUI.closeCustomSelects(), { passive: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('fleetcore_sidebar_collapsed') === '1') {
+          document.getElementById('app-sidebar').setAttribute('data-collapsed', 'true');
+          const icon = document.getElementById('sidebar-collapse-icon');
+          if (icon) icon.setAttribute('data-lucide', 'panel-left-open');
+        }
+      } catch (_) {}
+      const sidebarEl = document.getElementById('app-sidebar');
+      if (sidebarEl) {
+        sidebarEl.addEventListener('wheel', (e) => {
+          const nav = sidebarEl.querySelector('nav');
+          if (!nav || !nav.contains(e.target) || nav.scrollHeight <= nav.clientHeight + 2) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const atTop = nav.scrollTop <= 0 && e.deltaY < 0;
+          const atBottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 2 && e.deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, { passive: false });
+      }
+      try {
+        const savedPhoto = localStorage.getItem('fleetcore_profile_photo');
+        document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+          const init = img.parentElement && img.parentElement.querySelector('[data-profile-initials]');
+          if (savedPhoto === 'none') {
+            img.hidden = true;
+            if (init) init.hidden = false;
+          } else if (savedPhoto && savedPhoto.startsWith('data:image/')) {
+            img.src = savedPhoto;
+            img.hidden = false;
+            if (init) init.hidden = true;
+          }
+        });
+      } catch (_) {}
+
+      const logFuelBtn = document.getElementById('log-fuel-btn');
+      const floatingLogFuelBtn = document.getElementById('floating-log-fuel-btn');
+      if (logFuelBtn && floatingLogFuelBtn) {
+        let hideTimer;
+        const scheduleHide = () => {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { floatingLogFuelBtn.hidden = true; }, 2500);
+        };
+        const updateFloatingBtn = (fromScroll = false) => {
+          const pastHeader = logFuelBtn.getBoundingClientRect().bottom <= 64;
+          if (!pastHeader) {
+            clearTimeout(hideTimer);
+            floatingLogFuelBtn.hidden = true;
+            return;
+          }
+          if (fromScroll) {
+            floatingLogFuelBtn.hidden = false;
+            scheduleHide();
+          }
+        };
+        floatingLogFuelBtn.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        floatingLogFuelBtn.addEventListener('mouseleave', () => {
+          if (!floatingLogFuelBtn.hidden) scheduleHide();
+        });
+        floatingLogFuelBtn.addEventListener('focusin', () => clearTimeout(hideTimer));
+        floatingLogFuelBtn.addEventListener('focusout', () => {
+          if (!floatingLogFuelBtn.hidden) scheduleHide();
+        });
+        window.addEventListener('scroll', () => updateFloatingBtn(true), { passive: true });
+        updateFloatingBtn(false);
+      }
+
+      FleetUI.initCustomSelects();
+      FleetUI.filterFuelLogs();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

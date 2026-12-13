@@ -1,0 +1,1555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drivers — Golden Choice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7e3461320aa318===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141619',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FEF6E7',
+        'on-primary-container': '#141619',
+        'dark-navy': '#141619',
+        'on-dark-navy': '#F5C451',
+        'accent-green': '#15803D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-dark': '#991B1B',
+        'on-danger-dark': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'warning': '#D99B26',
+        'on-warning': '#141619',
+        'warning-container': '#FEF6E7',
+        'on-warning-container': '#784F00',
+        'background': '#F4F1EA',
+        'on-background': '#1A1C20',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C20',
+        'surface-subtle': '#EDE9E0',
+        'on-surface-subtle': '#2E323A',
+        'on-surface-variant': '#5B606B',
+        'muted-text': '#787C87',
+        'border': '#DFDBD2',
+        'border-strong': '#C7C1B5',
+        'scrim': '#141619',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+        'toast-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scrollbar-gutter: stable; }
+    html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+    dialog { overscroll-behavior: contain; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(20, 22, 25, 0.72); }
+    dialog[open] { animation: modalIn 180ms cubic-bezier(0.2, 0, 0, 1); }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.97) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+    .toast-enter { animation: toastIn 200ms cubic-bezier(0.2, 0, 0, 1); }
+    .overlay-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    .overlay-scroll:hover, .overlay-scroll:focus-within, .overlay-scroll.is-scrolling { scrollbar-color: #CBD5E1 transparent; }
+    .overlay-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .overlay-scroll::-webkit-scrollbar-track { background: transparent; }
+    .overlay-scroll::-webkit-scrollbar-thumb { background-color: transparent; border-radius: 9999px; }
+    .overlay-scroll:hover::-webkit-scrollbar-thumb, .overlay-scroll:focus-within::-webkit-scrollbar-thumb, .overlay-scroll.is-scrolling::-webkit-scrollbar-thumb { background-color: #CBD5E1; }
+    .overlay-scroll::-webkit-scrollbar-thumb:hover { background-color: #8995A7; }
+    #app-sidebar[data-collapsed="true"] { width: 5rem; }
+    #app-sidebar[data-collapsed="true"] .sidebar-label,
+    #app-sidebar[data-collapsed="true"] #sidebar-collapse-btn,
+    #app-sidebar[data-collapsed="true"] .sidebar-footer { display: none; }
+    #app-sidebar[data-collapsed="true"] .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    #app-sidebar[data-collapsed="true"] nav a { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    @media (min-width: 1024px) {
+      #app-sidebar[data-collapsed="true"] + div.flex-1 {
+        padding-left: 5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overlay-scroll">
+  <div class="min-h-screen flex bg-background">
+    <aside id="app-sidebar" data-collapsed="false" class="overscroll-contain hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 w-64 flex-shrink-0 bg-dark-navy border-r border-on-surface-subtle">
+      <div class="flex-1 min-h-0 flex flex-col">
+      <div class="sidebar-header h-16 px-gutter-lg flex items-center justify-between gap-gutter-sm border-b border-on-surface-subtle">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="if (document.getElementById(&#39;app-sidebar&#39;).getAttribute(&#39;data-collapsed&#39;) === &#39;true&#39;) FleetUI.toggleSidebar();" aria-label="Golden Choice" class="flex-shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-9 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+          </button>
+          <div class="sidebar-label min-w-0">
+            <p class="font-headline font-bold italic text-title-md tracking-tight leading-none uppercase text-on-dark-navy">Golden Choice</p>
+          </div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" onclick="FleetUI.toggleSidebar()" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-dark-navy hover:bg-on-surface-subtle hover:text-surface transition-colors duration-state-change flex-shrink-0">
+          <i id="sidebar-collapse-icon" data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Primary Navigation" class="overscroll-contain overlay-scroll flex-1 px-gutter-md py-gutter-lg space-y-gutter-lg overflow-y-auto">
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Main</p>
+          <div class="space-y-gutter-xs">
+            <a href="../dashboard/Dashboard.html" title="Dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Dashboard</span></a>
+            <a href="../gps-yolo-cartography/GpsYoloCartography.html" title="GPS Monitoring" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">GPS Monitoring</span></a>
+          </div>
+        </div>
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Fleet Management</p>
+          <div class="space-y-gutter-xs">
+            <a href="../vehicles/Vehicles.html" title="Vehicles" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="car" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Vehicles</span></a>
+            <a href="../drivers/Drivers.html" aria-current="page" title="Drivers" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-warning text-on-warning font-semibold"><i data-lucide="id-card" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Drivers</span></a>
+            <a href="../trips/Trips.html" title="Trips" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="route" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Trips</span></a>
+          </div>
+        </div>
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Operations</p>
+          <div class="space-y-gutter-xs">
+            <a href="../fuel-management/FuelManagement.html" title="Fuel Management" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="fuel" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fuel Management</span></a>
+            <a href="../maintenance/Maintenance.html" title="Maintenance" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="wrench" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Maintenance</span></a>
+            <a href="../deliveries/Deliveries.html" title="Deliveries" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="package-check" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Deliveries</span></a>
+            <a href="../expenses/Expenses.html" title="Expenses" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="receipt" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Expenses</span></a>
+          </div>
+        </div>
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Analytics</p>
+          <div class="space-y-gutter-xs">
+            <a href="../reports/Reports.html" title="Reports" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="bar-chart-3" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Reports</span></a>
+          </div>
+        </div>
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Administration</p>
+          <div class="space-y-gutter-xs">
+            <a href="../user-management/UserManagement.html" title="User Management" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="users" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">User Management</span></a>
+            <a href="../activity-logs/ActivityLogs.html" title="Activity Logs" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy"><i data-lucide="history" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Activity Logs</span></a>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer px-gutter-lg py-gutter-md border-t border-on-surface-subtle">
+        <div class="sidebar-label min-w-0">
+          <p class="font-label text-label-lg text-on-dark-navy leading-tight">Carlos Mendoza</p>
+          <p class="font-label text-label-sm text-border-strong leading-tight">Admin</p>
+        </div>
+      </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="FleetUI.openDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle"><i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i></button>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">Drivers</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-64">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+            <input type="search" oninput="document.getElementById(&#39;driver-search-input&#39;).value = this.value; FleetUI.filterDrivers();" placeholder="Search driver or license..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </div>
+          <button type="button" onclick="FleetUI.showToast(&#39;info&#39;, &#39;License Alert&#39;, &#39;1 driver license expires within 14 days.&#39;)" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface-variant hover:bg-surface-subtle">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger-dark text-on-danger-dark text-label-sm flex items-center justify-center tabular-nums">1</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label overflow-hidden" title="Carlos Mendoza · Admin"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+            <div class="relative">
+              <button type="button" id="account-menu-btn" onclick="FleetUI.toggleAccountMenu()" aria-label="Account menu" aria-expanded="false" aria-controls="account-menu-modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+
+              <!-- Account Menu Backdrop & Modal (Settings, History, Log Out) -->
+              <div id="account-menu-backdrop" hidden onclick="FleetUI.closeAccountMenu()" class="fixed inset-0 bg-dark-navy/45 backdrop-blur-[2px] z-40"></div>
+              <div id="account-menu-modal" role="dialog" aria-labelledby="account-menu-title" hidden class="absolute right-0 mt-gutter-sm w-64 bg-surface opacity-100 text-on-surface border border-border rounded-md shadow-xl z-50 overflow-hidden">
+                <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between gap-gutter-sm bg-background">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label flex-shrink-0 overflow-hidden"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+                    <div class="min-w-0">
+                      <p id="account-menu-title" class="font-title text-title-sm text-dark-navy leading-tight">Carlos Mendoza</p>
+                      <p class="font-label text-label-sm text-on-surface-variant">Admin · Golden Choice</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="FleetUI.closeAccountMenu()" aria-label="Close account menu" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="p-gutter-xs divide-y divide-border">
+                  <div class="pb-gutter-xs space-y-0.5">
+                    <a href="../profile-settings/ProfileSettings.html" onclick="FleetUI.closeAccountMenu()" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change text-left">
+                      <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">Settings</p>
+                        <p class="text-label-sm text-on-surface-variant">Manage your profile &amp; password</p>
+                      </div>
+                    </a>
+                    <a href="../activity-logs/ActivityLogs.html" onclick="FleetUI.closeAccountMenu()" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                      <i data-lucide="history" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">History</p>
+                        <p class="text-label-sm text-on-surface-variant">Activity logs &amp; audit trail</p>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="pt-gutter-xs">
+                    <button type="button" onclick="FleetUI.closeAccountMenu(); FleetUI.confirmLogout();" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-danger-dark hover:bg-danger-container transition-colors duration-state-change text-left">
+                      <i data-lucide="log-out" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+                      <span>Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-page-margin space-y-gutter-xl max-w-7xl w-full mx-auto">
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-navy">Driver Roster &amp; Licensing</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Manage LTO professional licenses, assigned units, and dispatch availability.</p>
+          </div>
+          <button id="add-driver-btn" type="button" onclick="FleetUI.openAddDriverModal()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy transition-colors duration-state-change">
+            <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Driver</span>
+          </button>
+        </section>
+
+        <div role="alert" class="flex items-start justify-between gap-gutter-md p-gutter-lg rounded-md bg-warning-container border border-warning text-on-warning-container">
+          <div class="flex items-start gap-gutter-md">
+            <i data-lucide="alert-triangle" class="w-5 h-5 flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm">License Renewal Reminder</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm mt-gutter-xs">Rico Bautista (LTO N02-19-044128) expires on December 27, 2026. Schedule renewal prior to long-haul dispatch.</p>
+            </div>
+          </div>
+          <button type="button" onclick="FleetUI.confirmRenewalNotice(&#39;Rico Bautista&#39;)" class="px-gutter-md py-gutter-xs rounded bg-surface border border-border-strong text-on-surface font-label text-label-md hover:bg-surface-subtle flex-shrink-0">Send Reminder</button>
+        </div>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Total Drivers</span>
+            <p class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">44</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">39 active · 5 on leave</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">On Active Trip</span>
+            <p class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">14</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Luzon &amp; Metro Manila</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Available for Dispatch</span>
+            <p class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">25</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Cleared for 6-wheeler &amp; 10-wheeler</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Expiring Licenses</span>
+            <p class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">1</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Within next 30 days</p>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-7 bg-surface border border-border rounded-md p-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">LTO Restriction Coverage</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Active roster qualification across vehicle classes</p>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-background border border-border font-mono text-label-sm text-on-surface-variant">39 Active</span>
+            </div>
+            <div class="mt-gutter-lg space-y-gutter-md">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <span class="font-title text-title-sm text-dark-navy">Prof. 1, 2, 3 · Closed &amp; Wing Vans</span>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">24 drivers (62%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-accent-green" style="width: 62%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <span class="font-title text-title-sm text-dark-navy">Prof. 1, 2 · Light &amp; Utility</span>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">10 drivers (25%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 25%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <span class="font-title text-title-sm text-dark-navy">Prof. 1, 2, 3, 8 · Heavy Articulated</span>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">5 drivers (13%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 13%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface border border-border rounded-md p-gutter-xl flex flex-col justify-between">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Upcoming Renewals</h3>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Licenses due within 90 days</p>
+              <div class="mt-gutter-lg space-y-gutter-sm">
+                <div class="p-gutter-md rounded bg-warning-container/60 border border-warning flex items-center justify-between gap-gutter-sm">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-sm text-dark-navy truncate">Rico Bautista</p>
+                    <p class="font-mono text-label-sm text-on-warning-container mt-0.5">N02-19-044128 · Dec 27, 2026</p>
+                  </div>
+                  <button type="button" onclick="FleetUI.confirmRenewalNotice(&#39;Rico Bautista&#39;)" class="px-gutter-md py-gutter-xs rounded bg-surface border border-border-strong font-label text-label-md text-dark-navy hover:bg-surface-subtle flex-shrink-0">Remind</button>
+                </div>
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-sm text-dark-navy truncate">Jerome Villanueva</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">N04-20-778310 · Mar 09, 2027</p>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant flex-shrink-0">86 days</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-surface border border-border rounded-md overflow-hidden">
+          <div class="px-gutter-xl py-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Driver Directory</h3>
+              <p id="drivers-count-label" class="font-label text-label-sm text-on-surface-variant mt-0.5">Showing 4 of 44 drivers</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-full sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                <input id="driver-search-input" type="search" oninput="FleetUI.filterDrivers()" placeholder="Filter name, license, or unit..." aria-label="Filter driver directory" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+              </div>
+              <div class="w-40">
+                <select id="driver-status-filter" onchange="FleetUI.filterDrivers()" aria-label="Filter by dispatch status" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-xs text-body-sm text-on-surface">
+                  <option value="All">All Statuses</option>
+                  <option value="Available">Available</option>
+                  <option value="On Trip">On Trip</option>
+                  <option value="On Leave">On Leave</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="drivers-grid" class="p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- Card 1: Mateo Santos -->
+            <article data-driver-id="DRV-001" data-driver-status="Available" data-driver-phone="+63 917 412 8831" data-driver-restriction="Prof. 1, 2, 3" data-driver-notes="Luzon &amp; Metro Manila long-haul cleared." class="bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-lg min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOfC6xt11ZoSSzhHMhESJDilJNeAuOtvSTQy5lUnOiO6had9rmbqZAc4ubZRf9g1QkRkFvqmHwZ_HOrxA-YRK3PHc6uTZ8NGYxRkcM2DwF7Mz0R9sLlyq69vMDmIBkgrlNwPhWxVlZ_RAXDeLIuHYhRgRMfYIjn0fywYE9JMp_pjeB9hjKxuZKwrSOKoxmc10MIc46hRa1LTbGsZjz-GccIIpLQBaQIOjyrmWG94TLue6qjJFFDK4sbAlUD1VH" alt="Mateo Santos" class="w-20 h-24 rounded-md object-cover object-top border border-border-strong flex-shrink-0" data-stitch-original-src="4bc667a5bd1af598===../../images/driver_mateo_santos.jpg">
+                  <div class="min-w-0">
+                    <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight">Mateo Santos</h4>
+                    <p class="font-mono text-mono-md text-on-surface-variant tabular-nums mt-0.5">N01-16-229841</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-1">+63 917 412 8831</p>
+                  </div>
+                </div>
+                <span data-driver-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm flex-shrink-0">Available</span>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-border grid grid-cols-3 gap-gutter-sm text-body-sm">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Unit</p>
+                  <p data-driver-unit class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">FL-014 · NGA 4821</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Restriction</p>
+                  <p data-driver-restriction-label class="font-mono text-body-sm text-on-surface mt-0.5">Prof. 1, 2, 3</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">License Expiry</p>
+                  <p data-driver-expiry class="font-body text-body-sm text-on-surface tabular-nums mt-0.5">Aug 14, 2028</p>
+                </div>
+              </div>
+              <footer class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="FleetUI.openDriverDrawer(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Manage</button>
+              </footer>
+            </article>
+
+            <!-- Card 2: Rico Bautista -->
+            <article data-driver-id="DRV-002" data-driver-status="On Trip" data-driver-phone="+63 918 640 1192" data-driver-restriction="Prof. 1, 2, 3" data-driver-notes="Renewal scheduled prior to Dec 27 dispatch." class="bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-lg min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBK5lsGE4qEMi9TaRS3A8Yrbei-Ra90Gx5USjarU6cjQdrwkFe2LJILAr9UC3sTf4bU-oaxosXFn874YpZcEvqkaAajSw6XfoBqHmo1nT7f4wfJ2ytoKBbneQ6PwRLJ4G1rsIZ_fVjclxzzzj5C8JuhgLoiQOyjWdzfEgbqvdvXmkvtzjrpl7sOr443eV1l2qxv8BUk_f2iglOX8rKTdH5ltlWYxPB4YXOM2uFB-hySGDlmsTWP1Gs_5oZHHjFt9g" alt="Rico Bautista" class="w-20 h-24 rounded-md object-cover object-top border border-border-strong flex-shrink-0" data-stitch-original-src="d3ba4dbb2a4db45b===../../images/driver_rico_bautista.jpg">
+                  <div class="min-w-0">
+                    <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight">Rico Bautista</h4>
+                    <p class="font-mono text-mono-md text-on-surface-variant tabular-nums mt-0.5">N02-19-044128</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-1">+63 918 640 1192</p>
+                  </div>
+                </div>
+                <span data-driver-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex-shrink-0">On Trip</span>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-border grid grid-cols-3 gap-gutter-sm text-body-sm">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Unit</p>
+                  <p data-driver-unit class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">FL-021 · NBF 9034</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Restriction</p>
+                  <p data-driver-restriction-label class="font-mono text-body-sm text-on-surface mt-0.5">Prof. 1, 2, 3</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">License Expiry</p>
+                  <p data-driver-expiry class="font-label text-body-sm text-on-warning-container tabular-nums mt-0.5">Dec 27, 2026</p>
+                </div>
+              </div>
+              <footer class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="FleetUI.confirmRenewalNotice(&#39;Rico Bautista&#39;)" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Remind</button>
+                <button type="button" onclick="FleetUI.openDriverDrawer(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Manage</button>
+              </footer>
+            </article>
+
+            <!-- Card 3: Jerome Villanueva -->
+            <article data-driver-id="DRV-003" data-driver-status="On Trip" data-driver-phone="+63 920 381 7745" data-driver-restriction="Prof. 1, 2, 3, 8" data-driver-notes="Heavy articulated &amp; port container cleared." class="bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-lg min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpvlQ3RCq5SAiBc6CPoaO9XTA6cyrJC-trCsLYtVRTNOqscmaCEGCiUFvEJGVuWx8KTRLNgjoamPhWlqr6QSx44nSQh3Q08N8tuwbPGDmRaUnRgZS0byGcFBaUg-h_EbmYHi6X2lxhnrkh1Eu7zXQhh9frp5hXHODGpm30XA_D2vMJb0uoMAuWXgesAiHHjeH_19fzERM_Zr8-05dYGuBcRUNSjMDsAv-MbLQQC_9rI9qiM8y27AFjIc8mZWyHwyIhaEw" alt="Jerome Villanueva" class="w-20 h-24 rounded-md object-cover object-top border border-border-strong flex-shrink-0" data-stitch-original-src="f2d0118ff5e42ac6===../../images/driver_jerome_villanueva.jpg">
+                  <div class="min-w-0">
+                    <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight">Jerome Villanueva</h4>
+                    <p class="font-mono text-mono-md text-on-surface-variant tabular-nums mt-0.5">N04-20-778310</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-1">+63 920 381 7745</p>
+                  </div>
+                </div>
+                <span data-driver-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex-shrink-0">On Trip</span>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-border grid grid-cols-3 gap-gutter-sm text-body-sm">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Unit</p>
+                  <p data-driver-unit class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">FL-033 · NDO 1180</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Restriction</p>
+                  <p data-driver-restriction-label class="font-mono text-body-sm text-on-surface mt-0.5">Prof. 1, 2, 3, 8</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">License Expiry</p>
+                  <p data-driver-expiry class="font-body text-body-sm text-on-surface tabular-nums mt-0.5">Mar 09, 2027</p>
+                </div>
+              </div>
+              <footer class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="FleetUI.openDriverDrawer(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Manage</button>
+              </footer>
+            </article>
+
+            <!-- Card 4: Arnel Dizon -->
+            <article data-driver-id="DRV-004" data-driver-status="On Leave" data-driver-phone="+63 915 204 6610" data-driver-restriction="Prof. 1, 2" data-driver-notes="On scheduled medical leave until Monday." class="bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-lg min-w-0">
+                  <div class="w-20 h-24 rounded-md bg-dark-navy text-on-dark-navy border border-border-strong flex items-center justify-center font-label text-title-md flex-shrink-0" aria-hidden="true">AD</div>
+                  <div class="min-w-0">
+                    <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight">Arnel Dizon</h4>
+                    <p class="font-mono text-mono-md text-on-surface-variant tabular-nums mt-0.5">N03-18-551904</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-1">+63 915 204 6610</p>
+                  </div>
+                </div>
+                <span data-driver-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm flex-shrink-0">On Leave</span>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-border grid grid-cols-3 gap-gutter-sm text-body-sm">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Unit</p>
+                  <p data-driver-unit class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">FL-008 · NBC 3319</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Restriction</p>
+                  <p data-driver-restriction-label class="font-mono text-body-sm text-on-surface mt-0.5">Prof. 1, 2</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">License Expiry</p>
+                  <p data-driver-expiry class="font-body text-body-sm text-on-surface tabular-nums mt-0.5">Nov 11, 2027</p>
+                </div>
+              </div>
+              <footer class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="FleetUI.openDriverDrawer(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Manage</button>
+              </footer>
+            </article>
+          </div>
+          <div id="drivers-empty-state" hidden class="p-gutter-xl text-center border-t border-border">
+            <p class="font-title text-title-sm text-dark-navy">No matching drivers</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Try clearing the search query or selecting a different dispatch status.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="confirm-modal" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <div id="confirm-icon-wrap" class="flex-shrink-0 w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center"><i id="confirm-icon" data-lucide="help-circle" class="w-5 h-5" aria-hidden="true"></i></div>
+        <div><h2 id="confirm-title" class="font-headline text-headline-md text-dark-navy">Confirm?</h2><p id="confirm-desc" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Proceed?</p></div>
+      </div>
+      <button type="button" id="confirm-close-btn" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
+    </header>
+    <footer class="flex items-center justify-end gap-gutter-md pt-gutter-lg border-t border-border">
+      <button type="button" id="confirm-cancel-btn" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+      <button type="button" id="confirm-ok-btn" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg"><span id="confirm-ok-label">Confirm</span></button>
+    </footer>
+  </dialog>
+
+    <!-- Profile Settings Modal -->
+  <dialog id="profile-settings-modal" aria-labelledby="profile-settings-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="profile-settings-title" class="font-headline text-headline-md text-dark-navy">Profile Settings</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Update your personal details and account password.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" aria-label="Close profile settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form onsubmit="FleetUI.saveProfileSettings(event)" class="space-y-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="profile-name-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name</label>
+          <input id="profile-name-input" type="text" value="Carlos Mendoza" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+        <div>
+          <label for="profile-role-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Position</label>
+          <input id="profile-role-input" type="text" value="Admin" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+      <div>
+        <label for="profile-email-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Email Address</label>
+        <input id="profile-email-input" type="email" value="carlos.mendoza@goldenchoice.ph" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-phone-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Contact Number</label>
+        <input id="profile-phone-input" type="tel" value="+63 917 555 0142" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-password-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">New Password (optional)</label>
+        <input id="profile-password-input" type="password" placeholder="Leave blank to keep current password" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Save Profile</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Add Driver Modal -->
+  <dialog id="add-driver-modal" aria-modal="true" aria-labelledby="add-driver-title" class="overscroll-contain m-auto w-full max-w-2xl bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-border">
+      <div>
+        <h2 id="add-driver-title" class="font-headline text-headline-md text-dark-navy">Add New Driver</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Register a driver profile, LTO professional license details, and unit assignment.</p>
+      </div>
+      <button type="button" onclick="FleetUI.closeAddDriverModal()" aria-label="Close add driver form" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <form id="add-driver-form" novalidate class="space-y-gutter-lg">
+      <!-- Driver Photo Upload -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-lg p-gutter-md rounded-md bg-background border border-border">
+        <div class="relative w-16 h-16 rounded-full bg-surface border border-border-strong overflow-hidden flex items-center justify-center flex-shrink-0">
+          <img id="driver-photo-preview" src alt="Driver preview" hidden class="w-full h-full object-cover">
+          <div id="driver-photo-placeholder" class="flex items-center justify-center text-on-surface-variant">
+            <i data-lucide="user" class="w-7 h-7 opacity-60" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-label text-label-lg text-dark-navy">Driver Portrait (Optional)</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Upload a square headshot (JPG, PNG, or WEBP). Defaults to initials if skipped.</p>
+          <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-sm">
+            <label for="driver-photo-input" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle cursor-pointer font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Upload Photo</span>
+            </label>
+            <input id="driver-photo-input" type="file" accept="image/png,image/jpeg,image/webp" onchange="FleetUI.handleDriverPhotoUpload(event)" class="sr-only">
+            <button type="button" id="driver-photo-remove-btn" hidden onclick="FleetUI.removeDriverPhoto()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-danger text-danger-dark hover:bg-danger-container font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Remove</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Driver Details Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="driver-name-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name <span class="text-danger-dark">*</span></label>
+          <input id="driver-name-input" type="text" placeholder="e.g. Daniel Reyes" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          <p id="err-driver-name-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Full name is required.</p>
+        </div>
+
+        <div>
+          <label for="driver-phone-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Contact Number <span class="text-danger-dark">*</span></label>
+          <input id="driver-phone-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +63 917 555 0198" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          <p id="err-driver-phone-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Contact number is required.</p>
+        </div>
+
+        <div>
+          <label for="driver-license-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">LTO License Number <span class="text-danger-dark">*</span></label>
+          <input id="driver-license-input" type="text" placeholder="e.g. N01-22-409112" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          <p id="err-driver-license-input" hidden class="font-body text-label-sm text-danger-dark mt-1">LTO license number is required.</p>
+        </div>
+
+        <div>
+          <label for="driver-expiry-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">License Expiry Date <span class="text-danger-dark">*</span></label>
+          <input id="driver-expiry-input" type="date" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          <p id="err-driver-expiry-input" hidden class="font-body text-label-sm text-danger-dark mt-1">License expiry date is required.</p>
+        </div>
+
+        <div>
+          <label for="driver-restriction-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Restriction Codes</label>
+          <select id="driver-restriction-select" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <option value="Prof. 1, 2">Prof. 1, 2 (Light &amp; Utility)</option>
+            <option value="Prof. 1, 2, 3" selected>Prof. 1, 2, 3 (Closed &amp; Wing Vans)</option>
+            <option value="Prof. 1, 2, 3, 8">Prof. 1, 2, 3, 8 (Heavy Articulated)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="driver-unit-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Assigned Unit</label>
+          <select id="driver-unit-select" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <option value="Unassigned">Unassigned</option>
+            <option value="FL-014 · NGA 4821">FL-014 · NGA 4821</option>
+            <option value="FL-019 · NGA 7712">FL-019 · NGA 7712</option>
+            <option value="FL-027 · NDO 3319">FL-027 · NDO 3319</option>
+            <option value="FL-032 · NGA 9042">FL-032 · NGA 9042</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="driver-status-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Dispatch Status</label>
+          <select id="driver-status-select" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <option value="Available">Available</option>
+            <option value="On Trip">On Trip</option>
+            <option value="On Leave">On Leave</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="driver-notes-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Emergency Contact / Notes</label>
+          <input id="driver-notes-input" type="text" placeholder="Optional emergency contact or route clearance..." class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="FleetUI.closeAddDriverModal()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="reset" id="driver-reset-btn" disabled onclick="FleetUI.clearAddDriverErrors(); FleetUI.removeDriverPhoto();" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface-variant border border-border hover:bg-surface-subtle disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-surface font-label text-label-lg transition-opacity duration-state-change">Reset</button>
+        <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Save Driver</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Driver Detail & Manage Drawer -->
+  <dialog id="driver-detail-drawer" aria-modal="true" aria-labelledby="drawer-driver-title" class="overscroll-contain m-0 ml-auto h-screen max-h-screen w-full max-w-lg bg-surface text-on-surface border-l border-border shadow-xl p-0 overflow-hidden">
+    <form id="driver-drawer-form" onsubmit="FleetUI.saveDriverDrawer(event)" class="h-full flex flex-col">
+      <header class="px-gutter-xl py-gutter-lg border-b border-border flex items-start justify-between gap-gutter-md bg-surface">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div id="drawer-driver-avatar" class="w-14 h-16 rounded-md bg-dark-navy text-on-dark-navy border border-border-strong flex items-center justify-center font-label text-title-sm flex-shrink-0 overflow-hidden"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 id="drawer-driver-title" class="font-headline text-headline-md text-dark-navy leading-tight">Driver Profile</h2>
+              <span id="drawer-driver-status-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Available</span>
+            </div>
+            <p id="drawer-driver-license-subtitle" class="font-mono text-mono-md text-on-surface-variant mt-0.5"></p>
+          </div>
+        </div>
+        <button type="button" onclick="FleetUI.closeDriverDrawer()" aria-label="Close driver drawer" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface flex-shrink-0">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="flex-1 overflow-y-auto overlay-scroll p-gutter-xl space-y-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="drawer-driver-name" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name</label>
+            <input id="drawer-driver-name" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-driver-phone" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Contact Number</label>
+            <input id="drawer-driver-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+63 917 555 0198" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-driver-license" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">LTO License Number</label>
+            <input id="drawer-driver-license" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-driver-expiry" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">License Expiry Date</label>
+            <input id="drawer-driver-expiry" type="date" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-driver-restriction" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Restriction Codes</label>
+            <select id="drawer-driver-restriction" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Prof. 1, 2">Prof. 1, 2 (Light &amp; Utility)</option>
+              <option value="Prof. 1, 2, 3">Prof. 1, 2, 3 (Closed &amp; Wing Vans)</option>
+              <option value="Prof. 1, 2, 3, 8">Prof. 1, 2, 3, 8 (Heavy Articulated)</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-driver-unit" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Assigned Unit</label>
+            <select id="drawer-driver-unit" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Unassigned">Unassigned</option>
+              <option value="FL-008 · NBC 3319">FL-008 · NBC 3319</option>
+              <option value="FL-014 · NGA 4821">FL-014 · NGA 4821</option>
+              <option value="FL-019 · NGA 7712">FL-019 · NGA 7712</option>
+              <option value="FL-021 · NBF 9034">FL-021 · NBF 9034</option>
+              <option value="FL-027 · NDO 3319">FL-027 · NDO 3319</option>
+              <option value="FL-032 · NGA 9042">FL-032 · NGA 9042</option>
+              <option value="FL-033 · NDO 1180">FL-033 · NDO 1180</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="drawer-driver-status" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Dispatch Status</label>
+            <select id="drawer-driver-status" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Available">Available</option>
+              <option value="On Trip">On Trip</option>
+              <option value="On Leave">On Leave</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="drawer-driver-notes" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Emergency Contact / Notes</label>
+            <input id="drawer-driver-notes" type="text" placeholder="Route clearances or emergency contact notes..." class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+      </div>
+
+      <footer class="px-gutter-xl py-gutter-lg border-t border-border bg-surface flex flex-wrap items-center justify-between gap-gutter-sm">
+        <button type="button" onclick="FleetUI.confirmRenewalNotice(document.getElementById(&#39;drawer-driver-name&#39;).value || &#39;Driver&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Send Reminder</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="FleetUI.closeDriverDrawer()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+          <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">
+            <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 mr-auto min-h-screen w-72 bg-surface text-on-surface border-r border-border shadow-xl p-gutter-lg">
+    <header class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-border">
+      <h2 id="mobile-drawer-title" class="font-headline text-title-md text-dark-navy">Golden Choice</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
+    </header>
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="../dashboard/Dashboard.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Dashboard</a>
+      <a href="../gps-yolo-cartography/GpsYoloCartography.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">GPS Monitoring</a>
+      <a href="../vehicles/Vehicles.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Vehicles</a>
+      <a href="../drivers/Drivers.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Drivers</a>
+      <a href="../trips/Trips.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Trips</a>
+      <a href="../fuel-management/FuelManagement.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Fuel Management</a>
+      <a href="../maintenance/Maintenance.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Maintenance</a>
+      <a href="../deliveries/Deliveries.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Deliveries</a>
+      <a href="../expenses/Expenses.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Expenses</a>
+      <a href="../reports/Reports.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Reports</a>
+      <a href="../user-management/UserManagement.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">User Management</a>
+      <a href="../activity-logs/ActivityLogs.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Activity Logs</a>
+    </nav>
+  </dialog>
+
+  <!-- Floating Add Driver Button (shown when scrolled) -->
+  <button id="floating-add-driver-btn" type="button" hidden onclick="FleetUI.openAddDriverModal()" aria-label="Add Driver" class="fixed bottom-6 right-6 z-30 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-dark-navy shadow-xl border border-dark-navy/15 transition-all duration-200">
+    <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+    <span class="font-label text-label-lg">Add Driver</span>
+  </button>
+
+  <div id="toast-container" aria-live="polite" class="fixed top-4 inset-x-4 sm:inset-x-auto sm:top-5 sm:right-5 sm:w-96 z-50 flex flex-col gap-gutter-md pointer-events-none"></div>
+
+  <script>
+    const FleetUI = (() => {
+      let isSubmitting = false;
+      const modal = document.getElementById('confirm-modal');
+      const titleEl = document.getElementById('confirm-title');
+      const descEl = document.getElementById('confirm-desc');
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const okLabel = document.getElementById('confirm-ok-label');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const closeBtn = document.getElementById('confirm-close-btn');
+      const toastContainer = document.getElementById('toast-container');
+      let activeOnConfirm = null;
+
+      cancelBtn.addEventListener('click', () => !isSubmitting && modal.close());
+      closeBtn.addEventListener('click', () => !isSubmitting && modal.close());
+      okBtn.addEventListener('click', async () => {
+        if (isSubmitting || !activeOnConfirm) return;
+        isSubmitting = true; okBtn.disabled = true; okLabel.textContent = 'Processing...';
+        try { await activeOnConfirm(); modal.close(); } finally { isSubmitting = false; okBtn.disabled = false; okLabel.textContent = 'Confirm'; }
+      });
+
+      function useConfirm({ title, message, confirmLabel = 'Confirm', onConfirm }) {
+        titleEl.textContent = title; descEl.textContent = message; okLabel.textContent = confirmLabel; activeOnConfirm = onConfirm;
+        modal.showModal();
+      }
+      function showToast(type, title, description) {
+        const styles = {
+          success: { wrap: 'bg-success-container text-success', bar: 'bg-accent-green', icon: 'check-circle-2' },
+          info:    { wrap: 'bg-primary-container text-primary', bar: 'bg-primary', icon: 'info' }
+        };
+        const cfg = styles[type] || styles.info;
+        const toast = document.createElement('div');
+        toast.className = 'toast-enter pointer-events-auto relative overflow-hidden bg-surface border border-border rounded shadow-lg p-gutter-lg flex items-start gap-gutter-md';
+        toast.innerHTML = `<div class="w-8 h-8 rounded-full ${cfg.wrap} flex items-center justify-center flex-shrink-0"><i data-lucide="${cfg.icon}" class="w-4 h-4"></i></div><div class="flex-1 min-w-0"><p class="font-title text-title-sm text-on-surface">${title}</p><p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">${description}</p></div><div class="absolute bottom-0 left-0 h-1 w-full ${cfg.bar}"></div>`;
+        toastContainer.prepend(toast);
+      try {
+        const savedPhoto = localStorage.getItem('fleetcore_profile_photo');
+        document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+          const init = img.parentElement && img.parentElement.querySelector('[data-profile-initials]');
+          if (savedPhoto === 'none') {
+            img.hidden = true;
+            if (init) init.hidden = false;
+          } else if (savedPhoto && savedPhoto.startsWith('data:image/')) {
+            img.src = savedPhoto;
+            img.hidden = false;
+            if (init) init.hidden = true;
+          }
+        });
+      } catch (_) {}
+if (window.lucide) lucide.createIcons();
+        setTimeout(() => { if (toast.isConnected) toast.remove(); }, 4500);
+      }
+      let pendingDriverPhoto = '';
+
+      function setDriverPhotoPreview(src) {
+        pendingDriverPhoto = src || '';
+        const img = document.getElementById('driver-photo-preview');
+        const ph = document.getElementById('driver-photo-placeholder');
+        const rem = document.getElementById('driver-photo-remove-btn');
+        if (!img || !ph || !rem) return;
+        if (src) {
+          img.src = src;
+          img.hidden = false;
+          ph.hidden = true;
+          rem.hidden = false;
+        } else {
+          img.src = '';
+          img.hidden = true;
+          ph.hidden = false;
+          rem.hidden = true;
+        }
+      }
+
+      function clearAddDriverErrors() {
+        ['driver-name-input', 'driver-phone-input', 'driver-license-input', 'driver-expiry-input'].forEach((id) => {
+          const el = document.getElementById(id);
+          const err = document.getElementById('err-' + id);
+          if (el) {
+            el.classList.remove('border-danger');
+            el.classList.add('border-border-strong');
+          }
+          if (err) err.hidden = true;
+        });
+      }
+
+      function closeCustomSelects(exceptWrap = null) {
+        document.querySelectorAll('[data-custom-select]').forEach((wrap) => {
+          if (wrap === exceptWrap) return;
+          const menu = wrap.querySelector('[data-custom-select-menu]');
+          const trigger = wrap.querySelector('[data-custom-select-trigger]');
+          const chevron = wrap.querySelector('[data-custom-select-chevron]');
+          if (menu) menu.hidden = true;
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.classList.remove('rotate-180');
+        });
+      }
+
+      function syncCustomSelects() {
+        document.querySelectorAll('select[data-enhanced-select="true"]').forEach((select) => {
+          const wrap = select.closest('[data-custom-select]');
+          if (!wrap) return;
+          const label = wrap.querySelector('[data-custom-select-label]');
+          const menu = wrap.querySelector('[data-custom-select-menu]');
+          const selectedOpt = select.options[select.selectedIndex];
+          if (label && selectedOpt) {
+            label.textContent = selectedOpt.textContent;
+          }
+          if (menu) {
+            menu.querySelectorAll('[data-custom-select-option]').forEach((optBtn) => {
+              const isSelected = optBtn.getAttribute('data-value') === select.value;
+              optBtn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+              optBtn.className = isSelected
+                ? 'w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm text-body-sm text-left bg-primary-container text-primary font-medium transition-colors duration-state-change'
+                : 'w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm text-body-sm text-left text-on-surface hover:bg-surface-subtle transition-colors duration-state-change';
+              const checkIcon = optBtn.querySelector('[data-custom-select-check]');
+              if (checkIcon) checkIcon.hidden = !isSelected;
+            });
+          }
+        });
+      }
+
+      function initCustomSelects() {
+        document.querySelectorAll('select').forEach((select) => {
+          if (select.dataset.enhancedSelect === 'true') return;
+          select.dataset.enhancedSelect = 'true';
+          const wrap = document.createElement('div');
+          wrap.setAttribute('data-custom-select', 'true');
+          wrap.className = 'relative w-full';
+          select.parentNode.insertBefore(wrap, select);
+          wrap.appendChild(select);
+          select.classList.add('sr-only');
+          select.tabIndex = -1;
+
+          const trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.setAttribute('data-custom-select-trigger', 'true');
+          trigger.setAttribute('aria-haspopup', 'listbox');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.className = 'w-full flex items-center justify-between gap-gutter-sm rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface hover:border-dark-navy/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change text-left';
+
+          const label = document.createElement('span');
+          label.setAttribute('data-custom-select-label', 'true');
+          label.className = 'truncate';
+
+          const chevron = document.createElement('i');
+          chevron.setAttribute('data-lucide', 'chevron-down');
+          chevron.setAttribute('data-custom-select-chevron', 'true');
+          chevron.setAttribute('aria-hidden', 'true');
+          chevron.className = 'w-4 h-4 text-on-surface-variant flex-shrink-0 transition-transform duration-150';
+
+          trigger.appendChild(label);
+          trigger.appendChild(chevron);
+
+          const menu = document.createElement('div');
+          menu.setAttribute('data-custom-select-menu', 'true');
+          menu.setAttribute('role', 'listbox');
+          menu.hidden = true;
+          menu.className = 'fixed z-[60] bg-surface border border-border rounded-md shadow-xl py-1 max-h-60 overflow-y-auto overlay-scroll';
+
+          Array.from(select.options).forEach((opt) => {
+            const optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            optBtn.setAttribute('role', 'option');
+            optBtn.setAttribute('data-custom-select-option', 'true');
+            optBtn.setAttribute('data-value', opt.value);
+
+            const optText = document.createElement('span');
+            optText.textContent = opt.textContent;
+            optText.className = 'truncate';
+
+            const checkIcon = document.createElement('i');
+            checkIcon.setAttribute('data-lucide', 'check');
+            checkIcon.setAttribute('data-custom-select-check', 'true');
+            checkIcon.setAttribute('aria-hidden', 'true');
+            checkIcon.className = 'w-3.5 h-3.5 text-primary flex-shrink-0';
+            checkIcon.hidden = true;
+
+            optBtn.appendChild(optText);
+            optBtn.appendChild(checkIcon);
+            optBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              select.value = opt.value;
+              select.dispatchEvent(new Event('change', { bubbles: true }));
+              syncCustomSelects();
+              closeCustomSelects();
+              trigger.focus();
+            });
+            menu.appendChild(optBtn);
+          });
+
+          trigger.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const willOpen = menu.hidden;
+            closeCustomSelects(wrap);
+            if (!willOpen) {
+              menu.hidden = true;
+              trigger.setAttribute('aria-expanded', 'false');
+              chevron.classList.remove('rotate-180');
+              return;
+            }
+            const rect = trigger.getBoundingClientRect();
+            menu.style.width = `${Math.max(rect.width, 180)}px`;
+            menu.style.left = `${rect.left}px`;
+            menu.hidden = false;
+            const menuH = menu.offsetHeight || 160;
+            const spaceBelow = window.innerHeight - rect.bottom;
+            if (spaceBelow < menuH + 12 && rect.top > menuH + 12) {
+              menu.style.top = `${rect.top - menuH - 4}px`;
+            } else {
+              menu.style.top = `${rect.bottom + 4}px`;
+            }
+            trigger.setAttribute('aria-expanded', 'true');
+            chevron.classList.add('rotate-180');
+          });
+
+          select.addEventListener('change', () => syncCustomSelects());
+          if (select.form) {
+            select.form.addEventListener('reset', () => {
+              setTimeout(() => syncCustomSelects(), 0);
+            });
+          }
+          wrap.appendChild(trigger);
+          wrap.appendChild(menu);
+        });
+        syncCustomSelects();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function formatPhilippineMobile(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        let subscriber = '';
+        if (digits.startsWith('00639') && digits.length >= 14) {
+          subscriber = digits.slice(4, 14);
+        } else if (digits.startsWith('639') && digits.length >= 12) {
+          subscriber = digits.slice(2, 12);
+        } else if (digits.startsWith('09') && digits.length >= 11) {
+          subscriber = digits.slice(1, 11);
+        } else if (digits.startsWith('9') && digits.length >= 10) {
+          subscriber = digits.slice(0, 10);
+        }
+        if (subscriber.length === 10 && subscriber.startsWith('9')) {
+          return `+63 ${subscriber.slice(0, 3)} ${subscriber.slice(3, 6)} ${subscriber.slice(6, 10)}`;
+        }
+        return null;
+      }
+
+      function attachPhilippinePhoneFormatter(inputEl, onFormatted) {
+        if (!inputEl) return;
+        const apply = () => {
+          const formatted = formatPhilippineMobile(inputEl.value);
+          if (formatted) {
+            inputEl.value = formatted;
+            if (typeof onFormatted === 'function') onFormatted();
+          }
+        };
+        inputEl.addEventListener('input', apply);
+        inputEl.addEventListener('blur', apply);
+      }
+
+      const driverPhoneInput = document.getElementById('driver-phone-input');
+      attachPhilippinePhoneFormatter(driverPhoneInput, () => {
+        driverPhoneInput.classList.remove('border-danger');
+        driverPhoneInput.classList.add('border-border-strong');
+        const err = document.getElementById('err-driver-phone-input');
+        if (err) err.hidden = true;
+      });
+      attachPhilippinePhoneFormatter(document.getElementById('drawer-driver-phone'));
+      attachPhilippinePhoneFormatter(document.getElementById('profile-phone-input'));
+
+      function updateAddDriverResetState() {
+        const resetBtn = document.getElementById('driver-reset-btn');
+        if (!resetBtn) return;
+        const nameVal = (document.getElementById('driver-name-input')?.value || '').trim();
+        const phoneVal = (document.getElementById('driver-phone-input')?.value || '').trim();
+        const licenseVal = (document.getElementById('driver-license-input')?.value || '').trim();
+        const expiryVal = (document.getElementById('driver-expiry-input')?.value || '').trim();
+        const isComplete = Boolean(nameVal && formatPhilippineMobile(phoneVal) && licenseVal && expiryVal);
+        resetBtn.disabled = !isComplete;
+      }
+
+      const addDriverForm = document.getElementById('add-driver-form');
+      if (addDriverForm) {
+        addDriverForm.addEventListener('input', updateAddDriverResetState);
+        addDriverForm.addEventListener('change', updateAddDriverResetState);
+        addDriverForm.addEventListener('reset', () => {
+          setTimeout(updateAddDriverResetState, 0);
+        });
+
+        addDriverForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          clearAddDriverErrors();
+          const nameEl = document.getElementById('driver-name-input');
+          const phoneEl = document.getElementById('driver-phone-input');
+          const licenseEl = document.getElementById('driver-license-input');
+          const expiryEl = document.getElementById('driver-expiry-input');
+          let valid = true;
+
+          [nameEl, phoneEl, licenseEl, expiryEl].forEach((field) => {
+            if (!field || !field.value.trim()) {
+              valid = false;
+              if (field) {
+                field.classList.remove('border-border-strong');
+                field.classList.add('border-danger');
+                const err = document.getElementById('err-' + field.id);
+                if (err) {
+                  if (field === phoneEl) err.textContent = 'Contact number is required.';
+                  err.hidden = false;
+                }
+              }
+            }
+          });
+
+          if (phoneEl && phoneEl.value.trim()) {
+            const formattedPhone = formatPhilippineMobile(phoneEl.value);
+            if (formattedPhone) {
+              phoneEl.value = formattedPhone;
+            } else {
+              valid = false;
+              phoneEl.classList.remove('border-border-strong');
+              phoneEl.classList.add('border-danger');
+              const err = document.getElementById('err-driver-phone-input');
+              if (err) {
+                err.textContent = 'Enter a valid PH mobile number (e.g. +63 917 555 0198).';
+                err.hidden = false;
+              }
+            }
+          }
+
+          if (!valid) {
+            showToast('info', 'Missing Required Fields', 'Please complete all highlighted driver fields before saving.');
+            return;
+          }
+
+          const name = nameEl.value.trim();
+          const phone = phoneEl.value.trim();
+          const license = licenseEl.value.trim();
+          const rawExpiry = expiryEl.value.trim();
+          const expDate = rawExpiry ? new Date(rawExpiry + 'T00:00:00') : null;
+          const formattedExpiry = expDate && !isNaN(expDate.getTime())
+            ? expDate.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+            : rawExpiry;
+          const restriction = document.getElementById('driver-restriction-select').value || 'Prof. 1, 2, 3';
+          const unit = document.getElementById('driver-unit-select').value || 'Unassigned';
+          const status = document.getElementById('driver-status-select').value || 'Available';
+          const notes = (document.getElementById('driver-notes-input')?.value || '').trim();
+          const statusCls = status === 'Available'
+            ? 'bg-success-container text-on-success-container'
+            : status === 'On Trip'
+              ? 'bg-primary-container text-on-primary-container'
+              : 'bg-warning-container text-on-warning-container';
+
+          const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'DR';
+          const avatarHtml = pendingDriverPhoto
+            ? `<img src="${pendingDriverPhoto}" alt="${name}" class="w-20 h-24 rounded-md object-cover object-top border border-border-strong flex-shrink-0">`
+            : `<div class="w-20 h-24 rounded-md bg-dark-navy text-on-dark-navy border border-border-strong flex items-center justify-center font-label text-title-md flex-shrink-0" aria-hidden="true">${initials}</div>`;
+
+          useConfirm({
+            title: 'Save New Driver?',
+            message: `Add ${name} (${license}) to the driver roster${unit !== 'Unassigned' ? ` assigned to ${unit}` : ''}?`,
+            confirmLabel: 'Confirm & Save',
+            onConfirm: () => {
+              const grid = document.getElementById('drivers-grid');
+              if (grid) {
+                const card = document.createElement('article');
+                card.setAttribute('data-driver-id', 'DRV-' + Date.now());
+                card.setAttribute('data-driver-status', status);
+                card.setAttribute('data-driver-phone', phone);
+                card.setAttribute('data-driver-restriction', restriction);
+                card.setAttribute('data-driver-notes', notes);
+                card.className = 'bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change';
+                card.innerHTML = `
+                  <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                    <div class="flex items-center gap-gutter-lg min-w-0">
+                      ${avatarHtml}
+                      <div class="min-w-0">
+                        <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight">${name}</h4>
+                        <p class="font-mono text-mono-md text-on-surface-variant tabular-nums mt-0.5">${license}</p>
+                        <p class="font-mono text-label-sm text-on-surface-variant tabular-nums mt-1">${phone}</p>
+                      </div>
+                    </div>
+                    <span data-driver-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${statusCls} font-label text-label-sm flex-shrink-0">${status}</span>
+                  </div>
+                  <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-border grid grid-cols-3 gap-gutter-sm text-body-sm">
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Unit</p>
+                      <p data-driver-unit class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">${unit}</p>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Restriction</p>
+                      <p data-driver-restriction-label class="font-mono text-body-sm text-on-surface mt-0.5">${restriction}</p>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">License Expiry</p>
+                      <p data-driver-expiry class="font-body text-body-sm text-on-surface tabular-nums mt-0.5">${formattedExpiry}</p>
+                    </div>
+                  </div>
+                  <footer class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                    <button type="button" onclick="FleetUI.openDriverDrawer(this.closest('article'))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Manage</button>
+                  </footer>
+                `;
+                grid.prepend(card);
+                filterDrivers();
+              }
+
+              addDriverForm.reset();
+              setDriverPhotoPreview('');
+              clearAddDriverErrors();
+              syncCustomSelects();
+              updateAddDriverResetState();
+              const dlg = document.getElementById('add-driver-modal');
+              if (dlg && dlg.open) dlg.close();
+              showToast('success', 'Driver Added', `${name} (${license}) has been added to the driver roster.`);
+            }
+          });
+        });
+      }
+
+      let activeDriverCard = null;
+      function filterDrivers() {
+        const q = (document.getElementById('driver-search-input')?.value || '').trim().toLowerCase();
+        const st = document.getElementById('driver-status-filter')?.value || 'All';
+        const cards = document.querySelectorAll('#drivers-grid article');
+        let visible = 0;
+        cards.forEach((card) => {
+          const text = (card.textContent + ' ' + (card.getAttribute('data-driver-phone') || '') + ' ' + (card.getAttribute('data-driver-restriction') || '')).toLowerCase();
+          const cardSt = card.getAttribute('data-driver-status') || (card.querySelector('[data-driver-status-pill]')?.textContent || '').trim();
+          const match = (!q || text.includes(q)) && (st === 'All' || cardSt === st);
+          card.hidden = !match;
+          if (match) visible += 1;
+        });
+        const countLabel = document.getElementById('drivers-count-label');
+        if (countLabel) {
+          countLabel.textContent = `Showing ${visible} of ${40 + cards.length} drivers`;
+        }
+        const empty = document.getElementById('drivers-empty-state');
+        if (empty) empty.hidden = visible > 0;
+      }
+      function toIsoDate(label) {
+        const parsed = new Date(label);
+        if (isNaN(parsed.getTime())) return '';
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, '0');
+        const d = String(parsed.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      function statusPillClasses(status) {
+        if (status === 'Available') return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm flex-shrink-0';
+        if (status === 'On Trip') return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex-shrink-0';
+        return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm flex-shrink-0';
+      }
+
+      return {
+        initCustomSelects,
+        closeCustomSelects,
+        clearAddDriverErrors,
+        filterDrivers,
+        openDriverDrawer: (card) => {
+          if (!card) return;
+          activeDriverCard = card;
+          const name = (card.querySelector('h4')?.textContent || '').trim();
+          const license = (card.querySelector('p.font-mono')?.textContent || '').trim();
+          const status = (card.querySelector('[data-driver-status-pill]')?.textContent || 'Available').trim();
+          const unit = (card.querySelector('[data-driver-unit]')?.textContent || 'Unassigned').trim();
+          const expiryText = (card.querySelector('[data-driver-expiry]')?.textContent || '').trim();
+          const phone = card.getAttribute('data-driver-phone') || '+63 917 555 0198';
+          const restriction = card.getAttribute('data-driver-restriction') || 'Prof. 1, 2, 3';
+          const notes = card.getAttribute('data-driver-notes') || '';
+
+          const avatarBox = document.getElementById('drawer-driver-avatar');
+          const cardImg = card.querySelector('img');
+          if (avatarBox) {
+            if (cardImg) {
+              avatarBox.innerHTML = `<img src="${cardImg.getAttribute('src')}" alt="${name}" class="w-full h-full object-cover">`;
+            } else {
+              const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'DR';
+              avatarBox.textContent = initials;
+            }
+          }
+
+          document.getElementById('drawer-driver-title').textContent = name || 'Driver Profile';
+          document.getElementById('drawer-driver-license-subtitle').textContent = license;
+          const badge = document.getElementById('drawer-driver-status-badge');
+          if (badge) {
+            badge.textContent = status;
+            badge.className = statusPillClasses(status);
+          }
+
+          document.getElementById('drawer-driver-name').value = name;
+          document.getElementById('drawer-driver-phone').value = formatPhilippineMobile(phone) || phone;
+          document.getElementById('drawer-driver-license').value = license;
+          document.getElementById('drawer-driver-expiry').value = toIsoDate(expiryText);
+          document.getElementById('drawer-driver-restriction').value = restriction;
+          document.getElementById('drawer-driver-unit').value = unit;
+          document.getElementById('drawer-driver-status').value = status;
+          document.getElementById('drawer-driver-notes').value = notes;
+          syncCustomSelects();
+
+          const dlg = document.getElementById('driver-detail-drawer');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        closeDriverDrawer: () => {
+          closeCustomSelects();
+          const dlg = document.getElementById('driver-detail-drawer');
+          if (dlg && dlg.open) dlg.close();
+        },
+        saveDriverDrawer: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('drawer-driver-name').value.trim();
+          const phoneInput = document.getElementById('drawer-driver-phone');
+          const formattedPhone = formatPhilippineMobile(phoneInput.value);
+          if (!formattedPhone) {
+            showToast('info', 'Invalid Contact Number', 'Enter a valid Philippine mobile number (e.g. +63 917 555 0198).');
+            phoneInput.focus();
+            return;
+          }
+          phoneInput.value = formattedPhone;
+          const license = document.getElementById('drawer-driver-license').value.trim();
+          const rawExpiry = document.getElementById('drawer-driver-expiry').value.trim();
+          const expDate = rawExpiry ? new Date(rawExpiry + 'T00:00:00') : null;
+          const formattedExpiry = expDate && !isNaN(expDate.getTime())
+            ? expDate.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+            : rawExpiry;
+          const restriction = document.getElementById('drawer-driver-restriction').value;
+          const unit = document.getElementById('drawer-driver-unit').value || 'Unassigned';
+          const status = document.getElementById('drawer-driver-status').value || 'Available';
+          const notes = document.getElementById('drawer-driver-notes').value.trim();
+
+          useConfirm({
+            title: 'Save Driver Changes?',
+            message: `Update ${name}'s roster record (${status} · ${unit})?`,
+            confirmLabel: 'Save Changes',
+            onConfirm: () => {
+              if (activeDriverCard) {
+                const h4 = activeDriverCard.querySelector('h4');
+                const licP = activeDriverCard.querySelector('p.font-mono');
+                const pill = activeDriverCard.querySelector('[data-driver-status-pill]');
+                const unitEl = activeDriverCard.querySelector('[data-driver-unit]');
+                const restrEl = activeDriverCard.querySelector('[data-driver-restriction-label]');
+                const expEl = activeDriverCard.querySelector('[data-driver-expiry]');
+                if (h4) h4.textContent = name;
+                if (licP) licP.textContent = license;
+                if (pill) {
+                  pill.textContent = status;
+                  pill.className = statusPillClasses(status);
+                }
+                if (unitEl) unitEl.textContent = unit;
+                if (restrEl) restrEl.textContent = restriction;
+                if (expEl && formattedExpiry) expEl.textContent = formattedExpiry;
+                activeDriverCard.setAttribute('data-driver-status', status);
+                activeDriverCard.setAttribute('data-driver-phone', formattedPhone);
+                activeDriverCard.setAttribute('data-driver-restriction', restriction);
+                activeDriverCard.setAttribute('data-driver-notes', notes);
+                filterDrivers();
+              }
+              const dlg = document.getElementById('driver-detail-drawer');
+              if (dlg && dlg.open) dlg.close();
+              showToast('success', 'Driver Updated', `${name}'s profile and dispatch assignment have been saved.`);
+            }
+          });
+        },
+        openAddDriverModal: () => {
+          clearAddDriverErrors();
+          updateAddDriverResetState();
+          const dlg = document.getElementById('add-driver-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+          const nameInput = document.getElementById('driver-name-input');
+          if (nameInput) nameInput.focus();
+        },
+        closeAddDriverModal: () => {
+          closeCustomSelects();
+          const dlg = document.getElementById('add-driver-modal');
+          if (dlg && dlg.open) dlg.close();
+        },
+        handleDriverPhotoUpload: (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            setDriverPhotoPreview(ev.target.result);
+            showToast('info', 'Photo Attached', `Loaded ${file.name} for the new driver.`);
+          };
+          reader.readAsDataURL(file);
+        },
+        removeDriverPhoto: () => {
+          setDriverPhotoPreview('');
+          const inp = document.getElementById('driver-photo-input');
+          if (inp) inp.value = '';
+        },
+        toggleAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (!dlg) return;
+          const willOpen = dlg.hidden;
+          dlg.hidden = !willOpen;
+          if (backdrop) backdrop.hidden = !willOpen;
+          if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        },
+        openProfileSettings: () => {
+          const dlg = document.getElementById('profile-settings-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        saveProfileSettings: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('profile-name-input').value.trim();
+          const role = document.getElementById('profile-role-input').value.trim();
+          const footer = document.querySelector('.sidebar-footer .sidebar-label');
+          if (footer && name && role) {
+            const ps = footer.querySelectorAll('p');
+            if (ps[0]) ps[0].textContent = name;
+            if (ps[1]) ps[1].textContent = role;
+          }
+          const menuTitle = document.getElementById('account-menu-title');
+          if (menuTitle && name) menuTitle.textContent = name;
+          document.getElementById('profile-settings-modal').close();
+          FleetUI.showToast('success', 'Profile Updated', 'Your personal profile settings have been saved.');
+        },
+        closeAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (dlg) dlg.hidden = true;
+          if (backdrop) backdrop.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        },
+        showToast,
+        openDrawer: () => document.getElementById('mobile-drawer').showModal(),
+        toggleSidebar: () => {
+          const sidebar = document.getElementById('app-sidebar');
+          const next = sidebar.getAttribute('data-collapsed') !== 'true';
+          sidebar.setAttribute('data-collapsed', next ? 'true' : 'false');
+          document.getElementById('sidebar-collapse-icon').setAttribute('data-lucide', next ? 'panel-left-open' : 'panel-left-close');
+          if (window.lucide) lucide.createIcons();
+          try { localStorage.setItem('fleetcore_sidebar_collapsed', next ? '1' : '0'); } catch (_) {}
+        },
+        confirmRenewalNotice: (name) => useConfirm({
+          title: 'Send Renewal Reminder?',
+          message: `Send SMS and email license renewal notice to ${name}?`,
+          confirmLabel: 'Send Notice',
+          onConfirm: () => new Promise(res => setTimeout(() => { showToast('success', 'Reminder Sent', `${name} has been notified about LTO license renewal.`); res(); }, 500))
+        }),
+        confirmSuspendDriver: (name) => useConfirm({
+          title: `Update ${name}'s Status?`,
+          message: `Toggle dispatch availability for ${name}?`,
+          confirmLabel: 'Update Status',
+          onConfirm: () => new Promise(res => setTimeout(() => { showToast('info', 'Status Updated', `${name}'s dispatch roster status has been saved.`); res(); }, 500))
+        }),
+        confirmLogout: () => useConfirm({
+          title: 'Log Out?',
+          message: 'Are you sure you want to log out of your account?',
+          confirmLabel: 'Log Out',
+          onConfirm: () => new Promise(res => setTimeout(() => { showToast('info', 'Signed Out', 'Your session has been securely closed.'); res(); }, 500))
+        })
+      };
+    })();
+    document.addEventListener('click', (e) => {
+      const dlg = document.getElementById('account-menu-modal');
+      const btn = document.getElementById('account-menu-btn');
+      if (dlg && !dlg.hidden && !dlg.contains(e.target) && btn && !btn.contains(e.target)) {
+        FleetUI.closeAccountMenu();
+      }
+      if (!e.target.closest || !e.target.closest('[data-custom-select]')) {
+        FleetUI.closeCustomSelects();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        FleetUI.closeAccountMenu();
+        FleetUI.closeCustomSelects();
+      }
+    });
+    window.addEventListener('resize', () => FleetUI.closeCustomSelects());
+    window.addEventListener('scroll', () => FleetUI.closeCustomSelects(), { passive: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      try { if (localStorage.getItem('fleetcore_sidebar_collapsed') === '1') { document.getElementById('app-sidebar').setAttribute('data-collapsed', 'true'); document.getElementById('sidebar-collapse-icon').setAttribute('data-lucide', 'panel-left-open'); } } catch (_) {}
+      const sidebarEl = document.getElementById('app-sidebar');
+      if (sidebarEl) {
+        sidebarEl.addEventListener('wheel', (e) => {
+          const nav = sidebarEl.querySelector('nav');
+          if (!nav || !nav.contains(e.target) || nav.scrollHeight <= nav.clientHeight + 2) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const atTop = nav.scrollTop <= 0 && e.deltaY < 0;
+          const atBottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 2 && e.deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, { passive: false });
+      }
+
+      const addBtn = document.getElementById('add-driver-btn');
+      const floatingAddBtn = document.getElementById('floating-add-driver-btn');
+      if (addBtn && floatingAddBtn) {
+        let hideTimer;
+        const scheduleHide = () => {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { floatingAddBtn.hidden = true; }, 2500);
+        };
+        const updateFloatingBtn = (fromScroll = false) => {
+          const pastHeader = addBtn.getBoundingClientRect().bottom <= 64;
+          if (!pastHeader) {
+            clearTimeout(hideTimer);
+            floatingAddBtn.hidden = true;
+            return;
+          }
+          if (fromScroll) {
+            floatingAddBtn.hidden = false;
+            scheduleHide();
+          }
+        };
+        floatingAddBtn.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        floatingAddBtn.addEventListener('mouseleave', () => {
+          if (!floatingAddBtn.hidden) scheduleHide();
+        });
+        floatingAddBtn.addEventListener('focusin', () => clearTimeout(hideTimer));
+        floatingAddBtn.addEventListener('focusout', () => {
+          if (!floatingAddBtn.hidden) scheduleHide();
+        });
+        window.addEventListener('scroll', () => updateFloatingBtn(true), { passive: true });
+        updateFloatingBtn(false);
+      }
+
+      FleetUI.initCustomSelects();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

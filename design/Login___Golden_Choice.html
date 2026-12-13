@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Editorial Logistics — Golden Choice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#121316',
+            'obsidian-card': '#1C1E24',
+            stone: '#F5F3EF',
+            ivory: '#FFFFFF',
+            amber: '#D99B26',
+            'amber-bright': '#F5C451',
+            ink: '#1A1C20',
+            'ink-muted': '#5B606B',
+            'stone-border': '#DFDBD2',
+            danger: '#C93B3B',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(20, 22, 25, 0.72); }
+  </style>
+</head>
+<body class="bg-stone text-ink font-sans antialiased">
+
+  <div class="min-h-screen lg:h-dvh lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+    <!-- Left Editorial Photo Hero (7 columns) -->
+    <aside class="hidden lg:flex lg:col-span-7 min-h-0 relative bg-obsidian text-ivory overflow-hidden flex-col justify-between p-6 lg:p-7 xl:p-10">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKynDqEZ4O9RqyNk04cPACv5OA6GcXr5p7_f-q5JEyR2wIy8wtRGiAIel0KhmwtGM0gL9SDKdBK57lwoc88lbbgjDccJL0xTP10hRpQVqP7FyYBaU19Z6-y0_LbLGhjrC4HDgIZA_jwN-Y41Yx1c1bmARGZZczbB53QZg42DNyGsWcl2F3JTl-_79jK1KEo1dyHN0ibC7i4ulFpdtUQzWrYA4d35TG8vTyd3-FsgqPNJ5se7KTgOAYcQzAK0wTTg" alt="Commercial cargo truck on highway at golden hour" class="absolute inset-0 w-full h-full object-cover opacity-55" data-stitch-original-src="ee762d90efac9682===../../images/login_editorial_truck.jpg">
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(18,19,22,0.72) 0%, rgba(18,19,22,0.45) 45%, rgba(18,19,22,0.94) 100%);"></div>
+
+      <!-- Top Editorial Masthead -->
+      <div class="relative z-10 flex items-center justify-between border-b border-ivory/20 pb-4 xl:pb-5">
+        <div class="flex items-center gap-3.5 xl:gap-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-9 xl:h-11 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+          <div>
+            <p class="font-serif italic font-bold text-xl xl:text-2xl tracking-tight text-amber-bright leading-none uppercase">Golden Choice</p>
+            <p class="font-sans text-[11px] xl:text-xs tracking-widest uppercase text-ivory/90 mt-1">
+              Saver&#39;s Trade and General Merchandise Corporation
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Editorial Narrative + Glass Feature Strip -->
+      <div class="relative z-10 space-y-4 xl:space-y-6 max-w-2xl">
+        <div>
+          <h2 class="font-serif text-2xl xl:text-4xl font-bold leading-tight text-ivory text-balance">
+            Centralized fleet control for Philippine logistics.
+          </h2>
+          <p class="font-sans text-xs xl:text-base text-ivory/85 mt-2 xl:mt-3 leading-relaxed text-pretty max-w-xl">
+            Monitor active vehicles, driver assignments, trip dispatches, fuel consumption, and preventive maintenance from one unified platform.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5 xl:gap-5 pt-4 xl:pt-5 border-t border-ivory/20">
+          <div class="bg-obsidian-card/85 border border-ivory/15 rounded-lg p-3 xl:p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="shield-check" class="w-4 h-4 text-amber-bright flex-shrink-0" aria-hidden="true"></i>
+              <p class="font-sans font-semibold text-xs xl:text-sm text-ivory">Role-Based Access Control</p>
+            </div>
+            <p class="font-sans text-[11px] xl:text-xs text-ivory/80 leading-relaxed">Admin and Staff permissions enforced by Firebase Authentication.</p>
+          </div>
+
+          <div class="bg-obsidian-card/85 border border-ivory/15 rounded-lg p-3 xl:p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-bright flex-shrink-0" aria-hidden="true"></i>
+              <p class="font-sans font-semibold text-xs xl:text-sm text-ivory">Live Dispatch &amp; GPS Telemetry</p>
+            </div>
+            <p class="font-sans text-[11px] xl:text-xs text-ivory/80 leading-relaxed">Real-time trip status, maintenance alerts, and delivery tracking.</p>
+          </div>
+        </div>
+
+        <p class="font-sans text-[11px] xl:text-xs tracking-wide uppercase text-ivory/75">
+          FleetCore PH · Enterprise Fleet Management System
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Warm Stone Sign-In Column (5 columns) -->
+    <main class="lg:col-span-5 min-h-0 lg:overflow-y-auto flex flex-col items-center justify-center p-5 sm:p-6 lg:p-8 bg-stone">
+      <div class="w-full max-w-md space-y-4 sm:space-y-5 my-auto">
+
+        <div class="flex lg:hidden flex-col items-center text-center mb-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-11 w-auto object-contain" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+        </div>
+
+        <div>
+          <h1 class="font-serif text-3xl font-bold text-ink">Sign in to your account</h1>
+          <p class="font-sans text-sm text-ink-muted mt-1.5">
+            Enter your work email and password to continue.
+          </p>
+        </div>
+
+        <section class="bg-ivory border border-stone-border rounded-xl p-6 sm:p-7 shadow-sm space-y-5">
+          <div id="auth-alert-slot" hidden></div>
+
+          <form id="login-form" novalidate class="space-y-4">
+            <div>
+              <label for="login-email" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1.5">
+                Email Address <span class="text-danger">*</span>
+              </label>
+              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="carlos.mendoza@fleetcore.ph" class="w-full rounded-lg border-stone-border bg-stone/50 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+              <p id="err-login-email" hidden class="font-sans text-xs text-danger mt-1">Please enter a valid work email address.</p>
+            </div>
+
+            <div>
+              <label for="login-password" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1.5">
+                Password <span class="text-danger">*</span>
+              </label>
+              <div class="relative">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full pr-10 rounded-lg border-stone-border bg-stone/50 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+                <button type="button" onclick="AuthUI.togglePassword(&#39;login-password&#39;, this)" aria-label="Show password" class="absolute inset-y-0 right-0 px-3 flex items-center text-ink-muted hover:text-ink">
+                  <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p id="err-login-password" hidden class="font-sans text-xs text-danger mt-1">Password is required.</p>
+              <div class="flex justify-end mt-1.5">
+                <button type="button" onclick="AuthUI.openResetModal()" class="font-sans font-semibold text-xs text-ink hover:text-amber underline">
+                  Forgot password?
+                </button>
+              </div>
+            </div>
+
+            <button id="login-submit-btn" type="submit" class="w-full py-2.5 px-4 rounded-lg bg-obsidian text-ivory hover:bg-amber hover:text-obsidian font-sans font-semibold text-sm transition-colors">
+              <span id="login-submit-label">Sign In</span>
+            </button>
+          </form>
+
+          <div class="pt-4 border-t border-stone-border text-center">
+            <p class="font-sans text-xs text-ink-muted">
+              Need a staff account?
+              <a href="../signup/SignUp.html" class="font-semibold text-ink hover:text-amber underline ml-1">Create an account</a>
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <dialog id="reset-modal" aria-modal="true" aria-labelledby="reset-title" class="m-auto w-full max-w-md bg-ivory text-ink border border-stone-border rounded-xl shadow-xl p-6">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <h2 id="reset-title" class="font-serif text-xl font-bold text-ink">Reset Password</h2>
+        <p class="font-sans text-xs text-ink-muted mt-1">Enter your work email and we&#39;ll send a password reset link.</p>
+      </div>
+      <button type="button" onclick="AuthUI.closeResetModal()" aria-label="Close dialog" class="w-8 h-8 rounded text-ink-muted hover:bg-stone inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </header>
+    <form id="reset-form" novalidate class="space-y-4">
+      <div>
+        <label for="reset-email" class="block font-sans font-semibold text-xs text-ink mb-1">Email Address <span class="text-danger">*</span></label>
+        <input id="reset-email" type="email" placeholder="name@fleetcore.ph" class="w-full rounded-lg border-stone-border bg-stone/50 text-sm text-ink focus:border-amber focus:ring-amber">
+      </div>
+      <footer class="flex items-center justify-end gap-3 pt-4 border-t border-stone-border">
+        <button type="button" onclick="AuthUI.closeResetModal()" class="px-4 py-2 rounded-lg border border-stone-border text-sm font-semibold">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-obsidian text-ivory text-sm font-semibold">Send Reset Link</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast-container" aria-live="polite" class="fixed top-4 right-4 w-96 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <script>
+    const AuthUI = (() => {
+      const resetModal = document.getElementById('reset-modal');
+      const toastContainer = document.getElementById('toast-container');
+      function showToast(title, desc) {
+        const t = document.createElement('div');
+        t.className = 'pointer-events-auto bg-obsidian text-ivory border border-amber/40 rounded-lg shadow-lg p-4';
+        t.innerHTML = `<p class="font-semibold text-sm text-amber-bright">${title}</p><p class="text-xs text-ivory/85 mt-1">${desc}</p>`;
+        toastContainer.prepend(t);
+        setTimeout(() => t.remove(), 4000);
+      }
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const pass = document.getElementById('login-password').value;
+        document.getElementById('err-login-email').hidden = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        document.getElementById('err-login-password').hidden = pass.length > 0;
+        if (!email || !pass) return;
+        showToast('Welcome back', `Signed in as ${email}.`);
+      });
+      document.getElementById('reset-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        resetModal.close();
+        showToast('Reset Link Sent', 'Check your inbox for recovery instructions.');
+      });
+      return {
+        togglePassword: (id, btn) => {
+          const i = document.getElementById(id);
+          i.type = i.type === 'password' ? 'text' : 'password';
+        },
+        openResetModal: () => resetModal.showModal(),
+        closeResetModal: () => resetModal.close()
+      };
+    })();
+    document.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
+  </script>
+
+
+</body></html>

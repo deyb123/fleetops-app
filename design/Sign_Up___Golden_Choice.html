@@ -1,0 +1,620 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Golden Choice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#121316',
+            'obsidian-card': '#1C1E24',
+            stone: '#F5F3EF',
+            ivory: '#FFFFFF',
+            amber: '#D99B26',
+            'amber-bright': '#F5C451',
+            ink: '#1A1C20',
+            'ink-muted': '#5B606B',
+            'stone-border': '#DFDBD2',
+            danger: '#C93B3B',
+            success: '#0E7A4E',
+            warning: '#D98218',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-enter { animation: toastIn 200ms cubic-bezier(0.2, 0, 0, 1); }
+  </style>
+</head>
+<body class="bg-stone text-ink font-sans antialiased">
+
+  <div class="min-h-screen lg:h-dvh lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+    <!-- Left Editorial Photo Hero (Desktop) -->
+    <aside class="hidden lg:flex lg:col-span-6 min-h-0 relative bg-obsidian text-ivory overflow-hidden flex-col justify-between p-6 lg:p-7 xl:p-10">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKynDqEZ4O9RqyNk04cPACv5OA6GcXr5p7_f-q5JEyR2wIy8wtRGiAIel0KhmwtGM0gL9SDKdBK57lwoc88lbbgjDccJL0xTP10hRpQVqP7FyYBaU19Z6-y0_LbLGhjrC4HDgIZA_jwN-Y41Yx1c1bmARGZZczbB53QZg42DNyGsWcl2F3JTl-_79jK1KEo1dyHN0ibC7i4ulFpdtUQzWrYA4d35TG8vTyd3-FsgqPNJ5se7KTgOAYcQzAK0wTTg" alt="Commercial cargo truck on highway at golden hour" class="absolute inset-0 w-full h-full object-cover opacity-55" data-stitch-original-src="ee762d90efac9682===../../images/login_editorial_truck.jpg">
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(18,19,22,0.72) 0%, rgba(18,19,22,0.45) 45%, rgba(18,19,22,0.94) 100%);"></div>
+
+      <!-- Top Editorial Masthead -->
+      <div class="relative z-10 flex items-center justify-between border-b border-ivory/20 pb-4 xl:pb-5">
+        <div class="flex items-center gap-3.5 xl:gap-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-9 xl:h-11 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+          <div>
+            <p class="font-serif italic font-bold text-xl xl:text-2xl tracking-tight text-amber-bright leading-none uppercase">Golden Choice</p>
+            <p class="font-sans text-[11px] xl:text-xs tracking-widest uppercase text-ivory/90 mt-1">
+              Saver&#39;s Trade and General Merchandise Corporation
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Editorial Narrative + Glass Feature Strip -->
+      <div class="relative z-10 space-y-4 xl:space-y-6 max-w-xl">
+        <div>
+          <h2 class="font-serif text-2xl xl:text-4xl font-bold leading-tight text-ivory text-balance">
+            Join your fleet operations team.
+          </h2>
+          <p class="font-sans text-xs xl:text-base text-ivory/85 mt-2 xl:mt-3 leading-relaxed text-pretty">
+            Create your staff account to log fuel transactions, manage deliveries, update trip schedules, and monitor vehicle readiness.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 xl:gap-4 pt-4 xl:pt-5 border-t border-ivory/20">
+          <div class="bg-obsidian-card/85 border border-ivory/15 rounded-lg p-3 xl:p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="lock" class="w-4 h-4 text-amber-bright flex-shrink-0" aria-hidden="true"></i>
+              <p class="font-sans font-semibold text-xs xl:text-sm text-ivory">Enforced Password Security</p>
+            </div>
+            <p class="font-sans text-[11px] xl:text-xs text-ivory/80 leading-relaxed">Strong credential rules protect company fleet and financial records.</p>
+          </div>
+
+          <div class="bg-obsidian-card/85 border border-ivory/15 rounded-lg p-3 xl:p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="user-check" class="w-4 h-4 text-amber-bright flex-shrink-0" aria-hidden="true"></i>
+              <p class="font-sans font-semibold text-xs xl:text-sm text-ivory">Department-Scoped Access</p>
+            </div>
+            <p class="font-sans text-[11px] xl:text-xs text-ivory/80 leading-relaxed">Accounts are provisioned with Staff permissions under Admin oversight.</p>
+          </div>
+        </div>
+
+        <p class="font-sans text-[11px] xl:text-xs tracking-wide uppercase text-ivory/75">
+          FleetCore PH · Enterprise Fleet Management System
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Warm Stone Sign-Up Column -->
+    <main class="lg:col-span-6 min-h-0 lg:overflow-y-auto flex flex-col items-center justify-center p-4 sm:p-6 lg:px-8 lg:py-4 bg-stone">
+      <div class="w-full max-w-lg space-y-2.5 xl:space-y-3.5 my-auto">
+
+        <!-- Mobile Brand Header -->
+        <div class="flex lg:hidden flex-col items-center text-center mb-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-11 w-auto object-contain" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+        </div>
+
+        <div>
+          <h1 class="font-serif text-2xl xl:text-3xl font-bold text-ink">Create your account</h1>
+          <p class="font-sans text-xs xl:text-sm text-ink-muted mt-0.5">
+            Fill in your details below to register for FleetCore PH.
+          </p>
+        </div>
+
+        <!-- Sign Up Card -->
+        <section class="bg-ivory border border-stone-border rounded-xl p-4 sm:p-5 xl:p-6 shadow-sm space-y-2.5 xl:space-y-3.5">
+
+          <div id="signup-alert-slot" hidden></div>
+
+          <form id="signup-form" novalidate class="space-y-2.5 xl:space-y-3">
+
+            <!-- First Name & Last Name -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="fname" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1">
+                  First Name <span class="text-danger">*</span>
+                </label>
+                <input id="fname" name="firstName" type="text" autocomplete="given-name" placeholder="Juan" class="w-full rounded-lg border-stone-border bg-stone/50 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+                <p id="err-fname" hidden class="font-sans text-xs text-danger mt-1">First name is required.</p>
+              </div>
+
+              <div>
+                <label for="lname" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1">
+                  Last Name <span class="text-danger">*</span>
+                </label>
+                <input id="lname" name="lastName" type="text" autocomplete="family-name" placeholder="Dela Cruz" class="w-full rounded-lg border-stone-border bg-stone/50 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+                <p id="err-lname" hidden class="font-sans text-xs text-danger mt-1">Last name is required.</p>
+              </div>
+            </div>
+
+            <!-- Work Email & Contact Number -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="signup-email" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1">
+                  Work Email <span class="text-danger">*</span>
+                </label>
+                <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="juan.delacruz@fleetcore.ph" class="w-full rounded-lg border-stone-border bg-stone/50 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+                <p id="err-signup-email" hidden class="font-sans text-xs text-danger mt-1">Enter a valid work email address.</p>
+              </div>
+
+              <div>
+                <label for="phone" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1">
+                  Contact Number <span class="text-danger">*</span>
+                </label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+63 917 555 0142" class="w-full rounded-lg border-stone-border bg-stone/50 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+                <p id="err-phone" hidden class="font-sans text-xs text-danger mt-1">Contact number is required.</p>
+              </div>
+            </div>
+
+            <!-- Department / Role -->
+            <div>
+              <label for="department" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1">
+                Department / Operational Role <span class="text-danger">*</span>
+              </label>
+              <select id="department" name="department" class="w-full rounded-lg border-stone-border bg-stone/50 py-1.5 text-sm text-ink focus:border-amber focus:ring-amber">
+                <option value>Select department...</option>
+                <option value="Fleet Dispatch">Fleet Dispatch (Staff)</option>
+                <option value="Maintenance &amp; Workshop">Maintenance &amp; Workshop (Staff)</option>
+                <option value="Fuel &amp; Expense Accounting">Fuel &amp; Expense Accounting (Staff)</option>
+                <option value="Delivery Operations">Delivery Operations (Staff)</option>
+              </select>
+              <p id="err-department" hidden class="font-sans text-xs text-danger mt-1">Please select your department.</p>
+            </div>
+
+            <!-- Password & Confirm Password -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="signup-password" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1">
+                  Password <span class="text-danger">*</span>
+                </label>
+                <div class="relative">
+                  <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="Create password" class="w-full pr-9 rounded-lg border-stone-border bg-stone/50 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+                  <button type="button" onclick="SignUpUI.togglePassword(&#39;signup-password&#39;, this)" aria-label="Show password" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-ink-muted hover:text-ink">
+                    <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p id="err-signup-password" hidden class="font-sans text-xs text-danger mt-1">Must meet requirements.</p>
+              </div>
+
+              <div>
+                <label for="confirm-password" class="block font-sans font-semibold text-xs uppercase tracking-wider text-ink mb-1">
+                  Confirm Password <span class="text-danger">*</span>
+                </label>
+                <div class="relative">
+                  <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter password" class="w-full pr-9 rounded-lg border-stone-border bg-stone/50 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+                  <button type="button" onclick="SignUpUI.togglePassword(&#39;confirm-password&#39;, this)" aria-label="Show confirm password" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-ink-muted hover:text-ink">
+                    <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p id="confirm-match-indicator" hidden class="flex items-center gap-1 font-sans text-xs mt-1"></p>
+                <p id="err-confirm-password" hidden class="font-sans text-xs text-danger mt-1">Passwords do not match.</p>
+              </div>
+            </div>
+
+            <!-- Low-key Password Strength & Requirements (revealed on input) -->
+            <div id="password-reqs" hidden class="space-y-1">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-1 rounded-full bg-stone overflow-hidden">
+                  <div id="strength-bar" class="h-full w-0 rounded-full bg-danger transition-colors"></div>
+                </div>
+                <span id="strength-label" class="font-sans text-xs text-ink-muted"></span>
+              </div>
+              <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
+                <li id="rule-len" class="flex items-center gap-1">
+                  <i data-lucide="circle" class="w-3 h-3 flex-shrink-0" aria-hidden="true"></i>
+                  <span>8+ chars</span>
+                </li>
+                <li id="rule-upper" class="flex items-center gap-1">
+                  <i data-lucide="circle" class="w-3 h-3 flex-shrink-0" aria-hidden="true"></i>
+                  <span>Uppercase</span>
+                </li>
+                <li id="rule-num" class="flex items-center gap-1">
+                  <i data-lucide="circle" class="w-3 h-3 flex-shrink-0" aria-hidden="true"></i>
+                  <span>Number</span>
+                </li>
+                <li id="rule-special" class="flex items-center gap-1">
+                  <i data-lucide="circle" class="w-3 h-3 flex-shrink-0" aria-hidden="true"></i>
+                  <span>Symbol</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Terms Agreement -->
+            <div>
+              <label class="inline-flex items-start gap-2 cursor-pointer">
+                <input id="terms-agree" type="checkbox" class="mt-0.5 rounded border-stone-border text-amber focus:ring-amber">
+                <span class="font-sans text-xs text-ink-muted leading-snug">
+                  I confirm my details are accurate and agree to company fleet data security policies.
+                </span>
+              </label>
+              <p id="err-terms-agree" hidden class="font-sans text-xs text-danger mt-1">You must agree to the policy before creating an account.</p>
+            </div>
+
+            <button id="signup-submit-btn" type="submit" class="w-full py-2.5 px-4 rounded-lg bg-obsidian text-ivory hover:bg-amber hover:text-obsidian font-sans font-semibold text-sm transition-colors">
+              <span id="signup-submit-label">Create Account</span>
+            </button>
+          </form>
+
+          <div class="pt-3 border-t border-stone-border text-center">
+            <p class="font-sans text-xs text-ink-muted">
+              Already have an account?
+              <a href="../login-concept-editorial/LoginConceptEditorial.html" class="font-semibold text-ink hover:text-amber underline ml-1">Sign in</a>
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Centralized Toast Container -->
+  <div id="toast-container" aria-live="polite" class="fixed top-4 right-4 w-96 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <script>
+    const SignUpUI = (() => {
+      const toastContainer = document.getElementById('toast-container');
+      const passInput = document.getElementById('signup-password');
+      const confirmInput = document.getElementById('confirm-password');
+      let isSubmitting = false;
+
+      function showToast(type, title, description) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-enter pointer-events-auto bg-obsidian text-ivory border border-amber/40 rounded-lg shadow-lg p-4';
+        toast.innerHTML = `<p class="font-semibold text-sm text-amber-bright">${title}</p><p class="text-xs text-ivory/85 mt-1">${description}</p>`;
+        toastContainer.prepend(toast);
+        setTimeout(() => { if (toast.isConnected) toast.remove(); }, 4500);
+      }
+
+      function evaluatePassword(val) {
+        const reqs = document.getElementById('password-reqs');
+        if (reqs) reqs.hidden = val.length === 0;
+
+        const rules = {
+          len: val.length >= 8,
+          upper: /[A-Z]/.test(val),
+          num: /[0-9]/.test(val),
+          special: /[^A-Za-z0-9]/.test(val)
+        };
+        const score = Object.values(rules).filter(Boolean).length;
+
+        const map = { 'rule-len': rules.len, 'rule-upper': rules.upper, 'rule-num': rules.num, 'rule-special': rules.special };
+        Object.entries(map).forEach(([id, ok]) => {
+          const li = document.getElementById(id);
+          li.className = `flex items-center gap-1 ${ok ? 'text-success font-medium' : 'text-ink-muted'}`;
+          const icon = li.querySelector('i');
+          if (icon) icon.setAttribute('data-lucide', ok ? 'check-circle-2' : 'circle');
+        });
+
+        const bar = document.getElementById('strength-bar');
+        const label = document.getElementById('strength-label');
+        if (!val) {
+          bar.className = 'h-full w-0 rounded-full bg-danger';
+          label.textContent = '';
+        } else if (score <= 1) {
+          bar.className = 'h-full w-1/4 rounded-full bg-danger';
+          label.textContent = 'Weak';
+        } else if (score <= 3) {
+          bar.className = 'h-full w-2/3 rounded-full bg-warning';
+          label.textContent = 'Fair';
+        } else {
+          bar.className = 'h-full w-full rounded-full bg-success';
+          label.textContent = 'Strong';
+        }
+        if (window.lucide) lucide.createIcons();
+        return score === 4;
+      }
+
+      function updateConfirmMatch() {
+        const indicator = document.getElementById('confirm-match-indicator');
+        const errConfirm = document.getElementById('err-confirm-password');
+        const confirmVal = confirmInput.value;
+        const passVal = passInput.value;
+
+        if (!confirmVal) {
+          indicator.hidden = true;
+          return;
+        }
+        errConfirm.hidden = true;
+        indicator.hidden = false;
+        const matches = confirmVal === passVal;
+        indicator.className = `flex items-center gap-1 font-sans text-xs mt-1 ${matches ? 'text-success font-medium' : 'text-danger'}`;
+        indicator.innerHTML = `<i data-lucide="${matches ? 'check-circle-2' : 'x-circle'}" class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i><span>${matches ? 'Passwords match' : 'Passwords do not match'}</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      passInput.addEventListener('input', () => {
+        evaluatePassword(passInput.value);
+        updateConfirmMatch();
+      });
+      confirmInput.addEventListener('input', updateConfirmMatch);
+
+      function closeCustomSelects(exceptWrap = null) {
+        document.querySelectorAll('[data-custom-select]').forEach((wrap) => {
+          if (wrap === exceptWrap) return;
+          const menu = wrap.querySelector('[data-custom-select-menu]');
+          const trigger = wrap.querySelector('[data-custom-select-trigger]');
+          const chevron = wrap.querySelector('[data-custom-select-chevron]');
+          if (menu) menu.hidden = true;
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.classList.remove('rotate-180');
+        });
+      }
+
+      function syncCustomSelect(select) {
+        const wrap = select && select.closest('[data-custom-select]');
+        if (!wrap) return;
+        const trigger = wrap.querySelector('[data-custom-select-trigger]');
+        const label = wrap.querySelector('[data-custom-select-label]');
+        const menu = wrap.querySelector('[data-custom-select-menu]');
+        const selectedOpt = select.options[select.selectedIndex];
+        if (label && selectedOpt) {
+          label.textContent = selectedOpt.textContent;
+          label.classList.toggle('text-ink-muted', !selectedOpt.value);
+          label.classList.toggle('text-ink', Boolean(selectedOpt.value));
+        }
+        if (trigger) {
+          const hasErr = select.classList.contains('border-danger');
+          trigger.classList.toggle('border-danger', hasErr);
+          trigger.classList.toggle('border-stone-border', !hasErr);
+        }
+        if (menu) {
+          menu.querySelectorAll('[data-custom-select-option]').forEach((optBtn) => {
+            const isSelected = optBtn.getAttribute('data-value') === select.value;
+            optBtn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            optBtn.className = isSelected
+              ? 'w-full flex items-center justify-between gap-2 px-3 py-2 text-sm text-left bg-amber/15 text-ink font-medium transition-colors'
+              : 'w-full flex items-center justify-between gap-2 px-3 py-2 text-sm text-left text-ink hover:bg-stone transition-colors';
+            const checkIcon = optBtn.querySelector('[data-custom-select-check]');
+            if (checkIcon) checkIcon.hidden = !isSelected;
+          });
+        }
+      }
+
+      function initCustomSelects() {
+        document.querySelectorAll('select').forEach((select) => {
+          if (select.dataset.enhancedSelect === 'true') return;
+          select.dataset.enhancedSelect = 'true';
+          const wrap = document.createElement('div');
+          wrap.setAttribute('data-custom-select', 'true');
+          wrap.className = 'relative w-full';
+          select.parentNode.insertBefore(wrap, select);
+          wrap.appendChild(select);
+          select.classList.add('sr-only');
+          select.tabIndex = -1;
+
+          const trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.setAttribute('data-custom-select-trigger', 'true');
+          trigger.setAttribute('aria-haspopup', 'listbox');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.className = 'w-full flex items-center justify-between gap-2 rounded-lg border border-stone-border bg-stone/50 px-3 py-2 text-sm text-ink hover:border-amber/70 focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber transition-colors text-left';
+
+          const label = document.createElement('span');
+          label.setAttribute('data-custom-select-label', 'true');
+          label.className = 'truncate';
+
+          const chevron = document.createElement('i');
+          chevron.setAttribute('data-lucide', 'chevron-down');
+          chevron.setAttribute('data-custom-select-chevron', 'true');
+          chevron.setAttribute('aria-hidden', 'true');
+          chevron.className = 'w-4 h-4 text-ink-muted flex-shrink-0 transition-transform duration-150';
+
+          trigger.appendChild(label);
+          trigger.appendChild(chevron);
+
+          const menu = document.createElement('div');
+          menu.setAttribute('data-custom-select-menu', 'true');
+          menu.setAttribute('role', 'listbox');
+          menu.hidden = true;
+          menu.className = 'fixed z-[60] bg-ivory border border-stone-border rounded-lg shadow-xl py-1 max-h-60 overflow-y-auto';
+
+          Array.from(select.options).forEach((opt) => {
+            const optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            optBtn.setAttribute('role', 'option');
+            optBtn.setAttribute('data-custom-select-option', 'true');
+            optBtn.setAttribute('data-value', opt.value);
+
+            const optText = document.createElement('span');
+            optText.textContent = opt.textContent;
+            optText.className = 'truncate';
+
+            const checkIcon = document.createElement('i');
+            checkIcon.setAttribute('data-lucide', 'check');
+            checkIcon.setAttribute('data-custom-select-check', 'true');
+            checkIcon.setAttribute('aria-hidden', 'true');
+            checkIcon.className = 'w-3.5 h-3.5 text-amber flex-shrink-0';
+            checkIcon.hidden = true;
+
+            optBtn.appendChild(optText);
+            optBtn.appendChild(checkIcon);
+            optBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              select.value = opt.value;
+              select.classList.remove('border-danger');
+              select.classList.add('border-stone-border');
+              const errEl = document.getElementById('err-' + select.id);
+              if (errEl) errEl.hidden = true;
+              select.dispatchEvent(new Event('change', { bubbles: true }));
+              syncCustomSelect(select);
+              closeCustomSelects();
+              trigger.focus();
+            });
+            menu.appendChild(optBtn);
+          });
+
+          trigger.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const willOpen = menu.hidden;
+            closeCustomSelects(wrap);
+            if (!willOpen) {
+              menu.hidden = true;
+              trigger.setAttribute('aria-expanded', 'false');
+              chevron.classList.remove('rotate-180');
+              return;
+            }
+            const rect = trigger.getBoundingClientRect();
+            menu.style.width = `${Math.max(rect.width, 200)}px`;
+            menu.style.left = `${rect.left}px`;
+            menu.hidden = false;
+            const menuH = menu.offsetHeight || 200;
+            const spaceBelow = window.innerHeight - rect.bottom;
+            if (spaceBelow < menuH + 12 && rect.top > menuH + 12) {
+              menu.style.top = `${rect.top - menuH - 4}px`;
+            } else {
+              menu.style.top = `${rect.bottom + 4}px`;
+            }
+            trigger.setAttribute('aria-expanded', 'true');
+            chevron.classList.add('rotate-180');
+          });
+
+          select.addEventListener('change', () => syncCustomSelect(select));
+          wrap.appendChild(trigger);
+          wrap.appendChild(menu);
+          syncCustomSelect(select);
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function setFieldError(id, hasError) {
+        const el = document.getElementById(id);
+        const err = document.getElementById('err-' + id);
+        if (el.type !== 'checkbox') {
+          el.classList.toggle('border-danger', hasError);
+          el.classList.toggle('border-stone-border', !hasError);
+          if (el.tagName === 'SELECT') syncCustomSelect(el);
+        }
+        err.hidden = !hasError;
+      }
+
+      function formatPhilippineMobile(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        let subscriber = '';
+        if (digits.startsWith('00639') && digits.length >= 14) {
+          subscriber = digits.slice(4, 14);
+        } else if (digits.startsWith('639') && digits.length >= 12) {
+          subscriber = digits.slice(2, 12);
+        } else if (digits.startsWith('09') && digits.length >= 11) {
+          subscriber = digits.slice(1, 11);
+        } else if (digits.startsWith('9') && digits.length >= 10) {
+          subscriber = digits.slice(0, 10);
+        }
+        if (subscriber.length === 10 && subscriber.startsWith('9')) {
+          return `+63 ${subscriber.slice(0, 3)} ${subscriber.slice(3, 6)} ${subscriber.slice(6, 10)}`;
+        }
+        return null;
+      }
+
+      const signupPhoneInput = document.getElementById('phone');
+      if (signupPhoneInput) {
+        const applySignupPhoneFormat = () => {
+          const formatted = formatPhilippineMobile(signupPhoneInput.value);
+          if (formatted) {
+            signupPhoneInput.value = formatted;
+            setFieldError('phone', false);
+          }
+        };
+        signupPhoneInput.addEventListener('input', applySignupPhoneFormat);
+        signupPhoneInput.addEventListener('blur', applySignupPhoneFormat);
+      }
+
+      document.getElementById('signup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const fname = document.getElementById('fname').value.trim();
+        const lname = document.getElementById('lname').value.trim();
+        const email = document.getElementById('signup-email').value.trim();
+        const phoneEl = document.getElementById('phone');
+        const formattedPhone = formatPhilippineMobile(phoneEl.value);
+        if (formattedPhone) phoneEl.value = formattedPhone;
+        const phone = phoneEl.value.trim();
+        const dept = document.getElementById('department').value;
+        const passOk = evaluatePassword(passInput.value);
+        const matchOk = confirmInput.value.length > 0 && confirmInput.value === passInput.value;
+        const termsOk = document.getElementById('terms-agree').checked;
+
+        const checks = {
+          'fname': !fname,
+          'lname': !lname,
+          'signup-email': !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+          'phone': !formattedPhone,
+          'department': !dept,
+          'signup-password': !passOk,
+          'confirm-password': !matchOk,
+          'terms-agree': !termsOk
+        };
+
+        let hasAnyError = false;
+        Object.entries(checks).forEach(([id, err]) => {
+          setFieldError(id, err);
+          if (err) hasAnyError = true;
+        });
+
+        if (hasAnyError) {
+          showToast('warning', 'Please complete all required fields.', 'Review the highlighted fields and password requirements.');
+          return;
+        }
+
+        isSubmitting = true;
+        const btn = document.getElementById('signup-submit-btn');
+        const label = document.getElementById('signup-submit-label');
+        btn.disabled = true;
+        label.textContent = 'Creating Account...';
+
+        setTimeout(() => {
+          isSubmitting = false;
+          btn.disabled = false;
+          label.textContent = 'Create Account';
+          const slot = document.getElementById('signup-alert-slot');
+          slot.hidden = false;
+          slot.innerHTML = `<div role="alert" class="p-4 rounded-lg bg-stone border border-success text-ink text-xs"><p class="font-semibold text-success">Account Created</p><p class="mt-1">Welcome, ${fname} ${lname}. Your Staff account for ${dept} is ready.</p></div>`;
+          showToast('success', 'Registration Successful', 'You can now sign in with your new credentials.');
+        }, 750);
+      });
+
+      return {
+        initCustomSelects,
+        closeCustomSelects,
+        togglePassword: (id, btn) => {
+          const input = document.getElementById(id);
+          const isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+          btn.querySelector('i').setAttribute('data-lucide', isHidden ? 'eye-off' : 'eye');
+          if (window.lucide) lucide.createIcons();
+        }
+      };
+    })();
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest || !e.target.closest('[data-custom-select]')) {
+        SignUpUI.closeCustomSelects();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') SignUpUI.closeCustomSelects();
+    });
+    window.addEventListener('resize', () => SignUpUI.closeCustomSelects());
+    window.addEventListener('scroll', () => SignUpUI.closeCustomSelects(), { passive: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      SignUpUI.initCustomSelects();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

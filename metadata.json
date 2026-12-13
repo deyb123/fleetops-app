@@ -1,0 +1,6 @@
+{
+  "name": "FleetCore PH — Golden Choice",
+  "description": "Enterprise Philippine fleet, GPS dispatch, fuel, maintenance, deliveries, and operations platform for Golden Choice Logistics Corp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

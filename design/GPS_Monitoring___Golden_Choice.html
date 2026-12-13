@@ -1,0 +1,1219 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Editorial Cartography — Golden Choice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#141619',
+            'obsidian-soft': '#1E2126',
+            stone: '#F4F1EA',
+            ivory: '#FFFFFF',
+            amber: '#D99B26',
+            'amber-dark': '#8F5E00',
+            'amber-bright': '#F5C451',
+            'amber-tint': '#FEF6E7',
+            ink: '#1A1C20',
+            'ink-muted': '#5B606B',
+            'stone-border': '#DFDBD2',
+            forest: '#15803D',
+            'forest-tint': '#DCFCE7',
+            terracotta: '#B91C1C',
+            'terracotta-tint': '#FEE2E2',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    html { scrollbar-gutter: stable; }
+    html:has(dialog[open]),
+    body:has(dialog[open]) {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    dialog { overscroll-behavior: contain; }
+    dialog::backdrop { background-color: rgba(20, 22, 25, 0.72); }
+
+
+    /* Overlay / Auto-hiding Scrollbar */
+    .overlay-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+    .overlay-scroll:hover,
+    .overlay-scroll:focus-within,
+    .overlay-scroll.is-scrolling {
+      scrollbar-color: #CBD5E1 transparent;
+    }
+    .overlay-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .overlay-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .overlay-scroll::-webkit-scrollbar-thumb {
+      background-color: transparent;
+      border-radius: 9999px;
+    }
+    .overlay-scroll:hover::-webkit-scrollbar-thumb,
+    .overlay-scroll:focus-within::-webkit-scrollbar-thumb,
+    .overlay-scroll.is-scrolling::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+    }
+    .overlay-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #8995A7;
+    }
+
+    /* Collapsible Sidebar State */
+    #app-sidebar[data-collapsed="true"] {
+      width: 5rem;
+    }
+    #app-sidebar[data-collapsed="true"] .sidebar-label,
+    #app-sidebar[data-collapsed="true"] #sidebar-collapse-btn,
+    #app-sidebar[data-collapsed="true"] .sidebar-footer {
+      display: none;
+    }
+    #app-sidebar[data-collapsed="true"] .sidebar-header {
+      justify-content: center;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    #app-sidebar[data-collapsed="true"] nav a {
+      justify-content: center;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    @media (min-width: 1024px) {
+      #app-sidebar[data-collapsed="true"] + div.flex-1 {
+        padding-left: 5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stone text-ink font-sans antialiased min-h-screen flex overlay-scroll">
+
+  <!-- Obsidian Editorial Left Rail -->
+  <aside id="app-sidebar" data-collapsed="false" class="overscroll-contain hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 w-60 flex-shrink-0 bg-obsidian text-ivory border-r border-ivory/10">
+    <div class="flex-1 min-h-0 flex flex-col">
+    <div class="sidebar-header h-16 px-4 flex items-center justify-between gap-2 border-b border-ivory/10">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="if (document.getElementById(&#39;app-sidebar&#39;).getAttribute(&#39;data-collapsed&#39;) === &#39;true&#39;) FleetUI.toggleSidebar();" aria-label="Golden Choice" class="flex-shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-8 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+        </button>
+        <p class="sidebar-label font-serif italic font-bold text-base tracking-tight text-amber-bright uppercase leading-none">Golden Choice</p>
+      </div>
+      <button id="sidebar-collapse-btn" type="button" onclick="FleetUI.toggleSidebar()" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-amber-bright hover:bg-obsidian-soft hover:text-ivory transition-colors flex-shrink-0">
+        <i id="sidebar-collapse-icon" data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav aria-label="Primary Navigation" class="overscroll-contain overlay-scroll flex-1 px-3 py-5 space-y-5 overflow-y-auto text-sm">
+      <div>
+        <p class="sidebar-label px-3 mb-1.5 font-mono text-[10px] tracking-widest uppercase text-ivory/50">Main</p>
+        <div class="space-y-0.5">
+          <a href="../dashboard/Dashboard.html" title="Dashboard" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label">Dashboard</span>
+          </a>
+          <a href="../gps-yolo-cartography/GpsYoloCartography.html" aria-current="page" title="GPS Monitoring" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-amber text-obsidian font-semibold">
+            <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+            <span class="sidebar-label">GPS Monitoring</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="sidebar-label px-3 mb-1.5 font-mono text-[10px] tracking-widest uppercase text-ivory/50">Fleet Management</p>
+        <div class="space-y-0.5">
+          <a href="../vehicles/Vehicles.html" title="Vehicles" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="car" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Vehicles</span></a>
+          <a href="../drivers/Drivers.html" title="Drivers" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="id-card" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Drivers</span></a>
+          <a href="../trips/Trips.html" title="Trips" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="route" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Trips</span></a>
+        </div>
+      </div>
+
+      <div>
+        <p class="sidebar-label px-3 mb-1.5 font-mono text-[10px] tracking-widest uppercase text-ivory/50">Operations</p>
+        <div class="space-y-0.5">
+          <a href="../fuel-management/FuelManagement.html" title="Fuel Management" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="fuel" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Fuel Management</span></a>
+          <a href="../maintenance/Maintenance.html" title="Maintenance" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="wrench" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Maintenance</span></a>
+          <a href="../deliveries/Deliveries.html" title="Deliveries" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="package-check" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Deliveries</span></a>
+          <a href="../expenses/Expenses.html" title="Expenses" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="receipt" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Expenses</span></a>
+        </div>
+      </div>
+
+      <div>
+        <p class="sidebar-label px-3 mb-1.5 font-mono text-[10px] tracking-widest uppercase text-ivory/50">Analytics</p>
+        <div class="space-y-0.5">
+          <a href="../reports/Reports.html" title="Reports" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="bar-chart-3" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Reports</span></a>
+        </div>
+      </div>
+
+      <div>
+        <p class="sidebar-label px-3 mb-1.5 font-mono text-[10px] tracking-widest uppercase text-ivory/50">Administration</p>
+        <div class="space-y-0.5">
+          <a href="../user-management/UserManagement.html" title="User Management" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="users" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">User Management</span></a>
+          <a href="../activity-logs/ActivityLogs.html" title="Activity Logs" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-ivory/75 hover:bg-obsidian-soft hover:text-ivory"><i data-lucide="history" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i><span class="sidebar-label">Activity Logs</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="sidebar-footer px-4 py-3 border-t border-ivory/10">
+      <div class="sidebar-label min-w-0">
+        <p class="text-sm font-semibold text-amber-bright leading-tight">Carlos Mendoza</p>
+        <p class="text-xs text-ivory/75 leading-tight">Admin</p>
+      </div>
+    </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col lg:pl-60">
+    <!-- Warm Ivory Top Masthead -->
+    <header class="sticky top-0 z-20 h-16 bg-ivory border-b border-stone-border px-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="FleetUI.openDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-stone-border text-ink hover:bg-stone">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <h1 class="font-serif text-lg font-bold text-ink">GPS Monitoring</h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-2 bg-stone border border-stone-border rounded-lg px-3 py-1.5 w-64">
+          <i data-lucide="search" class="w-4 h-4 text-ink-muted flex-shrink-0" aria-hidden="true"></i>
+          <input type="search" placeholder="Search unit, plate, or geofence..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 text-sm text-ink placeholder:text-ink-muted focus:ring-0">
+        </div>
+
+        <button type="button" onclick="FleetUI.showToast(&#39;info&#39;, &#39;Notifications&#39;, &#39;1 GPS unit (FL-008) is currently offline near Calamba.&#39;)" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-lg border border-stone-border bg-ivory text-ink-muted hover:text-ink">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-terracotta text-ivory text-[11px] font-mono flex items-center justify-center tabular-nums">1</span>
+        </button>
+
+        <div class="flex items-center gap-2 pl-3 border-l border-stone-border">
+          <div class="w-8 h-8 rounded-full bg-obsidian text-amber-bright flex items-center justify-center text-xs font-mono font-semibold overflow-hidden" title="Carlos Mendoza · Admin"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+          <div class="relative">
+            <button type="button" id="account-menu-btn" onclick="FleetUI.toggleAccountMenu()" aria-label="Account menu" aria-expanded="false" aria-controls="account-menu-modal" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-muted hover:bg-stone hover:text-ink transition-colors">
+              <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+
+            <!-- Account Menu Backdrop & Modal (Settings, History, Log Out) -->
+            <div id="account-menu-backdrop" hidden onclick="FleetUI.closeAccountMenu()" class="fixed inset-0 bg-obsidian/45 backdrop-blur-[2px] z-40"></div>
+            <div id="account-menu-modal" role="dialog" aria-labelledby="account-menu-title" hidden class="absolute right-0 mt-2 w-64 bg-ivory opacity-100 text-ink border border-stone-border rounded-xl shadow-2xl z-50 overflow-hidden">
+              <div class="px-4 py-3 border-b border-stone-border flex items-center justify-between gap-3 bg-stone">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-obsidian text-amber-bright flex items-center justify-center text-xs font-mono font-semibold flex-shrink-0 overflow-hidden"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+                  <div class="min-w-0">
+                    <p id="account-menu-title" class="font-serif text-sm font-bold text-ink leading-tight">Carlos Mendoza</p>
+                    <p class="text-xs text-ink-muted">Admin · Golden Choice</p>
+                  </div>
+                </div>
+                <button type="button" onclick="FleetUI.closeAccountMenu()" aria-label="Close account menu" class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-ink-muted hover:bg-ivory hover:text-ink transition-colors">
+                  <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="p-1.5 divide-y divide-stone-border">
+                <div class="pb-1 space-y-0.5">
+                  <a href="../profile-settings/ProfileSettings.html" onclick="FleetUI.closeAccountMenu()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-stone transition-colors text-left">
+                    <i data-lucide="settings" class="w-4 h-4 text-ink-muted flex-shrink-0" aria-hidden="true"></i>
+                    <div>
+                      <p class="leading-tight">Settings</p>
+                      <p class="text-xs text-ink-muted">Manage your profile &amp; password</p>
+                    </div>
+                  </a>
+                  <a href="../activity-logs/ActivityLogs.html" onclick="FleetUI.closeAccountMenu()" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-stone transition-colors">
+                    <i data-lucide="history" class="w-4 h-4 text-ink-muted flex-shrink-0" aria-hidden="true"></i>
+                    <div>
+                      <p class="leading-tight">History</p>
+                      <p class="text-xs text-ink-muted">Activity logs &amp; audit trail</p>
+                    </div>
+                  </a>
+                </div>
+                <div class="pt-1">
+                  <button type="button" onclick="FleetUI.closeAccountMenu(); FleetUI.confirmLogout();" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-terracotta hover:bg-terracotta-tint transition-colors text-left">
+                    <i data-lucide="log-out" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+                    <span>Log Out</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 space-y-6 max-w-7xl w-full mx-auto">
+
+      <!-- Editorial Headline & Actions -->
+      <section class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-stone-border pb-5">
+        <div>
+          <h2 class="font-serif text-3xl font-bold text-ink tracking-tight">Live Fleet Telemetry</h2>
+          <p class="text-sm text-ink-muted mt-1">Real-time GPS tracker status, speed telemetry, and Luzon corridor geofence alerts.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="FleetUI.showToast(&#39;success&#39;, &#39;Telemetry Synced&#39;, &#39;All 46 active GPS transponders reported fresh coordinates.&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ivory border border-stone-border text-ink text-sm font-medium hover:bg-stone">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-ink-muted" aria-hidden="true"></i>
+            <span>Ping All Trackers</span>
+          </button>
+          <button type="button" onclick="FleetUI.confirmGeofenceReset()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-obsidian text-ivory text-sm font-semibold hover:bg-obsidian-soft">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-bright" aria-hidden="true"></i>
+            <span>Geofence Rules</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Primary 12-Column Split: 8-Col Map Left + 4-Col Alert/KPIs/Events Right -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left 8 Columns: Editorial Atlas Map -->
+        <div class="lg:col-span-8 bg-ivory border border-stone-border rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <div class="px-5 py-4 border-b border-stone-border flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-ink">Luzon &amp; Metro Manila Corridor Map</h3>
+              <p class="text-xs text-ink-muted mt-0.5">Live geofence zones: Valenzuela Depot · Clark Hub · Batangas Port</p>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-forest-tint text-forest text-xs font-semibold">Live Feed</span>
+              <button type="button" onclick="FleetUI.openExpandedMap()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-border bg-ivory text-ink text-xs font-semibold hover:bg-stone transition-colors">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-ink-muted" aria-hidden="true"></i>
+                <span>Expand</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unit Track Picker Bar (Single / Multiple) -->
+          <div class="px-5 py-2.5 border-b border-stone-border bg-stone/60 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mr-1">Tracks:</span>
+              <div role="group" aria-label="Track selection mode" class="inline-flex rounded-lg border border-stone-border bg-ivory p-0.5">
+                <button type="button" data-track-mode="single" onclick="FleetUI.setTrackMode(&#39;single&#39;)" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-colors bg-obsidian text-ivory">Single</button>
+                <button type="button" data-track-mode="multiple" onclick="FleetUI.setTrackMode(&#39;multiple&#39;)" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-colors text-ink-muted hover:text-ink">Multiple</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5" id="inline-track-chips">
+                <button type="button" data-unit-chip="FL-021" onclick="FleetUI.toggleUnitTrack(&#39;FL-021&#39;)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-mono font-medium transition-colors bg-obsidian text-ivory border-obsidian">
+                  <span class="w-2 h-2 rounded-full bg-forest"></span>
+                  <span>FL-021</span>
+                </button>
+                <button type="button" data-unit-chip="FL-014" onclick="FleetUI.toggleUnitTrack(&#39;FL-014&#39;)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-mono font-medium transition-colors bg-ivory text-ink border-stone-border hover:bg-stone">
+                  <span class="w-2 h-2 rounded-full bg-amber"></span>
+                  <span>FL-014</span>
+                </button>
+                <button type="button" data-unit-chip="FL-033" onclick="FleetUI.toggleUnitTrack(&#39;FL-033&#39;)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-mono font-medium transition-colors bg-ivory text-ink border-stone-border hover:bg-stone">
+                  <span class="w-2 h-2 rounded-full bg-obsidian"></span>
+                  <span>FL-033</span>
+                </button>
+                <button type="button" data-unit-chip="FL-008" onclick="FleetUI.toggleUnitTrack(&#39;FL-008&#39;)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-mono font-medium transition-colors bg-ivory text-ink border-stone-border hover:bg-stone">
+                  <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                  <span>FL-008</span>
+                </button>
+              </div>
+            </div>
+            <span id="inline-track-summary" class="text-xs text-ink-muted font-mono">Showing 1 track</span>
+          </div>
+
+          <div data-map-pan-viewport="inline" class="relative h-[440px] bg-stone overflow-hidden select-none touch-none">
+            <div data-map-pan-layer="inline" class="absolute -inset-12 cursor-grab active:cursor-grabbing will-change-transform" style="transform: translate3d(0px, 0px, 0px) scale(1);">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8uBzoZ6jGbPeh5i4DexRD351_OKcVbgcQcx0qD5cWpXn7FJz3u2XeWfWUSs7f5dPd1gyfwZ3DdDRdPNhl_kGVYKh6Pwayn4haDQc1sULqjDAZWNfqW5RXCtj7IUnZyxK-DI2iQdiCyPH_tXz2Xh5AodlGWjDiAHZuxyWURWx_3o0L7K6uwg0glzSrKKFvHro-3sV_Qf59o1WRUkKSdu8AlvZWNtmLsmPs9nWrHWfxBDz_J80YltwdrUPVrw" draggable="false" alt="Editorial cartographic road atlas map of Luzon and Manila Bay" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" data-stitch-original-src="53d5382684edb1e5===../../images/gps_map_editorial.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent pointer-events-none"></div>
+
+              <!-- Multi-Unit Route Tracks SVG -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 440" preserveAspectRatio="none">
+                <!-- FL-021: Clark Corridor -> Valenzuela Depot (Forest) -->
+                <g data-track-unit="FL-021">
+                  <path d="M 224 79 Q 310 135 384 202" fill="none" stroke="#15803D" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round"></path>
+                  <circle cx="224" cy="79" r="5" fill="#15803D" stroke="#FFFFFF" stroke-width="2"></circle>
+                </g>
+                <!-- FL-014: Valenzuela -> Batangas Port (Amber) -->
+                <g data-track-unit="FL-014" hidden>
+                  <path d="M 384 202 Q 425 270 448 343" fill="none" stroke="#D99B26" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round"></path>
+                  <circle cx="448" cy="343" r="5" fill="#D99B26" stroke="#FFFFFF" stroke-width="2"></circle>
+                </g>
+                <!-- FL-033: Valenzuela -> Laguna Technopark (Obsidian) -->
+                <g data-track-unit="FL-033" hidden>
+                  <path d="M 384 202 Q 415 245 410 265 T 432 295" fill="none" stroke="#141619" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round"></path>
+                  <circle cx="432" cy="295" r="5" fill="#141619" stroke="#FFFFFF" stroke-width="2"></circle>
+                </g>
+                <!-- FL-008: Valenzuela -> Calamba SLEX Last Ping (Terracotta) -->
+                <g data-track-unit="FL-008" hidden>
+                  <path d="M 384 202 Q 405 248 424 282" fill="none" stroke="#B91C1C" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"></path>
+                  <circle cx="424" cy="282" r="5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"></circle>
+                </g>
+              </svg>
+
+              <!-- Interactive Editorial Pins -->
+              <button type="button" data-map-pin="FL-021" onclick="FleetUI.confirmPingUnit(&#39;FL-021&#39;)" title="FL-021 · Clark Corridor" class="absolute left-[28%] top-[18%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-forest text-ivory border-2 border-ivory shadow-lg flex items-center justify-center transition-all">
+                <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="FleetUI.showToast(&#39;info&#39;, &#39;Valenzuela Main Depot&#39;, &#39;18 units parked · 4 loading&#39;)" title="Valenzuela Main Depot" class="absolute left-[48%] top-[46%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian text-amber-bright border-2 border-ivory shadow-lg flex items-center justify-center">
+                <i data-lucide="warehouse" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button type="button" data-map-pin="FL-033" onclick="FleetUI.confirmPingUnit(&#39;FL-033&#39;)" title="FL-033 · Laguna Technopark" class="absolute left-[54%] top-[67%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian text-ivory border-2 border-ivory shadow-lg flex items-center justify-center opacity-50 transition-all">
+                <i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button type="button" data-map-pin="FL-008" onclick="FleetUI.confirmPingUnit(&#39;FL-008&#39;)" title="FL-008 · Calamba SLEX (Offline)" class="absolute left-[53%] top-[64%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-terracotta text-ivory border-2 border-ivory shadow-lg flex items-center justify-center opacity-50 transition-all">
+                <i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button type="button" data-map-pin="FL-014" onclick="FleetUI.confirmPingUnit(&#39;FL-014&#39;)" title="FL-014 · Batangas Port" class="absolute left-[56%] top-[78%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-amber text-obsidian border-2 border-ivory shadow-lg flex items-center justify-center opacity-50 transition-all">
+                <i data-lucide="anchor" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- Floating Pan & Zoom Controls -->
+            <div class="absolute top-3 right-3 z-10 flex items-center gap-1 bg-ivory/95 backdrop-blur border border-stone-border rounded-lg p-1 shadow-sm">
+              <button type="button" onclick="FleetUI.zoomMap(&#39;inline&#39;, 0.2)" aria-label="Zoom in map" title="Zoom in" class="w-7 h-7 rounded flex items-center justify-center text-ink hover:bg-stone transition-colors">
+                <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="FleetUI.zoomMap(&#39;inline&#39;, -0.2)" aria-label="Zoom out map" title="Zoom out" class="w-7 h-7 rounded flex items-center justify-center text-ink hover:bg-stone transition-colors">
+                <i data-lucide="minus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="FleetUI.resetMapView(&#39;inline&#39;)" aria-label="Reset map view" title="Reset view" class="px-2 h-7 rounded flex items-center gap-1 text-[11px] font-medium text-ink-muted hover:bg-stone hover:text-ink transition-colors">
+                <i data-lucide="locate-fixed" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+
+            <!-- Overlaid Corridor Cards -->
+            <div class="absolute bottom-3 inset-x-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="bg-ivory/95 backdrop-blur border border-stone-border rounded-lg p-3 shadow-sm">
+                <p class="font-mono text-xs text-ink">14.6942° N, 120.9842° E</p>
+                <p class="font-serif text-sm font-bold text-ink mt-0.5">Valenzuela Main Depot</p>
+                <p class="text-xs text-ink-muted">18 units parked · 4 loading</p>
+              </div>
+              <div class="bg-ivory/95 backdrop-blur border border-stone-border rounded-lg p-3 shadow-sm">
+                <p class="font-mono text-xs text-forest">15.1859° N, 120.5603° E</p>
+                <p class="font-serif text-sm font-bold text-ink mt-0.5">Clark Logistics Corridor</p>
+                <p class="text-xs text-ink-muted">FL-021 moving at 64 km/h</p>
+              </div>
+              <div class="bg-ivory/95 backdrop-blur border border-stone-border rounded-lg p-3 shadow-sm">
+                <p class="font-mono text-xs text-amber-dark">13.7565° N, 121.0583° E</p>
+                <p class="font-serif text-sm font-bold text-ink mt-0.5">Batangas Port Terminal</p>
+                <p class="text-xs text-ink-muted">FL-014 unloading bay 3</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 border-t border-stone-border flex items-center justify-between text-xs text-ink-muted bg-stone/60">
+            <span>Refresh interval: 15 seconds</span>
+            <span data-live-sync class="font-mono text-ink tabular-nums">Last sync: Dec 13, 2026 · 01:38:06 PM</span>
+          </div>
+        </div>
+
+        <!-- Right 4 Columns: Offline Alert, 2x2 KPI Stack & Events -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+
+          <!-- Offline Tracker Alert -->
+          <div role="alert" class="p-4 rounded-xl bg-amber-tint border border-amber text-ink flex items-start justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="radio" class="w-4 h-4 text-amber-dark flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div>
+                <p class="font-serif text-sm font-bold text-ink">GPS Signal Lost — Unit FL-008</p>
+                <p class="text-xs text-ink-muted mt-1 leading-relaxed">Last ping recorded near Calamba SLEX Exit 45 mins ago. Dispatchers should verify driver radio contact.</p>
+              </div>
+            </div>
+            <button type="button" onclick="FleetUI.confirmPingUnit(&#39;FL-008&#39;)" class="px-2.5 py-1 rounded-lg bg-obsidian text-ivory font-medium text-xs hover:bg-obsidian-soft flex-shrink-0">
+              Retry Ping
+            </button>
+          </div>
+
+          <!-- 2x2 Telemetry KPI Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <article class="bg-ivory border border-stone-border rounded-xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-ink-muted">Online Trackers</span>
+                <i data-lucide="wifi" class="w-4 h-4 text-forest" aria-hidden="true"></i>
+              </div>
+              <p class="font-serif text-xl font-bold text-ink mt-1.5 tabular-nums">46 / 48</p>
+              <p class="text-[11px] text-ink-muted mt-0.5">95.8% fleet signal uptime</p>
+            </article>
+
+            <article class="bg-ivory border border-stone-border rounded-xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-ink-muted">In Transit</span>
+                <i data-lucide="navigation" class="w-4 h-4 text-obsidian" aria-hidden="true"></i>
+              </div>
+              <p class="font-serif text-xl font-bold text-ink mt-1.5 tabular-nums">14</p>
+              <p class="text-[11px] text-ink-muted mt-0.5">Avg corridor speed 58 km/h</p>
+            </article>
+
+            <article class="bg-ivory border border-stone-border rounded-xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-ink-muted">Idling &gt; 20 mins</span>
+                <i data-lucide="clock" class="w-4 h-4 text-amber-dark" aria-hidden="true"></i>
+              </div>
+              <p class="font-serif text-xl font-bold text-ink mt-1.5 tabular-nums">3</p>
+              <p class="text-[11px] text-ink-muted mt-0.5">Port &amp; warehouse queues</p>
+            </article>
+
+            <article class="bg-ivory border border-stone-border rounded-xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-ink-muted">Signal Offline</span>
+                <i data-lucide="wifi-off" class="w-4 h-4 text-terracotta" aria-hidden="true"></i>
+              </div>
+              <p class="font-serif text-xl font-bold text-ink mt-1.5 tabular-nums">2</p>
+              <p class="text-[11px] text-ink-muted mt-0.5">1 dead zone · 1 maintenance</p>
+            </article>
+          </div>
+
+          <!-- Recent Telemetry Events -->
+          <div class="bg-ivory border border-stone-border rounded-xl p-4 flex-1">
+            <div class="flex items-center justify-between pb-2.5 border-b border-stone-border">
+              <h3 class="font-serif text-sm font-bold text-ink">Recent Telemetry Events</h3>
+              <span class="font-mono text-xs text-ink-muted">Today</span>
+            </div>
+            <div class="divide-y divide-stone-border mt-1">
+              <div class="py-2.5 flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold text-ink">FL-021 entered Clark North Gate</p>
+                  <p class="text-[11px] text-ink-muted">Driver: Rico Bautista · 64 km/h</p>
+                </div>
+                <span class="font-mono text-[11px] text-ink-muted tabular-nums">2m ago</span>
+              </div>
+              <div class="py-2.5 flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold text-ink">FL-033 departed Biñan Hub</p>
+                  <p class="text-[11px] text-ink-muted">Driver: Jerome Villanueva · 52 km/h</p>
+                </div>
+                <span class="font-mono text-[11px] text-ink-muted tabular-nums">14m ago</span>
+              </div>
+              <div class="py-2.5 flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold text-terracotta">FL-008 signal timeout</p>
+                  <p class="text-[11px] text-ink-muted">Calamba SLEX KM-49 · 0 km/h</p>
+                </div>
+                <span class="font-mono text-[11px] text-ink-muted tabular-nums">45m ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Width Tracked Fleet Units Table -->
+      <section class="bg-ivory border border-stone-border rounded-xl overflow-hidden shadow-sm">
+        <div class="px-5 py-4 border-b border-stone-border flex items-center justify-between gap-4">
+          <h3 class="font-serif text-lg font-bold text-ink">Tracked Fleet Units</h3>
+          <span class="text-xs text-ink-muted">Showing 4 active transponders</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone border-b border-stone-border text-ink-muted font-mono text-[11px] uppercase">
+                <th class="px-5 py-3">Unit / Plate</th>
+                <th class="px-4 py-3">Driver</th>
+                <th class="px-4 py-3">Last Location</th>
+                <th class="px-4 py-3">Speed</th>
+                <th class="px-4 py-3">Signal</th>
+                <th class="px-5 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-border text-sm">
+              <tr class="hover:bg-stone/50">
+                <td class="px-5 py-3 font-mono text-xs text-ink tabular-nums">FL-021 · NBF 9034</td>
+                <td class="px-4 py-3">Rico Bautista</td>
+                <td class="px-4 py-3 text-ink-muted">NLEX Dau Exit, Pampanga</td>
+                <td class="px-4 py-3 font-mono text-xs tabular-nums">64 km/h</td>
+                <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-forest-tint text-forest text-xs font-medium">Moving</span></td>
+                <td class="px-5 py-3 text-right"><button type="button" onclick="FleetUI.confirmPingUnit(&#39;FL-021&#39;)" class="px-3 py-1 rounded border border-stone-border bg-ivory hover:bg-stone text-xs font-medium">Ping</button></td>
+              </tr>
+              <tr class="hover:bg-stone/50">
+                <td class="px-5 py-3 font-mono text-xs text-ink tabular-nums">FL-014 · NGA 4821</td>
+                <td class="px-4 py-3">Mateo Santos</td>
+                <td class="px-4 py-3 text-ink-muted">Batangas Port Bay 3</td>
+                <td class="px-4 py-3 font-mono text-xs tabular-nums">0 km/h</td>
+                <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-amber-tint text-ink text-xs font-medium">Parked</span></td>
+                <td class="px-5 py-3 text-right"><button type="button" onclick="FleetUI.confirmPingUnit(&#39;FL-014&#39;)" class="px-3 py-1 rounded border border-stone-border bg-ivory hover:bg-stone text-xs font-medium">Ping</button></td>
+              </tr>
+              <tr class="hover:bg-stone/50">
+                <td class="px-5 py-3 font-mono text-xs text-ink tabular-nums">FL-033 · NDO 1180</td>
+                <td class="px-4 py-3">Jerome Villanueva</td>
+                <td class="px-4 py-3 text-ink-muted">Laguna Technopark, Biñan</td>
+                <td class="px-4 py-3 font-mono text-xs tabular-nums">52 km/h</td>
+                <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-forest-tint text-forest text-xs font-medium">Moving</span></td>
+                <td class="px-5 py-3 text-right"><button type="button" onclick="FleetUI.confirmPingUnit(&#39;FL-033&#39;)" class="px-3 py-1 rounded border border-stone-border bg-ivory hover:bg-stone text-xs font-medium">Ping</button></td>
+              </tr>
+              <tr class="hover:bg-stone/50">
+                <td class="px-5 py-3 font-mono text-xs text-terracotta tabular-nums">FL-008 · NBC 3319</td>
+                <td class="px-4 py-3">Arnel Dizon</td>
+                <td class="px-4 py-3 text-ink-muted">Calamba SLEX KM-49</td>
+                <td class="px-4 py-3 font-mono text-xs tabular-nums">-- km/h</td>
+                <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-terracotta-tint text-terracotta text-xs font-medium">Offline</span></td>
+                <td class="px-5 py-3 text-right"><button type="button" onclick="FleetUI.confirmPingUnit(&#39;FL-008&#39;)" class="px-3 py-1 rounded border border-terracotta text-terracotta bg-ivory hover:bg-terracotta-tint text-xs font-medium">Reconnect</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <dialog id="confirm-modal" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc" class="m-auto w-full max-w-md bg-ivory text-ink border border-stone-border rounded-xl shadow-2xl p-6">
+    <header class="flex items-start justify-between gap-3 mb-4">
+      <div>
+        <h2 id="confirm-title" class="font-serif text-lg font-bold text-ink">Confirm Action?</h2>
+        <p id="confirm-desc" class="text-sm text-ink-muted mt-1">Are you sure you want to proceed?</p>
+      </div>
+      <button type="button" id="confirm-close-btn" aria-label="Close dialog" class="w-8 h-8 rounded text-ink-muted hover:text-ink inline-flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <footer class="flex items-center justify-end gap-3 pt-4 border-t border-stone-border">
+      <button type="button" id="confirm-cancel-btn" class="px-4 py-2 rounded-lg border border-stone-border text-ink text-sm hover:bg-stone">Cancel</button>
+      <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-lg bg-obsidian text-ivory text-sm font-semibold hover:bg-obsidian-soft"><span id="confirm-ok-label">Confirm</span></button>
+    </footer>
+  </dialog>
+
+  <!-- Profile Settings Modal -->
+  <dialog id="profile-settings-modal" aria-labelledby="profile-settings-title" class="m-auto w-full max-w-md bg-ivory text-ink border border-stone-border rounded-xl shadow-2xl p-6">
+    <header class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-stone-border">
+      <div>
+        <h2 id="profile-settings-title" class="font-serif text-lg font-bold text-ink">Profile Settings</h2>
+        <p class="text-xs text-ink-muted mt-0.5">Update your personal details and account password.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" aria-label="Close profile settings" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-muted hover:bg-stone hover:text-ink">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form onsubmit="FleetUI.saveProfileSettings(event)" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="profile-name-input" class="block text-xs font-medium text-ink-muted mb-1">Full Name</label>
+          <input id="profile-name-input" type="text" value="Carlos Mendoza" required class="w-full rounded-lg border border-stone-border bg-stone px-3 py-2 text-sm text-ink focus:border-amber focus:ring-amber">
+        </div>
+        <div>
+          <label for="profile-role-input" class="block text-xs font-medium text-ink-muted mb-1">Position</label>
+          <input id="profile-role-input" type="text" value="Admin" required class="w-full rounded-lg border border-stone-border bg-stone px-3 py-2 text-sm text-ink focus:border-amber focus:ring-amber">
+        </div>
+      </div>
+      <div>
+        <label for="profile-email-input" class="block text-xs font-medium text-ink-muted mb-1">Email Address</label>
+        <input id="profile-email-input" type="email" value="carlos.mendoza@goldenchoice.ph" required class="w-full rounded-lg border border-stone-border bg-stone px-3 py-2 text-sm text-ink focus:border-amber focus:ring-amber">
+      </div>
+      <div>
+        <label for="profile-phone-input" class="block text-xs font-medium text-ink-muted mb-1">Contact Number</label>
+        <input id="profile-phone-input" type="tel" value="+63 917 555 0142" class="w-full rounded-lg border border-stone-border bg-stone px-3 py-2 text-sm text-ink focus:border-amber focus:ring-amber">
+      </div>
+      <div>
+        <label for="profile-password-input" class="block text-xs font-medium text-ink-muted mb-1">New Password (optional)</label>
+        <input id="profile-password-input" type="password" placeholder="Leave blank to keep current password" class="w-full rounded-lg border border-stone-border bg-stone px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:ring-amber">
+      </div>
+      <footer class="flex items-center justify-end gap-3 pt-4 border-t border-stone-border">
+        <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" class="px-4 py-2 rounded-lg border border-stone-border text-ink text-sm hover:bg-stone">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-obsidian text-ivory text-sm font-semibold hover:bg-obsidian-soft">Save Profile</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Expanded Map & Multi-Unit Track Viewer Modal -->
+  <dialog id="expanded-map-modal" aria-modal="true" aria-labelledby="expanded-map-title" class="overscroll-contain m-auto w-[95vw] max-w-6xl bg-ivory text-ink border border-stone-border rounded-2xl shadow-2xl p-0 overflow-hidden">
+    <header class="px-6 py-4 border-b border-stone-border flex items-center justify-between gap-4 bg-ivory">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h2 id="expanded-map-title" class="font-serif text-xl font-bold text-ink">Luzon &amp; Metro Manila Corridor — Expanded Track View</h2>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-forest-tint text-forest text-xs font-semibold">Live Feed</span>
+        </div>
+        <p class="text-xs text-ink-muted mt-0.5">Select a single unit or multiple units to overlay and compare route tracks.</p>
+      </div>
+      <button type="button" onclick="FleetUI.closeExpandedMap()" aria-label="Close expanded map" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-border bg-ivory text-ink text-xs font-semibold hover:bg-stone transition-colors">
+        <i data-lucide="minimize-2" class="w-3.5 h-3.5 text-ink-muted" aria-hidden="true"></i>
+        <span>Close</span>
+      </button>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <!-- Expanded Map Canvas -->
+      <div data-map-pan-viewport="expanded" class="lg:col-span-8 relative h-[520px] bg-stone overflow-hidden select-none touch-none">
+        <div data-map-pan-layer="expanded" class="absolute -inset-12 cursor-grab active:cursor-grabbing will-change-transform" style="transform: translate3d(0px, 0px, 0px) scale(1);">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8uBzoZ6jGbPeh5i4DexRD351_OKcVbgcQcx0qD5cWpXn7FJz3u2XeWfWUSs7f5dPd1gyfwZ3DdDRdPNhl_kGVYKh6Pwayn4haDQc1sULqjDAZWNfqW5RXCtj7IUnZyxK-DI2iQdiCyPH_tXz2Xh5AodlGWjDiAHZuxyWURWx_3o0L7K6uwg0glzSrKKFvHro-3sV_Qf59o1WRUkKSdu8AlvZWNtmLsmPs9nWrHWfxBDz_J80YltwdrUPVrw" draggable="false" alt="Expanded cartographic road atlas map of Luzon and Manila Bay" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" data-stitch-original-src="53d5382684edb1e5===../../images/gps_map_editorial.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent pointer-events-none"></div>
+
+          <!-- Multi-Unit Route Tracks SVG (Expanded) -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 440" preserveAspectRatio="none">
+            <g data-track-unit="FL-021">
+              <path d="M 224 79 Q 310 135 384 202" fill="none" stroke="#15803D" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round"></path>
+              <circle cx="224" cy="79" r="6" fill="#15803D" stroke="#FFFFFF" stroke-width="2"></circle>
+            </g>
+            <g data-track-unit="FL-014" hidden>
+              <path d="M 384 202 Q 425 270 448 343" fill="none" stroke="#D99B26" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round"></path>
+              <circle cx="448" cy="343" r="6" fill="#D99B26" stroke="#FFFFFF" stroke-width="2"></circle>
+            </g>
+            <g data-track-unit="FL-033" hidden>
+              <path d="M 384 202 Q 415 245 410 265 T 432 295" fill="none" stroke="#141619" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round"></path>
+              <circle cx="432" cy="295" r="6" fill="#141619" stroke="#FFFFFF" stroke-width="2"></circle>
+            </g>
+            <g data-track-unit="FL-008" hidden>
+              <path d="M 384 202 Q 405 248 424 282" fill="none" stroke="#B91C1C" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"></path>
+              <circle cx="424" cy="282" r="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"></circle>
+            </g>
+          </svg>
+
+          <!-- Interactive Pins (Expanded) -->
+          <button type="button" data-map-pin="FL-021" onclick="FleetUI.confirmPingUnit(&#39;FL-021&#39;)" title="FL-021 · Clark Corridor" class="absolute left-[28%] top-[18%] -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-forest text-ivory border-2 border-ivory shadow-lg flex items-center justify-center transition-all">
+            <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="FleetUI.showToast(&#39;info&#39;, &#39;Valenzuela Main Depot&#39;, &#39;18 units parked · 4 loading&#39;)" title="Valenzuela Main Depot" class="absolute left-[48%] top-[46%] -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian text-amber-bright border-2 border-ivory shadow-lg flex items-center justify-center">
+            <i data-lucide="warehouse" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-map-pin="FL-033" onclick="FleetUI.confirmPingUnit(&#39;FL-033&#39;)" title="FL-033 · Laguna Technopark" class="absolute left-[54%] top-[67%] -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian text-ivory border-2 border-ivory shadow-lg flex items-center justify-center opacity-50 transition-all">
+            <i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-map-pin="FL-008" onclick="FleetUI.confirmPingUnit(&#39;FL-008&#39;)" title="FL-008 · Calamba SLEX (Offline)" class="absolute left-[53%] top-[64%] -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-terracotta text-ivory border-2 border-ivory shadow-lg flex items-center justify-center opacity-50 transition-all">
+            <i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button type="button" data-map-pin="FL-014" onclick="FleetUI.confirmPingUnit(&#39;FL-014&#39;)" title="FL-014 · Batangas Port" class="absolute left-[56%] top-[78%] -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-amber text-obsidian border-2 border-ivory shadow-lg flex items-center justify-center opacity-50 transition-all">
+            <i data-lucide="anchor" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Floating Pan & Zoom Controls (Expanded) -->
+        <div class="absolute top-3 right-3 z-10 flex items-center gap-1 bg-ivory/95 backdrop-blur border border-stone-border rounded-lg p-1 shadow-sm">
+          <button type="button" onclick="FleetUI.zoomMap(&#39;expanded&#39;, 0.2)" aria-label="Zoom in expanded map" title="Zoom in" class="w-7 h-7 rounded flex items-center justify-center text-ink hover:bg-stone transition-colors">
+            <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="FleetUI.zoomMap(&#39;expanded&#39;, -0.2)" aria-label="Zoom out expanded map" title="Zoom out" class="w-7 h-7 rounded flex items-center justify-center text-ink hover:bg-stone transition-colors">
+            <i data-lucide="minus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="FleetUI.resetMapView(&#39;expanded&#39;)" aria-label="Reset expanded map view" title="Reset view" class="px-2 h-7 rounded flex items-center gap-1 text-[11px] font-medium text-ink-muted hover:bg-stone hover:text-ink transition-colors">
+            <i data-lucide="locate-fixed" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <!-- Overlaid Corridor Cards -->
+        <div class="absolute bottom-3 inset-x-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="bg-ivory/95 backdrop-blur border border-stone-border rounded-lg p-3 shadow-sm">
+            <p class="font-mono text-xs text-ink">14.6942° N, 120.9842° E</p>
+            <p class="font-serif text-sm font-bold text-ink mt-0.5">Valenzuela Main Depot</p>
+            <p class="text-xs text-ink-muted">18 units parked · 4 loading</p>
+          </div>
+          <div class="bg-ivory/95 backdrop-blur border border-stone-border rounded-lg p-3 shadow-sm">
+            <p class="font-mono text-xs text-forest">15.1859° N, 120.5603° E</p>
+            <p class="font-serif text-sm font-bold text-ink mt-0.5">Clark Logistics Corridor</p>
+            <p class="text-xs text-ink-muted">FL-021 moving at 64 km/h</p>
+          </div>
+          <div class="bg-ivory/95 backdrop-blur border border-stone-border rounded-lg p-3 shadow-sm">
+            <p class="font-mono text-xs text-amber-dark">13.7565° N, 121.0583° E</p>
+            <p class="font-serif text-sm font-bold text-ink mt-0.5">Batangas Port Terminal</p>
+            <p class="text-xs text-ink-muted">FL-014 unloading bay 3</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Unit Track Picker -->
+      <aside class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-stone-border bg-stone/40 p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Selection Mode</p>
+              <p id="modal-track-summary" class="text-xs text-ink font-medium mt-0.5">1 unit track visible</p>
+            </div>
+            <div role="group" aria-label="Expanded map selection mode" class="inline-flex rounded-lg border border-stone-border bg-ivory p-0.5">
+              <button type="button" data-track-mode="single" onclick="FleetUI.setTrackMode(&#39;single&#39;)" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-colors bg-obsidian text-ivory">Single</button>
+              <button type="button" data-track-mode="multiple" onclick="FleetUI.setTrackMode(&#39;multiple&#39;)" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-colors text-ink-muted hover:text-ink">Multiple</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Fleet Units</span>
+            <button type="button" id="select-all-tracks-btn" onclick="FleetUI.selectAllTracks()" class="text-xs font-semibold text-amber-dark hover:underline">Show All</button>
+          </div>
+
+          <div class="space-y-2">
+            <button type="button" data-unit-card="FL-021" onclick="FleetUI.toggleUnitTrack(&#39;FL-021&#39;)" class="w-full text-left p-3 rounded-xl border border-obsidian bg-ivory shadow-sm flex items-start justify-between gap-3 transition-all">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-3 h-3 rounded-full bg-forest mt-1 flex-shrink-0"></span>
+                <div class="min-w-0">
+                  <p class="font-mono text-xs font-semibold text-ink">FL-021 · NBF 9034</p>
+                  <p class="text-xs text-ink-muted mt-0.5">Rico Bautista · NLEX Dau Exit</p>
+                </div>
+              </div>
+              <span class="inline-flex px-2 py-0.5 rounded-full bg-forest-tint text-forest text-[11px] font-medium flex-shrink-0">64 km/h</span>
+            </button>
+
+            <button type="button" data-unit-card="FL-014" onclick="FleetUI.toggleUnitTrack(&#39;FL-014&#39;)" class="w-full text-left p-3 rounded-xl border border-stone-border bg-ivory/80 hover:bg-ivory flex items-start justify-between gap-3 transition-all">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-3 h-3 rounded-full bg-amber mt-1 flex-shrink-0"></span>
+                <div class="min-w-0">
+                  <p class="font-mono text-xs font-semibold text-ink">FL-014 · NGA 4821</p>
+                  <p class="text-xs text-ink-muted mt-0.5">Mateo Santos · Batangas Port</p>
+                </div>
+              </div>
+              <span class="inline-flex px-2 py-0.5 rounded-full bg-amber-tint text-ink text-[11px] font-medium flex-shrink-0">Parked</span>
+            </button>
+
+            <button type="button" data-unit-card="FL-033" onclick="FleetUI.toggleUnitTrack(&#39;FL-033&#39;)" class="w-full text-left p-3 rounded-xl border border-stone-border bg-ivory/80 hover:bg-ivory flex items-start justify-between gap-3 transition-all">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-3 h-3 rounded-full bg-obsidian mt-1 flex-shrink-0"></span>
+                <div class="min-w-0">
+                  <p class="font-mono text-xs font-semibold text-ink">FL-033 · NDO 1180</p>
+                  <p class="text-xs text-ink-muted mt-0.5">Jerome Villanueva · Biñan</p>
+                </div>
+              </div>
+              <span class="inline-flex px-2 py-0.5 rounded-full bg-forest-tint text-forest text-[11px] font-medium flex-shrink-0">52 km/h</span>
+            </button>
+
+            <button type="button" data-unit-card="FL-008" onclick="FleetUI.toggleUnitTrack(&#39;FL-008&#39;)" class="w-full text-left p-3 rounded-xl border border-stone-border bg-ivory/80 hover:bg-ivory flex items-start justify-between gap-3 transition-all">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-3 h-3 rounded-full bg-terracotta mt-1 flex-shrink-0"></span>
+                <div class="min-w-0">
+                  <p class="font-mono text-xs font-semibold text-terracotta">FL-008 · NBC 3319</p>
+                  <p class="text-xs text-ink-muted mt-0.5">Arnel Dizon · Calamba SLEX</p>
+                </div>
+              </div>
+              <span class="inline-flex px-2 py-0.5 rounded-full bg-terracotta-tint text-terracotta text-[11px] font-medium flex-shrink-0">Offline</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-stone-border flex items-center justify-between text-xs text-ink-muted">
+          <span>Refresh: 15s</span>
+          <span data-live-sync class="font-mono text-ink tabular-nums">Last sync: Dec 13, 2026 · 01:38:06 PM</span>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <!-- Mobile Drawer -->
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 mr-auto min-h-screen w-72 bg-obsidian text-ivory p-4">
+    <header class="flex items-center justify-between pb-3 mb-3 border-b border-ivory/10">
+      <h2 id="mobile-drawer-title" class="font-serif italic text-base font-bold text-amber-bright">Golden Choice</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded text-ivory/75 hover:text-ivory inline-flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-1 text-sm">
+      <a href="../dashboard/Dashboard.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Dashboard</a>
+      <a href="../gps-monitoring/GpsMonitoring.html" class="px-3 py-2 rounded bg-amber text-obsidian font-semibold">GPS Monitoring</a>
+      <a href="../vehicles/Vehicles.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Vehicles</a>
+      <a href="../drivers/Drivers.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Drivers</a>
+      <a href="../trips/Trips.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Trips</a>
+      <a href="../fuel-management/FuelManagement.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Fuel Management</a>
+      <a href="../maintenance/Maintenance.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Maintenance</a>
+      <a href="../deliveries/Deliveries.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Deliveries</a>
+      <a href="../expenses/Expenses.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Expenses</a>
+      <a href="../reports/Reports.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Reports</a>
+      <a href="../user-management/UserManagement.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">User Management</a>
+      <a href="../activity-logs/ActivityLogs.html" class="px-3 py-2 rounded text-ivory/75 hover:bg-obsidian-soft">Activity Logs</a>
+    </nav>
+  </dialog>
+
+  <div id="toast-container" aria-live="polite" class="fixed top-4 right-4 z-50 w-96 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const FleetUI = (() => {
+      const modal = document.getElementById('confirm-modal');
+      const titleEl = document.getElementById('confirm-title');
+      const descEl = document.getElementById('confirm-desc');
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const okLabel = document.getElementById('confirm-ok-label');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const closeBtn = document.getElementById('confirm-close-btn');
+      const toastContainer = document.getElementById('toast-container');
+      let activeOnConfirm = null;
+
+      const closeConfirm = () => modal.close();
+      cancelBtn.addEventListener('click', closeConfirm);
+      closeBtn.addEventListener('click', closeConfirm);
+      okBtn.addEventListener('click', async () => {
+        if (!activeOnConfirm) return;
+        await activeOnConfirm();
+        modal.close();
+      });
+
+      function useConfirm({ title, message, confirmLabel = 'Confirm', onConfirm }) {
+        titleEl.textContent = title;
+        descEl.textContent = message;
+        okLabel.textContent = confirmLabel;
+        activeOnConfirm = onConfirm;
+        modal.showModal();
+      }
+
+      function showToast(type, title, description) {
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto bg-ivory border border-stone-border rounded-lg shadow-xl p-4 text-sm text-ink';
+        toast.innerHTML = `<p class="font-serif font-bold text-ink">${title}</p><p class="text-xs text-ink-muted mt-1">${description || ''}</p>`;
+        toastContainer.prepend(toast);
+        setTimeout(() => toast.remove(), 4000);
+      }
+
+      function applySidebarState(collapsed) {
+        const sidebar = document.getElementById('app-sidebar');
+        const btn = document.getElementById('sidebar-collapse-btn');
+        const icon = document.getElementById('sidebar-collapse-icon');
+        if (!sidebar || !btn || !icon) return;
+        sidebar.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        btn.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        icon.setAttribute('data-lucide', collapsed ? 'panel-left-open' : 'panel-left-close');
+      try {
+        const savedPhoto = localStorage.getItem('fleetcore_profile_photo');
+        document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+          const init = img.parentElement && img.parentElement.querySelector('[data-profile-initials]');
+          if (savedPhoto === 'none') {
+            img.hidden = true;
+            if (init) init.hidden = false;
+          } else if (savedPhoto && savedPhoto.startsWith('data:image/')) {
+            img.src = savedPhoto;
+            img.hidden = false;
+            if (init) init.hidden = true;
+          }
+        });
+      } catch (_) {}
+if (window.lucide) lucide.createIcons();
+      }
+
+      const allUnits = ['FL-021', 'FL-014', 'FL-033', 'FL-008'];
+      let trackMode = 'single';
+      let selectedUnits = new Set(['FL-021']);
+
+      function syncTrackUI() {
+        document.querySelectorAll('[data-track-mode]').forEach((btn) => {
+          const active = btn.getAttribute('data-track-mode') === trackMode;
+          btn.classList.toggle('bg-obsidian', active);
+          btn.classList.toggle('text-ivory', active);
+          btn.classList.toggle('text-ink-muted', !active);
+        });
+
+        document.querySelectorAll('[data-track-unit]').forEach((g) => {
+          const unit = g.getAttribute('data-track-unit');
+          g.hidden = !selectedUnits.has(unit);
+        });
+
+        document.querySelectorAll('[data-map-pin]').forEach((pin) => {
+          const unit = pin.getAttribute('data-map-pin');
+          const active = selectedUnits.has(unit);
+          pin.classList.toggle('opacity-50', !active);
+          pin.classList.toggle('ring-2', active);
+          pin.classList.toggle('ring-obsidian', active);
+        });
+
+        document.querySelectorAll('[data-unit-chip]').forEach((chip) => {
+          const unit = chip.getAttribute('data-unit-chip');
+          const active = selectedUnits.has(unit);
+          chip.classList.toggle('bg-obsidian', active);
+          chip.classList.toggle('text-ivory', active);
+          chip.classList.toggle('border-obsidian', active);
+          chip.classList.toggle('bg-ivory', !active);
+          chip.classList.toggle('text-ink', !active);
+          chip.classList.toggle('border-stone-border', !active);
+        });
+
+        document.querySelectorAll('[data-unit-card]').forEach((card) => {
+          const unit = card.getAttribute('data-unit-card');
+          const active = selectedUnits.has(unit);
+          card.classList.toggle('border-obsidian', active);
+          card.classList.toggle('bg-ivory', active);
+          card.classList.toggle('shadow-sm', active);
+          card.classList.toggle('border-stone-border', !active);
+          card.classList.toggle('bg-ivory/80', !active);
+        });
+
+        const count = selectedUnits.size;
+        const inlineSummary = document.getElementById('inline-track-summary');
+        if (inlineSummary) {
+          inlineSummary.textContent = count === 0 ? 'No track selected' : count === 1 ? 'Showing 1 track' : `Showing ${count} tracks`;
+        }
+        const modalSummary = document.getElementById('modal-track-summary');
+        if (modalSummary) {
+          modalSummary.textContent = count === 0 ? 'No track selected' : count === 1 ? '1 unit track visible' : `${count} unit tracks visible`;
+        }
+        const allBtn = document.getElementById('select-all-tracks-btn');
+        if (allBtn) {
+          allBtn.textContent = count === allUnits.length ? 'Reset to 1' : 'Show All';
+        }
+      }
+
+      const mapViews = {
+        inline: { x: 0, y: 0, scale: 1 },
+        expanded: { x: 0, y: 0, scale: 1 }
+      };
+
+      function applyMapTransform(key) {
+        const layer = document.querySelector(`[data-map-pan-layer="${key}"]`);
+        const viewport = document.querySelector(`[data-map-pan-viewport="${key}"]`);
+        const state = mapViews[key];
+        if (!layer || !viewport || !state) return;
+        const maxPanX = 48 + Math.max(0, (viewport.clientWidth * (state.scale - 1)) / 2);
+        const maxPanY = 48 + Math.max(0, (viewport.clientHeight * (state.scale - 1)) / 2);
+        state.x = Math.max(-maxPanX, Math.min(maxPanX, state.x));
+        state.y = Math.max(-maxPanY, Math.min(maxPanY, state.y));
+        layer.style.transform = `translate3d(${state.x}px, ${state.y}px, 0px) scale(${state.scale})`;
+      }
+
+      function setBackgroundLocked(locked) {
+        if (locked) {
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.documentElement.style.overflow = '';
+          document.body.style.overflow = '';
+        }
+      }
+
+      return {
+        showToast,
+        mapViews,
+        applyMapTransform,
+        setBackgroundLocked,
+        zoomMap: (key, delta) => {
+          const state = mapViews[key];
+          if (!state) return;
+          state.scale = Math.max(1, Math.min(2.2, +(state.scale + delta).toFixed(2)));
+          applyMapTransform(key);
+        },
+        resetMapView: (key) => {
+          const state = mapViews[key];
+          if (!state) return;
+          state.x = 0;
+          state.y = 0;
+          state.scale = 1;
+          applyMapTransform(key);
+        },
+        toggleSidebar: () => {
+          const sidebar = document.getElementById('app-sidebar');
+          const next = sidebar.getAttribute('data-collapsed') !== 'true';
+          applySidebarState(next);
+          try { localStorage.setItem('fleetcore_sidebar_collapsed', next ? '1' : '0'); } catch (_) {}
+        },
+        openDrawer: () => document.getElementById('mobile-drawer').showModal(),
+        openExpandedMap: () => {
+          const dlg = document.getElementById('expanded-map-modal');
+          if (dlg && !dlg.open) {
+            syncTrackUI();
+            setBackgroundLocked(true);
+            dlg.showModal();
+          }
+        },
+        closeExpandedMap: () => {
+          const dlg = document.getElementById('expanded-map-modal');
+          if (dlg && dlg.open) dlg.close();
+          setBackgroundLocked(false);
+        },
+        setTrackMode: (mode) => {
+          trackMode = mode === 'multiple' ? 'multiple' : 'single';
+          if (trackMode === 'single' && selectedUnits.size > 1) {
+            const first = selectedUnits.values().next().value || 'FL-021';
+            selectedUnits = new Set([first]);
+          } else if (selectedUnits.size === 0) {
+            selectedUnits = new Set(['FL-021']);
+          }
+          syncTrackUI();
+        },
+        toggleUnitTrack: (unit) => {
+          if (trackMode === 'single') {
+            selectedUnits = new Set([unit]);
+          } else {
+            if (selectedUnits.has(unit)) {
+              selectedUnits.delete(unit);
+            } else {
+              selectedUnits.add(unit);
+            }
+          }
+          syncTrackUI();
+        },
+        selectAllTracks: () => {
+          if (selectedUnits.size === allUnits.length) {
+            trackMode = 'single';
+            selectedUnits = new Set(['FL-021']);
+          } else {
+            trackMode = 'multiple';
+            selectedUnits = new Set(allUnits);
+          }
+          syncTrackUI();
+        },
+        confirmPingUnit: (unit) => useConfirm({
+          title: `Ping GPS Unit ${unit}?`,
+          message: `Send an immediate telemetry poll to transponder ${unit}?`,
+          confirmLabel: 'Send Ping',
+          onConfirm: () => showToast('success', 'Ping Sent', `Transponder ${unit} responded with fresh GPS coordinates.`)
+        }),
+        confirmGeofenceReset: () => useConfirm({
+          title: 'Reset Geofence Alerts?',
+          message: 'Acknowledge all active corridor boundary warnings and reset thresholds?',
+          confirmLabel: 'Reset Alerts',
+          onConfirm: () => showToast('info', 'Geofence Reset', 'Active corridor alerts have been cleared.')
+        }),
+        toggleAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (!dlg) return;
+          const willOpen = dlg.hidden;
+          dlg.hidden = !willOpen;
+          if (backdrop) backdrop.hidden = !willOpen;
+          if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        },
+        closeAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (dlg) dlg.hidden = true;
+          if (backdrop) backdrop.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        },
+        openProfileSettings: () => {
+          const dlg = document.getElementById('profile-settings-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        saveProfileSettings: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('profile-name-input').value.trim();
+          const role = document.getElementById('profile-role-input').value.trim();
+          const footer = document.querySelector('.sidebar-footer .sidebar-label');
+          if (footer && name && role) {
+            const ps = footer.querySelectorAll('p');
+            if (ps[0]) ps[0].textContent = name;
+            if (ps[1]) ps[1].textContent = role;
+          }
+          const menuTitle = document.getElementById('account-menu-title');
+          if (menuTitle && name) menuTitle.textContent = name;
+          document.getElementById('profile-settings-modal').close();
+          showToast('success', 'Profile Updated', 'Your personal profile settings have been saved.');
+        },
+        confirmLogout: () => useConfirm({
+          title: 'Log Out?',
+          message: 'Are you sure you want to log out of your account?',
+          confirmLabel: 'Log Out',
+          onConfirm: () => showToast('info', 'Signed Out', 'Your session has been securely closed.')
+        })
+      };
+    })();
+    document.addEventListener('click', (e) => {
+      const dlg = document.getElementById('account-menu-modal');
+      const btn = document.getElementById('account-menu-btn');
+      if (dlg && !dlg.hidden && !dlg.contains(e.target) && btn && !btn.contains(e.target)) {
+        FleetUI.closeAccountMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') FleetUI.closeAccountMenu();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('fleetcore_sidebar_collapsed') === '1') {
+          const sidebar = document.getElementById('app-sidebar');
+          const btn = document.getElementById('sidebar-collapse-btn');
+          const icon = document.getElementById('sidebar-collapse-icon');
+          if (sidebar && btn && icon) {
+            sidebar.setAttribute('data-collapsed', 'true');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Expand sidebar');
+            btn.setAttribute('title', 'Expand sidebar');
+            icon.setAttribute('data-lucide', 'panel-left-open');
+          }
+        }
+      } catch (_) {}
+      const sidebarEl = document.getElementById('app-sidebar');
+      if (sidebarEl) {
+        sidebarEl.addEventListener('wheel', (e) => {
+          const nav = sidebarEl.querySelector('nav');
+          if (!nav || !nav.contains(e.target) || nav.scrollHeight <= nav.clientHeight + 2) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const atTop = nav.scrollTop <= 0 && e.deltaY < 0;
+          const atBottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 2 && e.deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, { passive: false });
+      }
+
+      // Initialize draggable panning & wheel zoom on inline and expanded maps
+      document.querySelectorAll('[data-map-pan-viewport]').forEach((viewport) => {
+        const key = viewport.getAttribute('data-map-pan-viewport');
+        const layer = viewport.querySelector(`[data-map-pan-layer="${key}"]`);
+        if (!layer) return;
+
+        let isDragging = false;
+        let hasDragged = false;
+        let startX = 0;
+        let startY = 0;
+        let originX = 0;
+        let originY = 0;
+
+        layer.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          isDragging = true;
+          hasDragged = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          originX = FleetUI.mapViews[key].x;
+          originY = FleetUI.mapViews[key].y;
+          layer.setPointerCapture(e.pointerId);
+        });
+
+        layer.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) hasDragged = true;
+          FleetUI.mapViews[key].x = originX + dx;
+          FleetUI.mapViews[key].y = originY + dy;
+          FleetUI.applyMapTransform(key);
+        });
+
+        const endDrag = (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (layer.hasPointerCapture && layer.hasPointerCapture(e.pointerId)) {
+            layer.releasePointerCapture(e.pointerId);
+          }
+        };
+        layer.addEventListener('pointerup', endDrag);
+        layer.addEventListener('pointercancel', endDrag);
+
+        layer.addEventListener('click', (e) => {
+          if (hasDragged) {
+            e.preventDefault();
+            e.stopPropagation();
+            hasDragged = false;
+          }
+        }, true);
+
+        viewport.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          FleetUI.zoomMap(key, e.deltaY < 0 ? 0.15 : -0.15);
+        }, { passive: false });
+      });
+
+      const expandedDlg = document.getElementById('expanded-map-modal');
+      if (expandedDlg) {
+        expandedDlg.addEventListener('close', () => FleetUI.setBackgroundLocked(false));
+        expandedDlg.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }, { passive: false });
+      }
+
+      const updateLiveSyncClock = () => {
+        let is24h = false;
+        try { is24h = localStorage.getItem('fleetcore_time_format') === '24h'; } catch (_) {}
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !is24h });
+        document.querySelectorAll('[data-live-sync]').forEach((el) => {
+          el.textContent = `Last sync: ${dateStr} · ${timeStr}`;
+        });
+      };
+      updateLiveSyncClock();
+      setInterval(updateLiveSyncClock, 1000);
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

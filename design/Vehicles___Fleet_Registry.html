@@ -1,0 +1,1960 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicles — FleetCore PH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7e3461320aa318===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141619',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FEF6E7',
+        'on-primary-container': '#141619',
+        'dark-navy': '#141619',
+        'on-dark-navy': '#F5C451',
+        'accent-green': '#15803D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-dark': '#991B1B',
+        'on-danger-dark': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'warning': '#D99B26',
+        'on-warning': '#141619',
+        'warning-container': '#FEF6E7',
+        'on-warning-container': '#784F00',
+        'background': '#F4F1EA',
+        'on-background': '#1A1C20',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C20',
+        'surface-subtle': '#EDE9E0',
+        'on-surface-subtle': '#2E323A',
+        'on-surface-variant': '#5B606B',
+        'muted-text': '#787C87',
+        'border': '#DFDBD2',
+        'border-strong': '#C7C1B5',
+        'scrim': '#141619',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+        'toast-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scrollbar-gutter: stable; }
+    html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+    dialog { overscroll-behavior: contain; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(20, 22, 25, 0.72); }
+    dialog[open] { animation: modalIn 180ms cubic-bezier(0.2, 0, 0, 1); }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.97) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-enter { animation: toastIn 200ms cubic-bezier(0.2, 0, 0, 1); }
+    @keyframes registrationPulse {
+      0%, 100% {
+        border-color: #D99B26;
+        box-shadow: 0 0 0 0 rgba(217, 155, 38, 0);
+      }
+      50% {
+        border-color: #D99B26;
+        box-shadow: 0 0 0 4px rgba(217, 155, 38, 0.35);
+      }
+    }
+    .registration-highlight {
+      animation: registrationPulse 700ms ease-in-out 3;
+    }
+
+
+    /* Overlay / Auto-hiding Scrollbar */
+    .overlay-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+    .overlay-scroll:hover,
+    .overlay-scroll:focus-within,
+    .overlay-scroll.is-scrolling {
+      scrollbar-color: #CBD5E1 transparent;
+    }
+    .overlay-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .overlay-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .overlay-scroll::-webkit-scrollbar-thumb {
+      background-color: transparent;
+      border-radius: 9999px;
+    }
+    .overlay-scroll:hover::-webkit-scrollbar-thumb,
+    .overlay-scroll:focus-within::-webkit-scrollbar-thumb,
+    .overlay-scroll.is-scrolling::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+    }
+    .overlay-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #8995A7;
+    }
+
+    /* Collapsible Sidebar State */
+    #app-sidebar[data-collapsed="true"] {
+      width: 5rem;
+    }
+    #app-sidebar[data-collapsed="true"] .sidebar-label,
+    #app-sidebar[data-collapsed="true"] #sidebar-collapse-btn,
+    #app-sidebar[data-collapsed="true"] .sidebar-footer {
+      display: none;
+    }
+    #app-sidebar[data-collapsed="true"] .sidebar-header {
+      justify-content: center;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    #app-sidebar[data-collapsed="true"] nav a {
+      justify-content: center;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    @media (min-width: 1024px) {
+      #app-sidebar[data-collapsed="true"] + div.flex-1 {
+        padding-left: 5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overlay-scroll">
+
+  <div class="min-h-screen flex bg-background">
+
+    <!-- Persistent Collapsible Desktop Sidebar -->
+    <aside id="app-sidebar" data-collapsed="false" class="overscroll-contain hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 w-64 flex-shrink-0 bg-dark-navy border-r border-on-surface-subtle">
+      <div class="flex-1 min-h-0 flex flex-col">
+      <div class="sidebar-header h-16 px-gutter-lg flex items-center justify-between gap-gutter-sm border-b border-on-surface-subtle">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="if (document.getElementById(&#39;app-sidebar&#39;).getAttribute(&#39;data-collapsed&#39;) === &#39;true&#39;) FleetUI.toggleSidebar();" aria-label="Golden Choice" class="flex-shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-9 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+          </button>
+          <div class="sidebar-label min-w-0">
+            <p class="font-headline font-bold italic text-title-md tracking-tight leading-none uppercase text-on-dark-navy">
+              Golden Choice
+            </p>
+          </div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" onclick="FleetUI.toggleSidebar()" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-dark-navy hover:bg-on-surface-subtle hover:text-surface transition-colors duration-state-change flex-shrink-0">
+          <i id="sidebar-collapse-icon" data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="overscroll-contain overlay-scroll flex-1 px-gutter-md py-gutter-lg space-y-gutter-lg overflow-y-auto">
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Main</p>
+          <div class="space-y-gutter-xs">
+            <a href="../dashboard/Dashboard.html" title="Dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Dashboard</span>
+            </a>
+            <a href="../gps-yolo-cartography/GpsYoloCartography.html" title="GPS Monitoring" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">GPS Monitoring</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Fleet Management</p>
+          <div class="space-y-gutter-xs">
+            <a href="../vehicles/Vehicles.html" aria-current="page" title="Vehicles" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-warning text-on-warning font-semibold">
+              <i data-lucide="car" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Vehicles</span>
+            </a>
+            <a href="../drivers/Drivers.html" title="Drivers" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="id-card" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Drivers</span>
+            </a>
+            <a href="../trips/Trips.html" title="Trips" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="route" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Trips</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Operations</p>
+          <div class="space-y-gutter-xs">
+            <a href="../fuel-management/FuelManagement.html" title="Fuel Management" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="fuel" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fuel Management</span>
+            </a>
+            <a href="../maintenance/Maintenance.html" title="Maintenance" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="wrench" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Maintenance</span>
+            </a>
+            <a href="../deliveries/Deliveries.html" title="Deliveries" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="package-check" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Deliveries</span>
+            </a>
+            <a href="../expenses/Expenses.html" title="Expenses" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="receipt" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Expenses</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Analytics</p>
+          <div class="space-y-gutter-xs">
+            <a href="../reports/Reports.html" title="Reports" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Reports</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Administration</p>
+          <div class="space-y-gutter-xs">
+            <a href="../user-management/UserManagement.html" title="User Management" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="users" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">User Management</span>
+            </a>
+            <a href="../activity-logs/ActivityLogs.html" title="Activity Logs" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="history" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Activity Logs</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer px-gutter-lg py-gutter-md border-t border-on-surface-subtle">
+        <div class="sidebar-label min-w-0">
+          <p class="font-label text-label-lg text-on-dark-navy leading-tight">Carlos Mendoza</p>
+          <p class="font-label text-label-sm text-border-strong leading-tight">Admin</p>
+        </div>
+      </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-64">
+
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="FleetUI.openDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">Vehicles</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-64">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+            <input type="search" placeholder="Search plate, trip, driver..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" onclick="FleetUI.showToast(&#39;info&#39;, &#39;3 Active Alerts&#39;, &#39;2 overdue maintenance schedules and 1 offline GPS unit.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface-variant hover:bg-surface-subtle transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger-dark text-on-danger-dark text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label overflow-hidden" title="Carlos Mendoza · Admin"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+            <div class="relative">
+              <button type="button" id="account-menu-btn" onclick="FleetUI.toggleAccountMenu()" aria-label="Account menu" aria-expanded="false" aria-controls="account-menu-modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+
+              <!-- Account Menu Backdrop & Modal (Settings, History, Log Out) -->
+              <div id="account-menu-backdrop" hidden onclick="FleetUI.closeAccountMenu()" class="fixed inset-0 bg-dark-navy/45 backdrop-blur-[2px] z-40"></div>
+              <div id="account-menu-modal" role="dialog" aria-labelledby="account-menu-title" hidden class="absolute right-0 mt-gutter-sm w-64 bg-surface opacity-100 text-on-surface border border-border rounded-md shadow-xl z-50 overflow-hidden">
+                <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between gap-gutter-sm bg-background">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label flex-shrink-0 overflow-hidden"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+                    <div class="min-w-0">
+                      <p id="account-menu-title" class="font-title text-title-sm text-dark-navy leading-tight">Carlos Mendoza</p>
+                      <p class="font-label text-label-sm text-on-surface-variant">Admin · Golden Choice</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="FleetUI.closeAccountMenu()" aria-label="Close account menu" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="p-gutter-xs divide-y divide-border">
+                  <div class="pb-gutter-xs space-y-0.5">
+                    <a href="../profile-settings/ProfileSettings.html" onclick="FleetUI.closeAccountMenu()" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change text-left">
+                      <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">Settings</p>
+                        <p class="text-label-sm text-on-surface-variant">Manage your profile &amp; password</p>
+                      </div>
+                    </a>
+                    <a href="../activity-logs/ActivityLogs.html" onclick="FleetUI.closeAccountMenu()" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                      <i data-lucide="history" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">History</p>
+                        <p class="text-label-sm text-on-surface-variant">Activity logs &amp; audit trail</p>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="pt-gutter-xs">
+                    <button type="button" onclick="FleetUI.closeAccountMenu(); FleetUI.confirmLogout();" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-danger-dark hover:bg-danger-container transition-colors duration-state-change text-left">
+                      <i data-lucide="log-out" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+                      <span>Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-gutter-lg lg:p-page-margin space-y-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- Page Heading & Action -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-navy">Vehicle Registry</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+              Manage fleet units, registration expirations, driver assignments, and operational status.
+            </p>
+          </div>
+          <button id="add-vehicle-btn" type="button" onclick="FleetUI.openVehicleForm()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Vehicle</span>
+          </button>
+        </section>
+
+        <!-- Inline Add Vehicle Form -->
+        <section id="vehicle-form-card" class="scroll-mt-20 bg-surface border border-border rounded-md p-gutter-xl space-y-gutter-lg transition-colors duration-200">
+          <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-border">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Register New Vehicle</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Enter unit details, registration expiry, driver assignment, and upload a vehicle photo.</p>
+            </div>
+            <button type="button" onclick="FleetUI.closeVehicleForm()" aria-label="Hide register vehicle form" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+              <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </header>
+
+          <form id="vehicle-form" novalidate class="space-y-gutter-lg">
+            <!-- Vehicle Photo Upload -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-lg p-gutter-lg rounded-md bg-background border border-border">
+              <div class="relative w-32 h-24 rounded-md bg-surface border border-border-strong overflow-hidden flex items-center justify-center flex-shrink-0">
+                <img id="vehicle-image-preview" src alt="Vehicle preview" hidden class="w-full h-full object-cover">
+                <div id="vehicle-image-placeholder" class="flex flex-col items-center justify-center text-on-surface-variant text-center px-gutter-sm">
+                  <i data-lucide="truck" class="w-6 h-6 mb-1 opacity-70" aria-hidden="true"></i>
+                  <span class="font-label text-label-sm">No Photo</span>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-label text-label-lg text-dark-navy">Vehicle Photo</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Upload a clear side or front-quarter photo of the unit (JPG, PNG, or WEBP).</p>
+                <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-md">
+                  <label for="vehicle-image-input" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle cursor-pointer font-label text-label-md transition-colors duration-state-change">
+                    <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Upload Photo</span>
+                  </label>
+                  <input id="vehicle-image-input" type="file" accept="image/*" onchange="FleetUI.handleVehicleImageUpload(event)" class="sr-only">
+                  <button type="button" id="vehicle-image-remove-btn" hidden onclick="FleetUI.removeVehicleImage()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-danger text-danger-dark hover:bg-danger-container font-label text-label-md transition-colors duration-state-change">
+                    <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Remove</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vehicle Details Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+              <div>
+                <label for="unit-number" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Unit Number <span class="text-danger-dark">*</span></label>
+                <input id="unit-number" type="text" placeholder="e.g. FL-032" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+                <p id="err-unit-number" hidden class="font-body text-label-sm text-danger-dark mt-1">Unit number is required.</p>
+              </div>
+
+              <div>
+                <label for="plate-number" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Plate Number <span class="text-danger-dark">*</span></label>
+                <input id="plate-number" type="text" placeholder="e.g. NGA 9042" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+                <p id="err-plate-number" hidden class="font-body text-label-sm text-danger-dark mt-1">Plate number is required.</p>
+              </div>
+
+              <div>
+                <label for="vehicle-type" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Vehicle Type <span class="text-danger-dark">*</span></label>
+                <select id="vehicle-type" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                  <option value>Select type...</option>
+                  <option value="6-Wheeler Closed Van">6-Wheeler Closed Van</option>
+                  <option value="10-Wheeler Wing Van">10-Wheeler Wing Van</option>
+                  <option value="4-Wheeler Light Truck">4-Wheeler Light Truck</option>
+                  <option value="L300 Utility Van">L300 Utility Van</option>
+                  <option value="Tractor Head">Tractor Head</option>
+                  <option value="Refrigerated Van">Refrigerated Van</option>
+                </select>
+                <p id="err-vehicle-type" hidden class="font-body text-label-sm text-danger-dark mt-1">Vehicle type is required.</p>
+              </div>
+
+              <div>
+                <label for="vehicle-make-model" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Make &amp; Model <span class="text-danger-dark">*</span></label>
+                <input id="vehicle-make-model" type="text" placeholder="e.g. Isuzu Elf NLR77" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                <p id="err-vehicle-make-model" hidden class="font-body text-label-sm text-danger-dark mt-1">Make &amp; model is required.</p>
+              </div>
+
+              <div>
+                <label for="vehicle-year" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Model Year</label>
+                <input id="vehicle-year" type="number" min="1995" max="2030" placeholder="e.g. 2024" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+              </div>
+
+              <div>
+                <label for="vehicle-driver" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Assigned Driver</label>
+                <select id="vehicle-driver" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                  <option value="Unassigned">Unassigned</option>
+                  <option value="Mateo Santos">Mateo Santos</option>
+                  <option value="Rico Bautista">Rico Bautista</option>
+                  <option value="Daniel Reyes">Daniel Reyes</option>
+                  <option value="Jerome Villanueva">Jerome Villanueva</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="vehicle-fuel" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Fuel Type</label>
+                <select id="vehicle-fuel" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                  <option value="Diesel">Diesel</option>
+                  <option value="Gasoline">Gasoline</option>
+                  <option value="Electric">Electric</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="vehicle-odometer" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Current Odometer (km)</label>
+                <input id="vehicle-odometer" type="number" min="0" placeholder="e.g. 42500" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+              </div>
+
+              <div>
+                <label for="vehicle-reg-expiry" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Registration Expiry <span class="text-danger-dark">*</span></label>
+                <input id="vehicle-reg-expiry" type="date" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+                <p id="err-vehicle-reg-expiry" hidden class="font-body text-label-sm text-danger-dark mt-1">Registration expiry date is required.</p>
+              </div>
+
+              <div>
+                <label for="vehicle-status" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Operational Status</label>
+                <select id="vehicle-status" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                  <option value="Available">Available</option>
+                  <option value="In Transit">In Transit</option>
+                  <option value="Under Maintenance">Under Maintenance</option>
+                  <option value="Out of Service">Out of Service</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="vehicle-notes" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Notes / Remarks</label>
+                <input id="vehicle-notes" type="text" placeholder="Optional chassis, GPS tracker ID, or insurance notes..." class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+              <button type="button" onclick="FleetUI.closeVehicleForm()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+              <button type="reset" id="vehicle-reset-btn" disabled onclick="FleetUI.clearFormErrors(); FleetUI.removeVehicleImage();" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface-variant border border-border hover:bg-surface-subtle disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-surface font-label text-label-lg transition-opacity duration-state-change">Reset</button>
+              <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg transition-colors duration-state-change">
+                <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Save Vehicle</span>
+              </button>
+            </footer>
+          </form>
+        </section>
+
+        <!-- Vehicles Card Registry -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden">
+          <div class="px-gutter-xl py-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-full sm:w-80">
+              <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+              <input id="vehicle-search" type="search" oninput="FleetUI.filterVehicles()" placeholder="Filter by unit, plate, or driver..." aria-label="Filter vehicles" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span id="vehicles-count-badge" class="font-mono text-mono-md text-on-surface-variant tabular-nums">3 units</span>
+              <select id="vehicle-status-filter" onchange="FleetUI.filterVehicles()" aria-label="Filter by status" class="rounded border-border bg-background text-body-sm text-on-surface py-gutter-xs">
+                <option value="ALL">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+                <option value="Out of Service">Out of Service</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="vehicles-grid" class="p-gutter-xl grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg">
+            <!-- Card 1: FL-014 -->
+            <article data-unit="FL-014" data-plate="NGA 4821" data-type="6-Wheeler Closed Van" data-make-model="Isuzu Elf NLR77" data-year="2024" data-driver="Mateo Santos" data-fuel="Diesel" data-odometer="42500" data-reg-expiry="2027-04-18" data-status="Available" data-notes="GPS Tracker #GC-014 online. Scheduled 45,000 km preventive maintenance next month." data-image="../../images/vehicle_fl014_closed_van.jpg" class="vehicle-card bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div data-card-media class="relative aspect-[16/9] bg-surface-subtle overflow-hidden border-b border-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuUyvz6BL0VTM-vnv9L9Yh8cSzUPY48a5sLcrmruU03MsFydKw-jcbfzmLOhkG_X32xKUlPZheTd-IComdnibzG6eRLMgJWBV-68Ptu7W8Rlk_iqD2aplXJ45S1GpbFhsp4yzKuqb_LJNoomFbkgui9-8s0EO7_6qL-wz9VyMCXOF08-g9DlzhvvX7_7Y85I0eT4rgqGorfuw5cDPKP7nJ-jFcCYd5jhdbbWmdS8cvN3RttxivxMRWRh7s_zY4FvK_KcY" alt="FL-014 Isuzu Elf NLR77" class="w-full h-full object-cover" data-stitch-original-src="f1cf69d53cb73b88===../../images/vehicle_fl014_closed_van.jpg">
+                <span data-card-unit data-design-text-token="mono-md" class="absolute top-3 left-3 px-2.5 py-1 rounded bg-dark-navy/90 text-on-dark-navy font-mono text-mono-md tabular-nums">FL-014</span>
+                <span data-status-badge data-design-text-token="label-md" class="absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Available</span>
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-md">
+                <div>
+                  <div class="flex items-baseline justify-between gap-gutter-sm">
+                    <h3 data-card-make-model data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">Isuzu Elf NLR77</h3>
+                    <span data-card-plate data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">NGA 4821</span>
+                  </div>
+                  <p data-card-type data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">6-Wheeler Closed Van</p>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-border text-body-sm">
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Driver</p>
+                    <div data-card-driver-wrap class="flex items-center gap-2 mt-1">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOfC6xt11ZoSSzhHMhESJDilJNeAuOtvSTQy5lUnOiO6had9rmbqZAc4ubZRf9g1QkRkFvqmHwZ_HOrxA-YRK3PHc6uTZ8NGYxRkcM2DwF7Mz0R9sLlyq69vMDmIBkgrlNwPhWxVlZ_RAXDeLIuHYhRgRMfYIjn0fywYE9JMp_pjeB9hjKxuZKwrSOKoxmc10MIc46hRa1LTbGsZjz-GccIIpLQBaQIOjyrmWG94TLue6qjJFFDK4sbAlUD1VH" alt="Mateo Santos" class="w-6 h-6 rounded-full object-cover border border-border flex-shrink-0" data-stitch-original-src="4bc667a5bd1af598===../../images/driver_mateo_santos.jpg">
+                      <p data-card-driver class="font-body text-body-sm text-on-surface font-medium leading-tight">Mateo Santos</p>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Reg. Expiry</p>
+                    <p data-card-expiry class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">2027-04-18</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Fuel / Year</p>
+                    <p data-card-fuel-year class="font-body text-body-sm text-on-surface mt-0.5">Diesel · 2024</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Odometer</p>
+                    <p data-card-odometer class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">42,500 km</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="FleetUI.openVehicleDrawer(this)" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded border border-border-strong text-label-md text-dark-navy hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i>
+                    <span>Details</span>
+                  </button>
+                  <button type="button" data-status-btn onclick="FleetUI.confirmStatusChange(&#39;FL-014&#39;, &#39;Under Maintenance&#39;, this)" class="px-gutter-sm py-gutter-xs rounded border border-border text-label-md text-on-surface-variant hover:bg-surface-subtle transition-colors duration-state-change">Set Maintenance</button>
+                </div>
+                <button type="button" onclick="FleetUI.confirmDeleteVehicle(&#39;FL-014&#39;, this)" aria-label="Delete FL-014" class="inline-flex items-center justify-center w-8 h-8 rounded text-danger-dark hover:bg-danger-container transition-colors duration-state-change">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 2: FL-019 -->
+            <article data-unit="FL-019" data-plate="NGA 7712" data-type="10-Wheeler Wing Van" data-make-model="Hino 500 FM8J" data-year="2022" data-driver="Unassigned" data-fuel="Diesel" data-odometer="118420" data-reg-expiry="2027-02-05" data-status="Under Maintenance" data-notes="In Valenzuela bay 2 for rear brake lining replacement and air dryer service." data-image="../../images/vehicle_fl019_wing_van.jpg" class="vehicle-card bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div data-card-media class="relative aspect-[16/9] bg-surface-subtle overflow-hidden border-b border-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-uGscXizzOdo6IBmJoKkoJXMBKzs9NvFEaA5p01u1rSbVaFTtBTLYzH8Gv_u-JldbvwKHlMlhctru_8xgB65Nparp-GlJx8I5F-HWEi4mbMikORU5hhhB7DCtVZHwfaml4cn4GDi74ypTwBrJWWxjaiitcExUmbu6hWChtZfJCEtZ0RzskLG6AfnPjVCWt7BOUlb6FHyZ2n1opbIFBRsZzAIuSG4mXLTT60Z8Ev0UvXQT98ZzkBsqM_4JgmHvnCw" alt="FL-019 Hino 500 FM8J" class="w-full h-full object-cover" data-stitch-original-src="40f8f1e79f92a2c2===../../images/vehicle_fl019_wing_van.jpg">
+                <span data-card-unit data-design-text-token="mono-md" class="absolute top-3 left-3 px-2.5 py-1 rounded bg-dark-navy/90 text-on-dark-navy font-mono text-mono-md tabular-nums">FL-019</span>
+                <span data-status-badge data-design-text-token="label-md" class="absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Under Maintenance</span>
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-md">
+                <div>
+                  <div class="flex items-baseline justify-between gap-gutter-sm">
+                    <h3 data-card-make-model data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">Hino 500 FM8J</h3>
+                    <span data-card-plate data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">NGA 7712</span>
+                  </div>
+                  <p data-card-type data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">10-Wheeler Wing Van</p>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-border text-body-sm">
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Driver</p>
+                    <div data-card-driver-wrap class="flex items-center gap-2 mt-1">
+                      <span class="w-6 h-6 rounded-full bg-surface-subtle border border-border flex items-center justify-center text-on-surface-variant flex-shrink-0">
+                        <i data-lucide="user-x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </span>
+                      <p data-card-driver class="font-body text-body-sm text-on-surface-variant leading-tight">Unassigned</p>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Reg. Expiry</p>
+                    <p data-card-expiry class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">2027-02-05</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Fuel / Year</p>
+                    <p data-card-fuel-year class="font-body text-body-sm text-on-surface mt-0.5">Diesel · 2022</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Odometer</p>
+                    <p data-card-odometer class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">118,420 km</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="FleetUI.openVehicleDrawer(this)" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded border border-border-strong text-label-md text-dark-navy hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i>
+                    <span>Details</span>
+                  </button>
+                  <button type="button" data-status-btn onclick="FleetUI.confirmStatusChange(&#39;FL-019&#39;, &#39;Available&#39;, this)" class="px-gutter-sm py-gutter-xs rounded border border-border text-label-md text-on-surface-variant hover:bg-surface-subtle transition-colors duration-state-change">Set Available</button>
+                </div>
+                <button type="button" onclick="FleetUI.confirmDeleteVehicle(&#39;FL-019&#39;, this)" aria-label="Delete FL-019" class="inline-flex items-center justify-center w-8 h-8 rounded text-danger-dark hover:bg-danger-container transition-colors duration-state-change">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 3: FL-027 -->
+            <article data-unit="FL-027" data-plate="NDO 3319" data-type="L300 Utility Van" data-make-model="Mitsubishi L300 FB" data-year="2025" data-driver="Rico Bautista" data-fuel="Diesel" data-odometer="19840" data-reg-expiry="2027-08-22" data-status="Available" data-notes="Assigned to Metro Manila express drops. Tires rotated at 18,000 km." data-image="../../images/vehicle_fl027_utility_van.jpg" class="vehicle-card bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div data-card-media class="relative aspect-[16/9] bg-surface-subtle overflow-hidden border-b border-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrClARQr0S_en-yPhKa135aV-0H34x3mb-iz43NghfroEIBUCPHK_YvMZdqKtcdKzVJmQZWUEYDjrMusbkPKuZTRpYvnfa4jukmSL2vLhsyPLg1n12VKKC9PljEvLw0zMAzm6wTZQ4Duxb6TCu2ZfVLzTMGtM3kV86vd2b_HkNp_gcaBD_GioHJj6BJdJmPVcrMdsR9-k0Y7HmDaxfxwy0JcGYKPJvkp5Y53aeSQmD2pHEDyns7Sb2sbZ5tc9SZrXmBHO_r1" alt="FL-027 Mitsubishi L300 FB" class="w-full h-full object-cover" data-stitch-original-src="2a12cd54626f0f0f===../../images/vehicle_fl027_utility_van.jpg">
+                <span data-card-unit data-design-text-token="mono-md" class="absolute top-3 left-3 px-2.5 py-1 rounded bg-dark-navy/90 text-on-dark-navy font-mono text-mono-md tabular-nums">FL-027</span>
+                <span data-status-badge data-design-text-token="label-md" class="absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Available</span>
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-md">
+                <div>
+                  <div class="flex items-baseline justify-between gap-gutter-sm">
+                    <h3 data-card-make-model data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">Mitsubishi L300 FB</h3>
+                    <span data-card-plate data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">NDO 3319</span>
+                  </div>
+                  <p data-card-type data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">L300 Utility Van</p>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-border text-body-sm">
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Driver</p>
+                    <div data-card-driver-wrap class="flex items-center gap-2 mt-1">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBK5lsGE4qEMi9TaRS3A8Yrbei-Ra90Gx5USjarU6cjQdrwkFe2LJILAr9UC3sTf4bU-oaxosXFn874YpZcEvqkaAajSw6XfoBqHmo1nT7f4wfJ2ytoKBbneQ6PwRLJ4G1rsIZ_fVjclxzzzj5C8JuhgLoiQOyjWdzfEgbqvdvXmkvtzjrpl7sOr443eV1l2qxv8BUk_f2iglOX8rKTdH5ltlWYxPB4YXOM2uFB-hySGDlmsTWP1Gs_5oZHHjFt9g" alt="Rico Bautista" class="w-6 h-6 rounded-full object-cover border border-border flex-shrink-0" data-stitch-original-src="d3ba4dbb2a4db45b===../../images/driver_rico_bautista.jpg">
+                      <p data-card-driver class="font-body text-body-sm text-on-surface font-medium leading-tight">Rico Bautista</p>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Reg. Expiry</p>
+                    <p data-card-expiry class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">2027-08-22</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Fuel / Year</p>
+                    <p data-card-fuel-year class="font-body text-body-sm text-on-surface mt-0.5">Diesel · 2025</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant uppercase">Odometer</p>
+                    <p data-card-odometer class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">19,840 km</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="FleetUI.openVehicleDrawer(this)" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded border border-border-strong text-label-md text-dark-navy hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i>
+                    <span>Details</span>
+                  </button>
+                  <button type="button" data-status-btn onclick="FleetUI.confirmStatusChange(&#39;FL-027&#39;, &#39;Under Maintenance&#39;, this)" class="px-gutter-sm py-gutter-xs rounded border border-border text-label-md text-on-surface-variant hover:bg-surface-subtle transition-colors duration-state-change">Set Maintenance</button>
+                </div>
+                <button type="button" onclick="FleetUI.confirmDeleteVehicle(&#39;FL-027&#39;, this)" aria-label="Delete FL-027" class="inline-flex items-center justify-center w-8 h-8 rounded text-danger-dark hover:bg-danger-container transition-colors duration-state-change">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </footer>
+            </article>
+          </div>
+
+          <div id="vehicles-empty" hidden class="px-gutter-xl py-12 text-center border-t border-border">
+            <i data-lucide="truck" class="w-8 h-8 mx-auto text-on-surface-variant opacity-60 mb-gutter-sm" aria-hidden="true"></i>
+            <p class="font-title text-title-sm text-dark-navy">No matching vehicles found</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Try adjusting your search query or status filter.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- View Details / Edit Vehicle Drawer -->
+  <dialog id="vehicle-detail-drawer" aria-modal="true" aria-labelledby="drawer-vehicle-title" class="m-0 ml-auto h-screen max-h-screen w-full max-w-lg bg-surface text-on-surface border-l border-border shadow-xl p-0 overflow-hidden">
+    <form id="vehicle-drawer-form" onsubmit="FleetUI.saveVehicleDrawer(event)" class="h-full max-h-screen flex flex-col">
+      <header class="flex-shrink-0 flex items-start justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-border bg-surface">
+        <div>
+          <span id="drawer-unit-pill" class="inline-block px-2 py-0.5 rounded bg-dark-navy text-on-dark-navy font-mono text-label-sm tabular-nums mb-1">FL-014</span>
+          <h2 id="drawer-vehicle-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Vehicle Details &amp; Edit</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Inspect service notes or update unit photo and specifications in place.</p>
+        </div>
+        <button type="button" onclick="FleetUI.closeVehicleDrawer()" aria-label="Close vehicle details drawer" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain overlay-scroll px-gutter-xl py-gutter-lg space-y-gutter-lg">
+        <!-- Photo Preview & Swap -->
+        <div class="rounded-md border border-border bg-background overflow-hidden">
+          <div class="relative aspect-[16/9] bg-surface-subtle flex items-center justify-center overflow-hidden border-b border-border">
+            <img id="drawer-image-preview" src alt="Vehicle photo" hidden class="w-full h-full object-cover">
+            <div id="drawer-image-placeholder" class="flex flex-col items-center justify-center text-on-surface-variant">
+              <i data-lucide="truck" class="w-8 h-8 opacity-60 mb-1" aria-hidden="true"></i>
+              <span class="font-label text-label-sm">No Photo</span>
+            </div>
+          </div>
+          <div class="p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant">Unit Photo</span>
+            <div class="flex items-center gap-gutter-sm">
+              <label for="drawer-image-input" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle cursor-pointer font-label text-label-md transition-colors duration-state-change">
+                <i data-lucide="upload" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Change Photo</span>
+              </label>
+              <input id="drawer-image-input" type="file" accept="image/*" onchange="FleetUI.handleDrawerImageUpload(event)" class="sr-only">
+              <button type="button" id="drawer-image-remove-btn" hidden onclick="FleetUI.removeDrawerImage()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-danger text-danger-dark hover:bg-danger-container font-label text-label-md transition-colors duration-state-change">
+                <span>Remove</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="drawer-unit" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Unit Number</label>
+            <input id="drawer-unit" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-plate" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Plate Number</label>
+            <input id="drawer-plate" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="drawer-make-model" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Make &amp; Model</label>
+            <input id="drawer-make-model" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-type" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Vehicle Type</label>
+            <select id="drawer-type" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="6-Wheeler Closed Van">6-Wheeler Closed Van</option>
+              <option value="10-Wheeler Wing Van">10-Wheeler Wing Van</option>
+              <option value="4-Wheeler Light Truck">4-Wheeler Light Truck</option>
+              <option value="L300 Utility Van">L300 Utility Van</option>
+              <option value="Tractor Head">Tractor Head</option>
+              <option value="Refrigerated Van">Refrigerated Van</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-driver" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Assigned Driver</label>
+            <select id="drawer-driver" onchange="FleetUI.renderDrawerDriverProfile(this.value)" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Unassigned">Unassigned</option>
+              <option value="Mateo Santos">Mateo Santos</option>
+              <option value="Rico Bautista">Rico Bautista</option>
+              <option value="Daniel Reyes">Daniel Reyes</option>
+              <option value="Jerome Villanueva">Jerome Villanueva</option>
+            </select>
+          </div>
+          <div id="drawer-driver-profile" class="sm:col-span-2 rounded-md border border-border bg-background p-gutter-md">
+            <!-- Populated dynamically by FleetUI.renderDrawerDriverProfile -->
+          </div>
+          <div>
+            <label for="drawer-fuel" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Fuel Type</label>
+            <select id="drawer-fuel" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Diesel">Diesel</option>
+              <option value="Gasoline">Gasoline</option>
+              <option value="Electric">Electric</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-year" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Model Year</label>
+            <input id="drawer-year" type="number" min="1995" max="2030" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-odometer" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Odometer (km)</label>
+            <input id="drawer-odometer" type="number" min="0" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-reg-expiry" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Registration Expiry</label>
+            <input id="drawer-reg-expiry" type="date" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="drawer-status" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Operational Status</label>
+            <select id="drawer-status" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Available">Available</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Under Maintenance">Under Maintenance</option>
+              <option value="Out of Service">Out of Service</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="drawer-notes" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Service Notes &amp; Remarks</label>
+            <textarea id="drawer-notes" rows="3" placeholder="Service schedule, GPS tracker ID, or inspection remarks..." class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex-shrink-0 flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-md border-t border-border bg-surface">
+        <a id="drawer-gps-link" href="../gps-yolo-cartography/GpsYoloCartography.html?unit=FL-014" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:underline whitespace-nowrap">
+          <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+          <span>View on GPS Map</span>
+        </a>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="FleetUI.closeVehicleDrawer()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+          <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Standardized Confirmation Modal -->
+  <dialog id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <div id="confirm-icon-wrap" class="flex-shrink-0 w-10 h-10 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center">
+          <i id="confirm-icon" data-lucide="trash-2" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h2 id="confirm-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Delete Record?</h2>
+          <p id="confirm-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Are you sure you want to delete this record? This action cannot be undone.</p>
+        </div>
+      </div>
+      <button type="button" id="confirm-close-btn" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <footer class="flex items-center justify-end gap-gutter-md pt-gutter-lg border-t border-border">
+      <button type="button" id="confirm-cancel-btn" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+      <button type="button" id="confirm-ok-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-danger-dark text-on-danger-dark hover:bg-on-danger-container font-label text-label-lg">
+        <span id="confirm-ok-label">Delete</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+    <!-- Profile Settings Modal -->
+  <dialog id="profile-settings-modal" aria-labelledby="profile-settings-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="profile-settings-title" class="font-headline text-headline-md text-dark-navy">Profile Settings</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Update your personal details and account password.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" aria-label="Close profile settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form onsubmit="FleetUI.saveProfileSettings(event)" class="space-y-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="profile-name-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name</label>
+          <input id="profile-name-input" type="text" value="Carlos Mendoza" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+        <div>
+          <label for="profile-role-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Position</label>
+          <input id="profile-role-input" type="text" value="Admin" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+      <div>
+        <label for="profile-email-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Email Address</label>
+        <input id="profile-email-input" type="email" value="carlos.mendoza@goldenchoice.ph" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-phone-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Contact Number</label>
+        <input id="profile-phone-input" type="tel" value="+63 917 555 0142" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-password-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">New Password (optional)</label>
+        <input id="profile-password-input" type="password" placeholder="Leave blank to keep current password" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Save Profile</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 mr-auto min-h-screen w-72 bg-surface text-on-surface border-r border-border shadow-xl p-gutter-lg">
+    <header class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-border">
+      <h2 id="mobile-drawer-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">FleetCore PH</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Dashboard</a>
+      <a href="../vehicles/Vehicles.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Vehicles</a>
+      <a href="../user-management/UserManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">User Management</a>
+    </nav>
+  </dialog>
+
+  <!-- Floating Add Vehicle Button (shown when scrolled) -->
+  <button id="floating-add-vehicle-btn" type="button" hidden onclick="FleetUI.openVehicleForm()" aria-label="Scroll to Register New Vehicle form" class="fixed bottom-6 right-6 z-30 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-dark-navy shadow-xl border border-dark-navy/15 transition-all duration-200">
+    <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+    <span class="font-label text-label-lg">Add Vehicle</span>
+  </button>
+
+  <!-- Centralized Toast Container -->
+  <div id="toast-container" aria-live="polite" class="fixed top-4 inset-x-4 sm:inset-x-auto sm:top-5 sm:right-5 sm:w-96 z-50 flex flex-col gap-gutter-md pointer-events-none"></div>
+
+  <script data-stitch-original-script="4bc667a5bd1af598===../../images/driver_mateo_santos.jpg|||d3ba4dbb2a4db45b===../../images/driver_rico_bautista.jpg|||e145d1a3cf25af5b===../../images/driver_daniel_reyes.jpg|||f2d0118ff5e42ac6===../../images/driver_jerome_villanueva.jpg">
+    const FleetUI = (() => {
+      let lastFocused = null;
+      let isSubmitting = false;
+      let activeOnConfirm = null;
+
+      const modal = document.getElementById('confirm-modal');
+      const titleEl = document.getElementById('confirm-title');
+      const descEl = document.getElementById('confirm-desc');
+      const iconWrap = document.getElementById('confirm-icon-wrap');
+      const iconEl = document.getElementById('confirm-icon');
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const okLabel = document.getElementById('confirm-ok-label');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const closeBtn = document.getElementById('confirm-close-btn');
+      const toastContainer = document.getElementById('toast-container');
+
+      function closeConfirm() {
+        if (isSubmitting) return;
+        modal.close();
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+      cancelBtn.addEventListener('click', closeConfirm);
+      closeBtn.addEventListener('click', closeConfirm);
+
+      okBtn.addEventListener('click', async () => {
+        if (isSubmitting || !activeOnConfirm) return;
+        isSubmitting = true;
+        okBtn.disabled = true;
+        cancelBtn.disabled = true;
+        const prev = okLabel.textContent;
+        okLabel.textContent = 'Processing...';
+        try {
+          await activeOnConfirm();
+          isSubmitting = false;
+          okBtn.disabled = false;
+          cancelBtn.disabled = false;
+          okLabel.textContent = prev;
+          modal.close();
+          if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+        } catch (err) {
+          isSubmitting = false;
+          okBtn.disabled = false;
+          cancelBtn.disabled = false;
+          okLabel.textContent = prev;
+          showToast('error', 'Failed to save vehicle. Please try again.', err.message);
+        }
+      });
+
+      function useConfirm({ title, message, confirmLabel = 'Confirm', variant = 'primary', icon = 'help-circle', onConfirm }) {
+        lastFocused = document.activeElement;
+        titleEl.textContent = title;
+        descEl.textContent = message;
+        okLabel.textContent = confirmLabel;
+        activeOnConfirm = onConfirm;
+        if (variant === 'danger') {
+          iconWrap.className = 'flex-shrink-0 w-10 h-10 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center';
+          okBtn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-danger-dark text-on-danger-dark hover:bg-on-danger-container font-label text-label-lg';
+        } else {
+          iconWrap.className = 'flex-shrink-0 w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center';
+          okBtn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg';
+        }
+        iconEl.setAttribute('data-lucide', icon);
+      try {
+        const savedPhoto = localStorage.getItem('fleetcore_profile_photo');
+        document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+          const init = img.parentElement && img.parentElement.querySelector('[data-profile-initials]');
+          if (savedPhoto === 'none') {
+            img.hidden = true;
+            if (init) init.hidden = false;
+          } else if (savedPhoto && savedPhoto.startsWith('data:image/')) {
+            img.src = savedPhoto;
+            img.hidden = false;
+            if (init) init.hidden = true;
+          }
+        });
+      } catch (_) {}
+if (window.lucide) lucide.createIcons();
+        modal.showModal();
+      }
+
+      function showToast(type, title, description) {
+        const styles = {
+          success: { wrap: 'bg-success-container text-success', bar: 'bg-accent-green', icon: 'check-circle-2', role: 'status' },
+          error:   { wrap: 'bg-danger-container text-danger-dark', bar: 'bg-danger', icon: 'alert-circle', role: 'alert' },
+          warning: { wrap: 'bg-warning-container text-on-warning-container', bar: 'bg-warning', icon: 'alert-triangle', role: 'status' },
+          info:    { wrap: 'bg-primary-container text-primary', bar: 'bg-primary', icon: 'info', role: 'status' }
+        };
+        const cfg = styles[type] || styles.info;
+        const duration = type === 'error' ? 6500 : 4500;
+        const toast = document.createElement('div');
+        toast.setAttribute('role', cfg.role);
+        toast.className = 'toast-enter pointer-events-auto relative overflow-hidden bg-surface border border-border rounded shadow-lg p-gutter-lg flex items-start gap-gutter-md';
+        toast.innerHTML = `
+          <div class="w-8 h-8 rounded-full ${cfg.wrap} flex items-center justify-center flex-shrink-0">
+            <i data-lucide="${cfg.icon}" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title-sm text-on-surface">${title}</p>
+            ${description ? `<p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">${description}</p>` : ''}
+          </div>
+          <button type="button" aria-label="Dismiss feedback" class="inline-flex items-center justify-center w-6 h-6 rounded text-on-surface-variant hover:bg-surface-subtle">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <div class="absolute bottom-0 left-0 h-1 w-full ${cfg.bar}"></div>
+        `;
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        toastContainer.prepend(toast);
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { if (toast.isConnected) toast.remove(); }, duration);
+      }
+
+      let pendingVehicleImage = '';
+
+      function clearFormErrors() {
+        ['unit-number', 'plate-number', 'vehicle-type', 'vehicle-make-model', 'vehicle-reg-expiry'].forEach(id => {
+          const el = document.getElementById(id);
+          const err = document.getElementById('err-' + id);
+          if (el) {
+            el.classList.remove('border-danger');
+            el.classList.add('border-border-strong');
+          }
+          if (err) err.hidden = true;
+        });
+        syncCustomSelects();
+      }
+
+      function setVehicleImagePreview(src) {
+        pendingVehicleImage = src || '';
+        const img = document.getElementById('vehicle-image-preview');
+        const placeholder = document.getElementById('vehicle-image-placeholder');
+        const removeBtn = document.getElementById('vehicle-image-remove-btn');
+        if (!img || !placeholder || !removeBtn) return;
+        if (src) {
+          img.src = src;
+          img.hidden = false;
+          placeholder.hidden = true;
+          removeBtn.hidden = false;
+        } else {
+          img.src = '';
+          img.hidden = true;
+          placeholder.hidden = false;
+          removeBtn.hidden = true;
+        }
+      }
+
+      function updateVehicleResetState() {
+        const resetBtn = document.getElementById('vehicle-reset-btn');
+        if (!resetBtn) return;
+        const complete = ['unit-number', 'plate-number', 'vehicle-type', 'vehicle-make-model', 'vehicle-reg-expiry']
+          .every((id) => Boolean((document.getElementById(id)?.value || '').trim()));
+        resetBtn.disabled = !complete;
+      }
+
+      const vehicleFormEl = document.getElementById('vehicle-form');
+      if (vehicleFormEl) {
+        vehicleFormEl.addEventListener('input', updateVehicleResetState);
+        vehicleFormEl.addEventListener('change', updateVehicleResetState);
+        vehicleFormEl.addEventListener('reset', () => setTimeout(updateVehicleResetState, 0));
+      }
+
+      document.getElementById('vehicle-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearFormErrors();
+        const unit = document.getElementById('unit-number');
+        const plate = document.getElementById('plate-number');
+        const type = document.getElementById('vehicle-type');
+        const makeModel = document.getElementById('vehicle-make-model');
+        const regExpiry = document.getElementById('vehicle-reg-expiry');
+        const driver = document.getElementById('vehicle-driver').value || 'Unassigned';
+        const status = document.getElementById('vehicle-status').value || 'Available';
+        let valid = true;
+
+        [unit, plate, type, makeModel, regExpiry].forEach(field => {
+          if (!field.value.trim()) {
+            valid = false;
+            field.classList.remove('border-border-strong');
+            field.classList.add('border-danger');
+            const errEl = document.getElementById('err-' + field.id);
+            if (errEl) errEl.hidden = false;
+          }
+        });
+
+        if (!valid) {
+          syncCustomSelects();
+          showToast('warning', 'Please complete all required fields.', 'Highlighted fields must be filled before saving.');
+          return;
+        }
+
+        const u = unit.value.trim();
+        const p = plate.value.trim();
+        const t = type.value.trim();
+        const mm = makeModel.value.trim();
+        const yr = (document.getElementById('vehicle-year').value || '2025').trim();
+        const fuel = document.getElementById('vehicle-fuel').value || 'Diesel';
+        const odoVal = document.getElementById('vehicle-odometer').value.trim();
+        const odoNum = odoVal ? Number(odoVal) : 0;
+        const odo = `${odoNum.toLocaleString()} km`;
+        const exp = regExpiry.value.trim();
+        const notes = (document.getElementById('vehicle-notes').value || '').trim();
+
+        useConfirm({
+          title: 'Save New Vehicle?',
+          message: `Register unit ${u} (${p} · ${mm}) to the fleet registry?`,
+          confirmLabel: 'Confirm & Save',
+          onConfirm: () => {
+            const grid = document.getElementById('vehicles-grid');
+            if (grid) {
+              const statusCls = status === 'Available'
+                ? 'bg-success-container text-on-success-container'
+                : status === 'In Transit'
+                  ? 'bg-primary-container text-on-primary-container'
+                  : status === 'Under Maintenance'
+                    ? 'bg-warning-container text-on-warning-container'
+                    : 'bg-surface-subtle text-on-surface-variant';
+              const nextActionStatus = status === 'Available' ? 'Under Maintenance' : 'Available';
+              const nextActionLabel = status === 'Available' ? 'Set Maintenance' : 'Set Available';
+              const mediaHtml = pendingVehicleImage
+                ? `<img src="${pendingVehicleImage}" alt="${u} ${mm}" class="w-full h-full object-cover">`
+                : `<div class="w-full h-full flex flex-col items-center justify-center text-on-surface-variant"><i data-lucide="truck" class="w-10 h-10 opacity-50 mb-1" aria-hidden="true"></i><span class="font-label text-label-sm">No Photo Uploaded</span></div>`;
+              const card = document.createElement('article');
+              card.setAttribute('data-unit', u);
+              card.setAttribute('data-plate', p);
+              card.setAttribute('data-type', t);
+              card.setAttribute('data-make-model', mm);
+              card.setAttribute('data-year', yr);
+              card.setAttribute('data-driver', driver);
+              card.setAttribute('data-fuel', fuel);
+              card.setAttribute('data-odometer', String(odoNum));
+              card.setAttribute('data-reg-expiry', exp);
+              card.setAttribute('data-status', status);
+              card.setAttribute('data-notes', notes);
+              card.setAttribute('data-image', pendingVehicleImage || '');
+              card.className = 'vehicle-card bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change';
+              card.innerHTML = `
+                <div data-card-media class="relative aspect-[16/9] bg-surface-subtle overflow-hidden border-b border-border">
+                  ${mediaHtml}
+                  <span data-card-unit data-design-text-token="mono-md" class="absolute top-3 left-3 px-2.5 py-1 rounded bg-dark-navy/90 text-on-dark-navy font-mono text-mono-md tabular-nums">${u}</span>
+                  <span data-status-badge data-design-text-token="label-md" class="absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${statusCls} font-label text-label-md">${status}</span>
+                </div>
+                <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-md">
+                  <div>
+                    <div class="flex items-baseline justify-between gap-gutter-sm">
+                      <h3 data-card-make-model data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">${mm}</h3>
+                      <span data-card-plate data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">${p}</span>
+                    </div>
+                    <p data-card-type data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">${t}</p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-border text-body-sm">
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Assigned Driver</p>
+                      <div data-card-driver-wrap class="flex items-center gap-2 mt-1">${renderCardDriverHtml(driver)}</div>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Reg. Expiry</p>
+                      <p data-card-expiry class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">${exp}</p>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Fuel / Year</p>
+                      <p data-card-fuel-year class="font-body text-body-sm text-on-surface mt-0.5">${fuel} · ${yr}</p>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Odometer</p>
+                      <p data-card-odometer class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">${odo}</p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" onclick="FleetUI.openVehicleDrawer(this)" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded border border-border-strong text-label-md text-dark-navy hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap">
+                      <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i>
+                      <span>Details</span>
+                    </button>
+                    <button type="button" data-status-btn onclick="FleetUI.confirmStatusChange('${u}', '${nextActionStatus}', this)" class="px-gutter-sm py-gutter-xs rounded border border-border text-label-md text-on-surface-variant hover:bg-surface-subtle transition-colors duration-state-change">${nextActionLabel}</button>
+                  </div>
+                  <button type="button" onclick="FleetUI.confirmDeleteVehicle('${u}', this)" aria-label="Delete ${u}" class="inline-flex items-center justify-center w-8 h-8 rounded text-danger-dark hover:bg-danger-container transition-colors duration-state-change">
+                    <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </footer>
+              `;
+              grid.prepend(card);
+              if (window.lucide) lucide.createIcons();
+              filterVehicles();
+            }
+
+            showToast('success', 'Vehicle successfully added.', `Unit ${u} (${p}) saved to registry.`);
+            vehicleFormEl.reset();
+            setVehicleImagePreview('');
+            syncCustomSelects();
+            updateVehicleResetState();
+          }
+        });
+      });
+
+      function applySidebarState(collapsed) {
+        const sidebar = document.getElementById('app-sidebar');
+        const btn = document.getElementById('sidebar-collapse-btn');
+        const icon = document.getElementById('sidebar-collapse-icon');
+        if (!sidebar || !btn || !icon) return;
+        sidebar.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        btn.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        icon.setAttribute('data-lucide', collapsed ? 'panel-left-open' : 'panel-left-close');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function filterVehicles() {
+        const q = (document.getElementById('vehicle-search')?.value || '').trim().toLowerCase();
+        const st = document.getElementById('vehicle-status-filter')?.value || 'ALL';
+        const cards = document.querySelectorAll('#vehicles-grid .vehicle-card');
+        let visible = 0;
+        cards.forEach((card) => {
+          const text = (card.textContent || '').toLowerCase();
+          const cardStatus = card.getAttribute('data-status') || '';
+          const matchQ = !q || text.includes(q);
+          const matchSt = st === 'ALL' || cardStatus === st;
+          const show = matchQ && matchSt;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        const badge = document.getElementById('vehicles-count-badge');
+        if (badge) badge.textContent = `${visible} ${visible === 1 ? 'unit' : 'units'}`;
+        const empty = document.getElementById('vehicles-empty');
+        if (empty) empty.hidden = visible > 0;
+      }
+
+      const DRIVER_PROFILES = {
+        'Mateo Santos': {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDOfC6xt11ZoSSzhHMhESJDilJNeAuOtvSTQy5lUnOiO6had9rmbqZAc4ubZRf9g1QkRkFvqmHwZ_HOrxA-YRK3PHc6uTZ8NGYxRkcM2DwF7Mz0R9sLlyq69vMDmIBkgrlNwPhWxVlZ_RAXDeLIuHYhRgRMfYIjn0fywYE9JMp_pjeB9hjKxuZKwrSOKoxmc10MIc46hRa1LTbGsZjz-GccIIpLQBaQIOjyrmWG94TLue6qjJFFDK4sbAlUD1VH',
+          role: 'Senior Fleet Driver · Luzon Corridor',
+          license: 'N01-18-042911',
+          licenseClass: 'Prof. 1, 2, 3',
+          expiry: '2028-06-15',
+          phone: '+63 917 412 8890',
+          status: 'Available'
+        },
+        'Rico Bautista': {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrBK5lsGE4qEMi9TaRS3A8Yrbei-Ra90Gx5USjarU6cjQdrwkFe2LJILAr9UC3sTf4bU-oaxosXFn874YpZcEvqkaAajSw6XfoBqHmo1nT7f4wfJ2ytoKBbneQ6PwRLJ4G1rsIZ_fVjclxzzzj5C8JuhgLoiQOyjWdzfEgbqvdvXmkvtzjrpl7sOr443eV1l2qxv8BUk_f2iglOX8rKTdH5ltlWYxPB4YXOM2uFB-hySGDlmsTWP1Gs_5oZHHjFt9g',
+          role: 'Express Delivery Driver · Metro Manila',
+          license: 'N02-20-118452',
+          licenseClass: 'Prof. 1, 2',
+          expiry: '2027-11-30',
+          phone: '+63 918 654 2219',
+          status: 'On Trip'
+        },
+        'Daniel Reyes': {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrCuVCxzk6ORNwwSZSxBYUnk49Fc4X3OWX5LBQzWm3Y0hb-gYnOL5P2HPYO-WPpohv-AV5mxm5SgAvimJWoS7YoXKDIyfa5-eehHBOgeawrNB6UEogWQEh62046HT281s1hOyMYvq27V_fxVcKzXHdwsInR_tzCEmvsrGJ_eqq-8mwt27wJseGD3t038nE2xKl0jmdG7Z7TyL-shXMrGHaOJ_tJkq2ufo2GKXJgCX9mSAtsdJFXB3rA37V_vbBGY',
+          role: 'Heavy Haul Driver · CALABARZON',
+          license: 'N01-15-089314',
+          licenseClass: 'Prof. 1, 2, 3, 8',
+          expiry: '2028-02-20',
+          phone: '+63 919 820 4412',
+          status: 'Available'
+        },
+        'Jerome Villanueva': {
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDpvlQ3RCq5SAiBc6CPoaO9XTA6cyrJC-trCsLYtVRTNOqscmaCEGCiUFvEJGVuWx8KTRLNgjoamPhWlqr6QSx44nSQh3Q08N8tuwbPGDmRaUnRgZS0byGcFBaUg-h_EbmYHi6X2lxhnrkh1Eu7zXQhh9frp5hXHODGpm30XA_D2vMJb0uoMAuWXgesAiHHjeH_19fzERM_Zr8-05dYGuBcRUNSjMDsAv-MbLQQC_9rI9qiM8y27AFjIc8mZWyHwyIhaEw',
+          role: 'Regional Relief Driver · North Hub',
+          license: 'N03-21-055718',
+          licenseClass: 'Prof. 1, 2, 3',
+          expiry: '2027-09-10',
+          phone: '+63 917 903 1175',
+          status: 'On Trip'
+        }
+      };
+
+      function renderCardDriverHtml(driverName) {
+        const prof = DRIVER_PROFILES[driverName];
+        if (!prof) {
+          return `<span class="w-6 h-6 rounded-full bg-surface-subtle border border-border flex items-center justify-center text-on-surface-variant flex-shrink-0"><i data-lucide="user-x" class="w-3.5 h-3.5" aria-hidden="true"></i></span><p data-card-driver class="font-body text-body-sm text-on-surface-variant leading-tight">Unassigned</p>`;
+        }
+        return `<img src="${prof.photo}" alt="${driverName}" class="w-6 h-6 rounded-full object-cover border border-border flex-shrink-0"><p data-card-driver class="font-body text-body-sm text-on-surface font-medium leading-tight">${driverName}</p>`;
+      }
+
+      function renderDrawerDriverProfile(driverName) {
+        const container = document.getElementById('drawer-driver-profile');
+        if (!container) return;
+        const prof = DRIVER_PROFILES[driverName];
+        if (!prof) {
+          container.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-full bg-surface-subtle border border-border flex items-center justify-center text-on-surface-variant flex-shrink-0">
+                  <i data-lucide="user-x" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <p class="font-title text-title-sm text-dark-navy">No Driver Assigned</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Select a driver above to view their license and contact profile.</p>
+                </div>
+              </div>
+              <a href="../drivers/Drivers.html" class="font-label text-label-md text-primary hover:underline whitespace-nowrap">Drivers Roster</a>
+            </div>
+          `;
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+        container.innerHTML = `
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <img src="${prof.photo}" alt="${driverName}" class="w-12 h-12 rounded-full object-cover border border-border flex-shrink-0">
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <p class="font-title text-title-sm text-dark-navy leading-tight">${driverName}</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">${prof.status}</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">${prof.role}</p>
+              </div>
+            </div>
+            <a href="../drivers/Drivers.html" class="font-label text-label-md text-primary hover:underline whitespace-nowrap flex-shrink-0">View Roster</a>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md mt-gutter-md border-t border-border">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">License No.</p>
+              <p class="font-mono text-label-md text-dark-navy tabular-nums mt-0.5">${prof.license}</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Restriction</p>
+              <p class="font-body text-label-md text-on-surface mt-0.5">${prof.licenseClass}</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">Contact</p>
+              <p class="font-mono text-label-md text-on-surface tabular-nums mt-0.5">${prof.phone}</p>
+            </div>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      let activeDrawerCard = null;
+      let drawerPendingImage = '';
+
+      function setDrawerImagePreview(src) {
+        drawerPendingImage = src || '';
+        const img = document.getElementById('drawer-image-preview');
+        const ph = document.getElementById('drawer-image-placeholder');
+        const rem = document.getElementById('drawer-image-remove-btn');
+        if (!img || !ph || !rem) return;
+        if (src) {
+          img.src = src;
+          img.hidden = false;
+          ph.hidden = true;
+          rem.hidden = false;
+        } else {
+          img.src = '';
+          img.hidden = true;
+          ph.hidden = false;
+          rem.hidden = true;
+        }
+      }
+
+      function openVehicleDrawer(btn) {
+        const card = btn && btn.closest ? btn.closest('.vehicle-card') : null;
+        if (!card) return;
+        activeDrawerCard = card;
+        const u = card.getAttribute('data-unit') || '';
+        const mm = card.getAttribute('data-make-model') || '';
+        const driverName = card.getAttribute('data-driver') || 'Unassigned';
+        document.getElementById('drawer-unit-pill').textContent = u;
+        document.getElementById('drawer-vehicle-title').textContent = mm || 'Vehicle Details & Edit';
+        const gpsLink = document.getElementById('drawer-gps-link');
+        if (gpsLink) {
+          gpsLink.href = u
+            ? `../gps-yolo-cartography/GpsYoloCartography.html?unit=${encodeURIComponent(u)}`
+            : '../gps-yolo-cartography/GpsYoloCartography.html';
+        }
+        document.getElementById('drawer-unit').value = u;
+        document.getElementById('drawer-plate').value = card.getAttribute('data-plate') || '';
+        document.getElementById('drawer-make-model').value = mm;
+        document.getElementById('drawer-type').value = card.getAttribute('data-type') || '6-Wheeler Closed Van';
+        document.getElementById('drawer-driver').value = driverName;
+        renderDrawerDriverProfile(driverName);
+        document.getElementById('drawer-fuel').value = card.getAttribute('data-fuel') || 'Diesel';
+        document.getElementById('drawer-year').value = card.getAttribute('data-year') || '';
+        document.getElementById('drawer-odometer').value = card.getAttribute('data-odometer') || '';
+        document.getElementById('drawer-reg-expiry').value = card.getAttribute('data-reg-expiry') || '';
+        document.getElementById('drawer-status').value = card.getAttribute('data-status') || 'Available';
+        document.getElementById('drawer-notes').value = card.getAttribute('data-notes') || '';
+        setDrawerImagePreview(card.getAttribute('data-image') || '');
+        syncCustomSelects();
+        const dlg = document.getElementById('vehicle-detail-drawer');
+        if (dlg) {
+          const scrollBody = dlg.querySelector('.overflow-y-auto');
+          if (scrollBody) scrollBody.scrollTop = 0;
+          if (!dlg.open) dlg.showModal();
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      const drawerEl = document.getElementById('vehicle-detail-drawer');
+      if (drawerEl) {
+        drawerEl.addEventListener('close', () => {
+          document.body.style.overflow = '';
+          activeDrawerCard = null;
+        });
+      }
+
+      function closeVehicleDrawer() {
+        const dlg = document.getElementById('vehicle-detail-drawer');
+        if (dlg && dlg.open) dlg.close();
+        document.body.style.overflow = '';
+        activeDrawerCard = null;
+      }
+
+      function saveVehicleDrawer(e) {
+        e.preventDefault();
+        if (!activeDrawerCard) return;
+        const u = document.getElementById('drawer-unit').value.trim();
+        const p = document.getElementById('drawer-plate').value.trim();
+        const mm = document.getElementById('drawer-make-model').value.trim();
+        const t = document.getElementById('drawer-type').value;
+        const driver = document.getElementById('drawer-driver').value || 'Unassigned';
+        const fuel = document.getElementById('drawer-fuel').value || 'Diesel';
+        const yr = document.getElementById('drawer-year').value.trim() || '2025';
+        const odoRaw = document.getElementById('drawer-odometer').value.trim();
+        const odoNum = odoRaw ? Number(odoRaw) : 0;
+        const exp = document.getElementById('drawer-reg-expiry').value.trim();
+        const status = document.getElementById('drawer-status').value || 'Available';
+        const notes = document.getElementById('drawer-notes').value.trim();
+
+        const card = activeDrawerCard;
+        card.setAttribute('data-unit', u);
+        card.setAttribute('data-plate', p);
+        card.setAttribute('data-make-model', mm);
+        card.setAttribute('data-type', t);
+        card.setAttribute('data-driver', driver);
+        card.setAttribute('data-fuel', fuel);
+        card.setAttribute('data-year', yr);
+        card.setAttribute('data-odometer', String(odoNum));
+        card.setAttribute('data-reg-expiry', exp);
+        card.setAttribute('data-status', status);
+        card.setAttribute('data-notes', notes);
+        card.setAttribute('data-image', drawerPendingImage || '');
+
+        const mediaWrap = card.querySelector('[data-card-media]');
+        if (mediaWrap) {
+          const existingImg = mediaWrap.querySelector('img');
+          const existingPlaceholder = mediaWrap.querySelector('[data-no-photo-box]');
+          if (drawerPendingImage) {
+            if (existingPlaceholder) existingPlaceholder.remove();
+            if (existingImg) {
+              existingImg.src = drawerPendingImage;
+              existingImg.alt = `${u} ${mm}`;
+            } else {
+              const newImg = document.createElement('img');
+              newImg.src = drawerPendingImage;
+              newImg.alt = `${u} ${mm}`;
+              newImg.className = 'w-full h-full object-cover';
+              mediaWrap.prepend(newImg);
+            }
+          } else {
+            if (existingImg) existingImg.remove();
+            if (!existingPlaceholder) {
+              const ph = document.createElement('div');
+              ph.setAttribute('data-no-photo-box', 'true');
+              ph.className = 'w-full h-full flex flex-col items-center justify-center text-on-surface-variant';
+              ph.innerHTML = '<i data-lucide="truck" class="w-10 h-10 opacity-50 mb-1" aria-hidden="true"></i><span class="font-label text-label-sm">No Photo Uploaded</span>';
+              mediaWrap.prepend(ph);
+            }
+          }
+        }
+
+        const unitEl = card.querySelector('[data-card-unit]');
+        if (unitEl) unitEl.textContent = u;
+        const mmEl = card.querySelector('[data-card-make-model]');
+        if (mmEl) mmEl.textContent = mm;
+        const plateEl = card.querySelector('[data-card-plate]');
+        if (plateEl) plateEl.textContent = p;
+        const typeEl = card.querySelector('[data-card-type]');
+        if (typeEl) typeEl.textContent = t;
+        const driverWrap = card.querySelector('[data-card-driver-wrap]');
+        if (driverWrap) {
+          driverWrap.innerHTML = renderCardDriverHtml(driver);
+        }
+        const expEl = card.querySelector('[data-card-expiry]');
+        if (expEl) expEl.textContent = exp;
+        const fyEl = card.querySelector('[data-card-fuel-year]');
+        if (fyEl) fyEl.textContent = `${fuel} · ${yr}`;
+        const odoEl = card.querySelector('[data-card-odometer]');
+        if (odoEl) odoEl.textContent = `${odoNum.toLocaleString()} km`;
+
+        const badge = card.querySelector('[data-status-badge]');
+        if (badge) {
+          badge.textContent = status;
+          badge.className = status === 'Available'
+            ? 'absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md'
+            : status === 'In Transit'
+              ? 'absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md'
+              : status === 'Under Maintenance'
+                ? 'absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md'
+                : 'absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface-variant font-label text-label-md';
+        }
+        const toggleBtn = card.querySelector('[data-status-btn]');
+        if (toggleBtn) {
+          const nextActionStatus = status === 'Available' ? 'Under Maintenance' : 'Available';
+          toggleBtn.textContent = status === 'Available' ? 'Set Maintenance' : 'Set Available';
+          toggleBtn.setAttribute('onclick', `FleetUI.confirmStatusChange('${u}', '${nextActionStatus}', this)`);
+        }
+
+        if (window.lucide) lucide.createIcons();
+        filterVehicles();
+        closeVehicleDrawer();
+        showToast('success', 'Vehicle details updated.', `${u} (${mm}) saved in place.`);
+      }
+
+      function closeCustomSelects(exceptWrap = null) {
+        document.querySelectorAll('[data-custom-select]').forEach((wrap) => {
+          if (wrap === exceptWrap) return;
+          const menu = wrap.querySelector('[data-custom-select-menu]');
+          const trigger = wrap.querySelector('[data-custom-select-trigger]');
+          const chevron = wrap.querySelector('[data-custom-select-chevron]');
+          if (menu) menu.hidden = true;
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.classList.remove('rotate-180');
+        });
+      }
+
+      function syncCustomSelect(select) {
+        const wrap = select && select.closest('[data-custom-select]');
+        if (!wrap) return;
+        const trigger = wrap.querySelector('[data-custom-select-trigger]');
+        const label = wrap.querySelector('[data-custom-select-label]');
+        const menu = wrap.querySelector('[data-custom-select-menu]');
+        const selectedOpt = select.options[select.selectedIndex];
+        if (label && selectedOpt) {
+          label.textContent = selectedOpt.textContent;
+          label.classList.toggle('text-on-surface-variant', !selectedOpt.value);
+          label.classList.toggle('text-on-surface', Boolean(selectedOpt.value));
+        }
+        if (trigger) {
+          const hasErr = select.classList.contains('border-danger');
+          trigger.classList.toggle('border-danger', hasErr);
+          if (hasErr) {
+            trigger.classList.remove('border-border-strong', 'border-border');
+          } else {
+            trigger.classList.add(select.id === 'vehicle-status-filter' ? 'border-border' : 'border-border-strong');
+          }
+        }
+        if (menu) {
+          menu.querySelectorAll('[data-custom-select-option]').forEach((optBtn) => {
+            const isSelected = optBtn.getAttribute('data-value') === select.value;
+            optBtn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            optBtn.className = isSelected
+              ? 'w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm text-body-sm text-left bg-primary-container text-primary font-medium transition-colors duration-state-change'
+              : 'w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm text-body-sm text-left text-on-surface hover:bg-surface-subtle transition-colors duration-state-change';
+            const checkIcon = optBtn.querySelector('[data-custom-select-check]');
+            if (checkIcon) checkIcon.hidden = !isSelected;
+          });
+        }
+      }
+
+      function syncCustomSelects() {
+        document.querySelectorAll('select[data-enhanced-select="true"]').forEach(syncCustomSelect);
+      }
+
+      function initCustomSelects() {
+        document.querySelectorAll('select').forEach((select) => {
+          if (select.dataset.enhancedSelect === 'true') return;
+          select.dataset.enhancedSelect = 'true';
+          const isCompact = select.id === 'vehicle-status-filter';
+          const wrap = document.createElement('div');
+          wrap.setAttribute('data-custom-select', 'true');
+          wrap.className = isCompact ? 'relative inline-block' : 'relative w-full';
+          select.parentNode.insertBefore(wrap, select);
+          wrap.appendChild(select);
+          select.classList.add('sr-only');
+          select.tabIndex = -1;
+
+          const trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.setAttribute('data-custom-select-trigger', 'true');
+          trigger.setAttribute('aria-haspopup', 'listbox');
+          trigger.setAttribute('aria-expanded', 'false');
+          if (select.getAttribute('aria-label')) {
+            trigger.setAttribute('aria-label', select.getAttribute('aria-label'));
+          }
+          trigger.className = isCompact
+            ? 'inline-flex items-center justify-between gap-gutter-md rounded border border-border bg-background px-gutter-md py-gutter-xs text-body-sm text-on-surface hover:border-border-strong focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change min-w-[168px] text-left'
+            : 'w-full flex items-center justify-between gap-gutter-sm rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface hover:border-dark-navy/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change text-left';
+
+          const label = document.createElement('span');
+          label.setAttribute('data-custom-select-label', 'true');
+          label.className = 'truncate';
+
+          const chevron = document.createElement('i');
+          chevron.setAttribute('data-lucide', 'chevron-down');
+          chevron.setAttribute('data-custom-select-chevron', 'true');
+          chevron.setAttribute('aria-hidden', 'true');
+          chevron.className = 'w-4 h-4 text-on-surface-variant flex-shrink-0 transition-transform duration-150';
+
+          trigger.appendChild(label);
+          trigger.appendChild(chevron);
+
+          const menu = document.createElement('div');
+          menu.setAttribute('data-custom-select-menu', 'true');
+          menu.setAttribute('role', 'listbox');
+          menu.hidden = true;
+          menu.className = 'fixed z-[60] bg-surface border border-border rounded-md shadow-xl py-1 max-h-60 overflow-y-auto overlay-scroll';
+
+          Array.from(select.options).forEach((opt) => {
+            const optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            optBtn.setAttribute('role', 'option');
+            optBtn.setAttribute('data-custom-select-option', 'true');
+            optBtn.setAttribute('data-value', opt.value);
+
+            const optText = document.createElement('span');
+            optText.textContent = opt.textContent;
+            optText.className = 'truncate';
+
+            const checkIcon = document.createElement('i');
+            checkIcon.setAttribute('data-lucide', 'check');
+            checkIcon.setAttribute('data-custom-select-check', 'true');
+            checkIcon.setAttribute('aria-hidden', 'true');
+            checkIcon.className = 'w-3.5 h-3.5 text-primary flex-shrink-0';
+            checkIcon.hidden = true;
+
+            optBtn.appendChild(optText);
+            optBtn.appendChild(checkIcon);
+            optBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              select.value = opt.value;
+              select.classList.remove('border-danger');
+              select.classList.add(isCompact ? 'border-border' : 'border-border-strong');
+              const errEl = document.getElementById('err-' + select.id);
+              if (errEl) errEl.hidden = true;
+              select.dispatchEvent(new Event('change', { bubbles: true }));
+              syncCustomSelect(select);
+              closeCustomSelects();
+              trigger.focus();
+            });
+            menu.appendChild(optBtn);
+          });
+
+          trigger.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const willOpen = menu.hidden;
+            closeCustomSelects(wrap);
+            if (!willOpen) {
+              menu.hidden = true;
+              trigger.setAttribute('aria-expanded', 'false');
+              chevron.classList.remove('rotate-180');
+              return;
+            }
+            const rect = trigger.getBoundingClientRect();
+            menu.style.width = `${Math.max(rect.width, 168)}px`;
+            menu.style.left = `${rect.left}px`;
+            menu.hidden = false;
+            const menuH = menu.offsetHeight || 200;
+            const spaceBelow = window.innerHeight - rect.bottom;
+            if (spaceBelow < menuH + 12 && rect.top > menuH + 12) {
+              menu.style.top = `${rect.top - menuH - 4}px`;
+            } else {
+              menu.style.top = `${rect.bottom + 4}px`;
+            }
+            trigger.setAttribute('aria-expanded', 'true');
+            chevron.classList.add('rotate-180');
+          });
+
+          select.addEventListener('change', () => syncCustomSelect(select));
+          wrap.appendChild(trigger);
+          wrap.appendChild(menu);
+          syncCustomSelect(select);
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      return {
+        filterVehicles,
+        openVehicleDrawer,
+        closeVehicleDrawer,
+        saveVehicleDrawer,
+        renderDrawerDriverProfile,
+        initCustomSelects,
+        syncCustomSelects,
+        closeCustomSelects,
+        handleDrawerImageUpload: (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            setDrawerImagePreview(ev.target.result);
+            showToast('info', 'Photo Ready', `Loaded ${file.name}. Click Save Changes to apply.`);
+          };
+          reader.readAsDataURL(file);
+        },
+        removeDrawerImage: () => {
+          setDrawerImagePreview('');
+          const inp = document.getElementById('drawer-image-input');
+          if (inp) inp.value = '';
+        },
+        toggleAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (!dlg) return;
+          const willOpen = dlg.hidden;
+          dlg.hidden = !willOpen;
+          if (backdrop) backdrop.hidden = !willOpen;
+          if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        },
+        openProfileSettings: () => {
+          const dlg = document.getElementById('profile-settings-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        saveProfileSettings: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('profile-name-input').value.trim();
+          const role = document.getElementById('profile-role-input').value.trim();
+          const footer = document.querySelector('.sidebar-footer .sidebar-label');
+          if (footer && name && role) {
+            const ps = footer.querySelectorAll('p');
+            if (ps[0]) ps[0].textContent = name;
+            if (ps[1]) ps[1].textContent = role;
+          }
+          const menuTitle = document.getElementById('account-menu-title');
+          if (menuTitle && name) menuTitle.textContent = name;
+          document.getElementById('profile-settings-modal').close();
+          FleetUI.showToast('success', 'Profile Updated', 'Your personal profile settings have been saved.');
+        },
+        closeAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (dlg) dlg.hidden = true;
+          if (backdrop) backdrop.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        },
+        showToast,
+        toggleSidebar: () => {
+          const sidebar = document.getElementById('app-sidebar');
+          const next = sidebar.getAttribute('data-collapsed') !== 'true';
+          applySidebarState(next);
+          try { localStorage.setItem('fleetcore_sidebar_collapsed', next ? '1' : '0'); } catch (_) {}
+        },
+        clearFormErrors,
+        handleVehicleImageUpload: (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            setVehicleImagePreview(ev.target.result);
+            showToast('info', 'Vehicle Photo Attached', `Loaded ${file.name} for the new unit.`);
+          };
+          reader.readAsDataURL(file);
+        },
+        removeVehicleImage: () => {
+          setVehicleImagePreview('');
+          const inp = document.getElementById('vehicle-image-input');
+          if (inp) inp.value = '';
+        },
+        openDrawer: () => document.getElementById('mobile-drawer').showModal(),
+        openVehicleForm: () => {
+          const card = document.getElementById('vehicle-form-card');
+          if (card) {
+            card.hidden = false;
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            card.classList.remove('registration-highlight');
+            void card.offsetWidth;
+            card.classList.add('registration-highlight');
+            clearTimeout(card._highlightTimer);
+            card._highlightTimer = setTimeout(() => {
+              card.classList.remove('registration-highlight');
+            }, 2200);
+          }
+          const unitInput = document.getElementById('unit-number');
+          if (unitInput) unitInput.focus({ preventScroll: true });
+        },
+        closeVehicleForm: () => {
+          const card = document.getElementById('vehicle-form-card');
+          if (card) card.hidden = true;
+        },
+        confirmLogout: () => useConfirm({
+          title: 'Log Out?',
+          message: 'Are you sure you want to log out of your account?',
+          confirmLabel: 'Log Out',
+          variant: 'primary',
+          icon: 'log-out',
+          onConfirm: () => new Promise(res => setTimeout(() => {
+            showToast('info', 'Signed Out', 'Your session has been securely closed.');
+            res();
+          }, 500))
+        }),
+        confirmStatusChange: (unit, nextStatus, btn) => useConfirm({
+          title: 'Change Vehicle Status?',
+          message: `Update ${unit} operational status to "${nextStatus}"?`,
+          confirmLabel: 'Confirm Change',
+          variant: 'primary',
+          icon: 'refresh-cw',
+          onConfirm: () => new Promise(res => setTimeout(() => {
+            const card = btn ? btn.closest('.vehicle-card') : document.querySelector(`.vehicle-card[data-unit="${unit}"]`);
+            if (card) {
+              card.setAttribute('data-status', nextStatus);
+              const badge = card.querySelector('[data-status-badge]');
+              if (badge) {
+                badge.textContent = nextStatus;
+                badge.className = nextStatus === 'Available'
+                  ? 'absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md'
+                  : nextStatus === 'In Transit'
+                    ? 'absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md'
+                    : 'absolute top-3 right-3 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+              }
+              const toggleBtn = card.querySelector('[data-status-btn]');
+              if (toggleBtn) {
+                const targetNext = nextStatus === 'Available' ? 'Under Maintenance' : 'Available';
+                toggleBtn.textContent = nextStatus === 'Available' ? 'Set Maintenance' : 'Set Available';
+                toggleBtn.setAttribute('onclick', `FleetUI.confirmStatusChange('${unit}', '${targetNext}', this)`);
+              }
+              filterVehicles();
+            }
+            showToast('info', 'Vehicle information updated.', `${unit} is now marked as ${nextStatus}.`);
+            res();
+          }, 400))
+        }),
+        confirmDeleteVehicle: (unit, btn) => useConfirm({
+          title: 'Delete Record?',
+          message: 'Are you sure you want to delete this record? This action cannot be undone.',
+          confirmLabel: 'Delete',
+          variant: 'danger',
+          icon: 'trash-2',
+          onConfirm: () => new Promise(res => setTimeout(() => {
+            const card = btn.closest('.vehicle-card');
+            if (card) card.remove();
+            filterVehicles();
+            showToast('success', 'Vehicle record deleted.', `${unit} was removed from the fleet registry.`);
+            res();
+          }, 500))
+        })
+      };
+    })();
+
+    document.addEventListener('click', (e) => {
+      const dlg = document.getElementById('account-menu-modal');
+      const btn = document.getElementById('account-menu-btn');
+      if (dlg && !dlg.hidden && !dlg.contains(e.target) && btn && !btn.contains(e.target)) {
+        FleetUI.closeAccountMenu();
+      }
+      if (!e.target.closest || !e.target.closest('[data-custom-select]')) {
+        FleetUI.closeCustomSelects();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        FleetUI.closeAccountMenu();
+        FleetUI.closeCustomSelects();
+      }
+    });
+    window.addEventListener('resize', () => FleetUI.closeCustomSelects());
+    window.addEventListener('scroll', () => FleetUI.closeCustomSelects(), { passive: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('fleetcore_sidebar_collapsed') === '1') {
+          const sidebar = document.getElementById('app-sidebar');
+          const btn = document.getElementById('sidebar-collapse-btn');
+          const icon = document.getElementById('sidebar-collapse-icon');
+          if (sidebar && btn && icon) {
+            sidebar.setAttribute('data-collapsed', 'true');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Expand sidebar');
+            btn.setAttribute('title', 'Expand sidebar');
+            icon.setAttribute('data-lucide', 'panel-left-open');
+          }
+        }
+      } catch (_) {}
+      const sidebarEl = document.getElementById('app-sidebar');
+      if (sidebarEl) {
+        sidebarEl.addEventListener('wheel', (e) => {
+          const nav = sidebarEl.querySelector('nav');
+          if (!nav || !nav.contains(e.target) || nav.scrollHeight <= nav.clientHeight + 2) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const atTop = nav.scrollTop <= 0 && e.deltaY < 0;
+          const atBottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 2 && e.deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, { passive: false });
+      }
+
+      const addBtn = document.getElementById('add-vehicle-btn');
+      const floatingAddBtn = document.getElementById('floating-add-vehicle-btn');
+      if (addBtn && floatingAddBtn) {
+        let hideTimer;
+        const scheduleHide = () => {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { floatingAddBtn.hidden = true; }, 2500);
+        };
+        const updateFloatingBtn = (fromScroll = false) => {
+          const pastHeader = addBtn.getBoundingClientRect().bottom <= 64;
+          if (!pastHeader) {
+            clearTimeout(hideTimer);
+            floatingAddBtn.hidden = true;
+            return;
+          }
+          if (fromScroll) {
+            floatingAddBtn.hidden = false;
+            scheduleHide();
+          }
+        };
+        floatingAddBtn.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        floatingAddBtn.addEventListener('mouseleave', () => {
+          if (!floatingAddBtn.hidden) scheduleHide();
+        });
+        floatingAddBtn.addEventListener('focusin', () => clearTimeout(hideTimer));
+        floatingAddBtn.addEventListener('focusout', () => {
+          if (!floatingAddBtn.hidden) scheduleHide();
+        });
+        window.addEventListener('scroll', () => updateFloatingBtn(true), { passive: true });
+        updateFloatingBtn(false);
+      }
+
+      FleetUI.initCustomSelects();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

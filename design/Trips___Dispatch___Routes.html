@@ -1,0 +1,1469 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trips — Golden Choice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7e3461320aa318===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141619',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FEF6E7',
+        'on-primary-container': '#141619',
+        'dark-navy': '#141619',
+        'on-dark-navy': '#F5C451',
+        'accent-green': '#15803D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-dark': '#991B1B',
+        'on-danger-dark': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'warning': '#D99B26',
+        'on-warning': '#141619',
+        'warning-container': '#FEF6E7',
+        'on-warning-container': '#784F00',
+        'background': '#F4F1EA',
+        'on-background': '#1A1C20',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C20',
+        'surface-subtle': '#EDE9E0',
+        'on-surface-subtle': '#2E323A',
+        'on-surface-variant': '#5B606B',
+        'muted-text': '#787C87',
+        'border': '#DFDBD2',
+        'border-strong': '#C7C1B5',
+        'scrim': '#141619',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+        'toast-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scrollbar-gutter: stable; }
+    html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+    dialog { overscroll-behavior: contain; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(20, 22, 25, 0.72); }
+    dialog[open] { animation: modalIn 180ms cubic-bezier(0.2, 0, 0, 1); }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.97) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+    .toast-enter { animation: toastIn 200ms cubic-bezier(0.2, 0, 0, 1); }
+    .overlay-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    .overlay-scroll:hover, .overlay-scroll:focus-within, .overlay-scroll.is-scrolling { scrollbar-color: #CBD5E1 transparent; }
+    .overlay-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .overlay-scroll::-webkit-scrollbar-track { background: transparent; }
+    .overlay-scroll::-webkit-scrollbar-thumb { background-color: transparent; border-radius: 9999px; }
+    .overlay-scroll:hover::-webkit-scrollbar-thumb, .overlay-scroll:focus-within::-webkit-scrollbar-thumb, .overlay-scroll.is-scrolling::-webkit-scrollbar-thumb { background-color: #CBD5E1; }
+    #app-sidebar[data-collapsed="true"] { width: 5rem; }
+    #app-sidebar[data-collapsed="true"] .sidebar-label,
+    #app-sidebar[data-collapsed="true"] #sidebar-collapse-btn,
+    #app-sidebar[data-collapsed="true"] .sidebar-footer { display: none; }
+    #app-sidebar[data-collapsed="true"] .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    #app-sidebar[data-collapsed="true"] nav a { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    @media (min-width: 1024px) {
+      #app-sidebar[data-collapsed="true"] + div.flex-1 {
+        padding-left: 5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overlay-scroll">
+  <div class="min-h-screen flex bg-background">
+    <aside id="app-sidebar" data-collapsed="false" class="overscroll-contain hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 w-64 flex-shrink-0 bg-dark-navy border-r border-on-surface-subtle">
+      <div class="flex-1 min-h-0 flex flex-col">
+      <div class="sidebar-header h-16 px-gutter-lg flex items-center justify-between gap-gutter-sm border-b border-on-surface-subtle">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="if (document.getElementById(&#39;app-sidebar&#39;).getAttribute(&#39;data-collapsed&#39;) === &#39;true&#39;) FleetUI.toggleSidebar();" aria-label="Golden Choice" class="flex-shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-9 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+          </button>
+          <div class="sidebar-label min-w-0">
+            <p class="font-headline font-bold italic text-title-md tracking-tight leading-none uppercase text-on-dark-navy">Golden Choice</p>
+          </div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" onclick="FleetUI.toggleSidebar()" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-dark-navy hover:bg-on-surface-subtle flex-shrink-0">
+          <i id="sidebar-collapse-icon" data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Primary Navigation" class="overscroll-contain overlay-scroll flex-1 px-gutter-md py-gutter-lg space-y-gutter-lg overflow-y-auto">
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Main</p>
+          <div class="space-y-gutter-xs">
+            <a href="../dashboard/Dashboard.html" title="Dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Dashboard</span></a>
+            <a href="../gps-yolo-cartography/GpsYoloCartography.html" title="GPS Monitoring" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">GPS Monitoring</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Fleet Management</p>
+          <div class="space-y-gutter-xs">
+            <a href="../vehicles/Vehicles.html" title="Vehicles" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="car" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Vehicles</span></a>
+            <a href="../drivers/Drivers.html" title="Drivers" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="id-card" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Drivers</span></a>
+            <a href="../trips/Trips.html" aria-current="page" title="Trips" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-warning text-on-warning font-semibold"><i data-lucide="route" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Trips</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Operations</p>
+          <div class="space-y-gutter-xs">
+            <a href="../fuel-management/FuelManagement.html" title="Fuel Management" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="fuel" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Fuel Management</span></a>
+            <a href="../maintenance/Maintenance.html" title="Maintenance" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="wrench" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Maintenance</span></a>
+            <a href="../deliveries/Deliveries.html" title="Deliveries" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="package-check" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Deliveries</span></a>
+            <a href="../expenses/Expenses.html" title="Expenses" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="receipt" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Expenses</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Analytics</p>
+          <div class="space-y-gutter-xs">
+            <a href="../reports/Reports.html" title="Reports" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="bar-chart-3" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Reports</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Administration</p>
+          <div class="space-y-gutter-xs">
+            <a href="../user-management/UserManagement.html" title="User Management" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="users" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">User Management</span></a>
+            <a href="../activity-logs/ActivityLogs.html" title="Activity Logs" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="history" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Activity Logs</span></a>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer px-gutter-lg py-gutter-md border-t border-on-surface-subtle">
+        <div class="sidebar-label min-w-0">
+          <p class="font-label text-label-lg text-on-dark-navy leading-tight">Carlos Mendoza</p>
+          <p class="font-label text-label-sm text-border-strong leading-tight">Admin</p>
+        </div>
+      </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="FleetUI.openDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle"><i data-lucide="menu" class="w-5 h-5"></i></button>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">Trips</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-64">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0"></i>
+            <input type="search" placeholder="Search trip ref or destination..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </div>
+          <button type="button" onclick="FleetUI.showToast(&#39;info&#39;, &#39;Dispatch Alert&#39;, &#39;TRP-2026-0845 is en route to Clark Logistics Hub (ETA 10:45 AM).&#39;)" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface-variant hover:bg-surface-subtle">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger-dark text-on-danger-dark text-label-sm flex items-center justify-center tabular-nums">1</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label overflow-hidden" title="Carlos Mendoza · Admin"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+            <div class="relative">
+              <button type="button" id="account-menu-btn" onclick="FleetUI.toggleAccountMenu()" aria-label="Account menu" aria-expanded="false" aria-controls="account-menu-modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+
+              <!-- Account Menu Backdrop & Modal (Settings, History, Log Out) -->
+              <div id="account-menu-backdrop" hidden onclick="FleetUI.closeAccountMenu()" class="fixed inset-0 bg-dark-navy/45 backdrop-blur-[2px] z-40"></div>
+              <div id="account-menu-modal" role="dialog" aria-labelledby="account-menu-title" hidden class="absolute right-0 mt-gutter-sm w-64 bg-surface opacity-100 text-on-surface border border-border rounded-md shadow-xl z-50 overflow-hidden">
+                <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between gap-gutter-sm bg-background">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label flex-shrink-0 overflow-hidden"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+                    <div class="min-w-0">
+                      <p id="account-menu-title" class="font-title text-title-sm text-dark-navy leading-tight">Carlos Mendoza</p>
+                      <p class="font-label text-label-sm text-on-surface-variant">Admin · Golden Choice</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="FleetUI.closeAccountMenu()" aria-label="Close account menu" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="p-gutter-xs divide-y divide-border">
+                  <div class="pb-gutter-xs space-y-0.5">
+                    <a href="../profile-settings/ProfileSettings.html" onclick="FleetUI.closeAccountMenu()" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change text-left">
+                      <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">Settings</p>
+                        <p class="text-label-sm text-on-surface-variant">Manage your profile &amp; password</p>
+                      </div>
+                    </a>
+                    <a href="../activity-logs/ActivityLogs.html" onclick="FleetUI.closeAccountMenu()" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                      <i data-lucide="history" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">History</p>
+                        <p class="text-label-sm text-on-surface-variant">Activity logs &amp; audit trail</p>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="pt-gutter-xs">
+                    <button type="button" onclick="FleetUI.closeAccountMenu(); FleetUI.confirmLogout();" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-danger-dark hover:bg-danger-container transition-colors duration-state-change text-left">
+                      <i data-lucide="log-out" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+                      <span>Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-page-margin space-y-gutter-xl max-w-7xl w-full mx-auto">
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-navy">Trip Dispatch &amp; Schedules</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Assign vehicles and drivers, monitor active routes, and complete or cancel dispatches.</p>
+          </div>
+          <button id="schedule-trip-btn" type="button" onclick="FleetUI.openScheduleTripModal()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Schedule Trip</span>
+          </button>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Ongoing Trips</span>
+            <p id="kpi-ongoing-count" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">14</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">On-time rate 94%</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Scheduled Today</span>
+            <p id="kpi-scheduled-count" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">8</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Next departure <span data-time-iso="2026-12-13T13:30:00" class="font-mono text-dark-navy">01:30 PM</span></p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Completed (Dec)</span>
+            <p id="kpi-completed-count" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">128</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">18,420 km logged</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Cancelled (Dec)</span>
+            <p id="kpi-cancelled-count" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">2</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Weather &amp; dock reschedules</p>
+          </article>
+        </section>
+
+        <section class="bg-surface border border-border rounded-md overflow-hidden">
+          <div class="px-gutter-xl py-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Active &amp; Upcoming Dispatches</h3>
+              <p id="trips-count-label" class="font-label text-label-sm text-on-surface-variant mt-0.5">Showing 4 dispatches</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-full sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                <input id="trips-search-input" type="search" oninput="FleetUI.filterTrips()" placeholder="Filter ref, driver, or route..." aria-label="Filter dispatches" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+              </div>
+              <div class="w-40">
+                <select id="trips-status-filter" onchange="FleetUI.filterTrips()" aria-label="Filter by trip status" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-xs text-body-sm text-on-surface">
+                  <option value="All">All Statuses</option>
+                  <option value="Ongoing">Ongoing</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="trips-grid" class="p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- Trip 1: TRP-2026-0845 -->
+            <article data-trip-ref="TRP-2026-0845" data-trip-status="Ongoing" data-trip-vehicle="FL-021 · NBF 9034" data-trip-driver="Rico Bautista" data-trip-origin="Valenzuela Main Depot" data-trip-destination="Clark Logistics Hub" data-trip-time="Departed 08:15 AM" data-trip-cargo="Cold-chain Dry Goods · 14 pallets" data-trip-notes="Priority NLEX corridor. Fuel card FC-021 active." class="bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">TRP-2026-0845</span>
+                  </div>
+                  <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight mt-1">Valenzuela → Clark Logistics Hub</h4>
+                  <p data-trip-time-label class="font-mono text-label-sm text-on-surface-variant mt-1">Departed <span data-time-iso="2026-12-13T08:15:00">08:15 AM</span></p>
+                </div>
+                <span data-trip-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex-shrink-0">Ongoing</span>
+              </div>
+              <a href="../gps-yolo-cartography/GpsYoloCartography.html?unit=FL-021" aria-label="View Valenzuela to Clark Logistics Hub route on live GPS map" class="relative block h-32 w-full overflow-hidden border-t border-b border-border bg-surface-subtle group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8uBzoZ6jGbPeh5i4DexRD351_OKcVbgcQcx0qD5cWpXn7FJz3u2XeWfWUSs7f5dPd1gyfwZ3DdDRdPNhl_kGVYKh6Pwayn4haDQc1sULqjDAZWNfqW5RXCtj7IUnZyxK-DI2iQdiCyPH_tXz2Xh5AodlGWjDiAHZuxyWURWx_3o0L7K6uwg0glzSrKKFvHro-3sV_Qf59o1WRUkKSdu8AlvZWNtmLsmPs9nWrHWfxBDz_J80YltwdrUPVrw" alt="Route map from Valenzuela to Clark Logistics Hub" class="w-full h-full object-cover object-[52%_32%] group-hover:scale-105 transition-transform duration-300" data-stitch-original-src="53d5382684edb1e5===../../images/gps_map_editorial.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/70 via-dark-navy/10 to-transparent"></div>
+                <svg viewBox="0 0 400 128" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                  <path d="M 225 96 Q 195 62 152 34" fill="none" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"></path>
+                  <circle cx="225" cy="96" r="5" fill="#111827" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <circle cx="152" cy="34" r="5" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <circle cx="186" cy="60" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"></circle>
+                </svg>
+                <div class="absolute top-2.5 left-3 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface/95 border border-border shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-accent-green animate-pulse"></span>
+                  <span class="font-mono text-label-sm text-dark-navy font-medium">NLEX · Live</span>
+                </div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm text-white drop-shadow">84 km · ETA 10:10 AM</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-navy/90 text-white font-label text-label-sm group-hover:bg-primary transition-colors">
+                    <i data-lucide="map-pin" class="w-3 h-3" aria-hidden="true"></i>
+                    <span>Open Map</span>
+                  </span>
+                </div>
+              </a>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md grid grid-cols-2 gap-gutter-sm text-body-sm">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Vehicle</p>
+                  <p data-trip-vehicle-label class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">FL-021 · NBF 9034</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Driver</p>
+                  <p data-trip-driver-label class="font-body text-body-sm text-on-surface font-medium mt-0.5">Rico Bautista</p>
+                </div>
+                <div class="col-span-2">
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Cargo / Waybill</p>
+                  <p data-trip-cargo-label class="font-body text-body-sm text-on-surface-variant mt-0.5">Cold-chain Dry Goods · 14 pallets</p>
+                </div>
+              </div>
+              <footer data-trip-actions class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="FleetUI.openTripDrawer(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+                <button type="button" data-trip-primary-btn onclick="FleetUI.confirmCompleteTrip(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Complete</button>
+              </footer>
+            </article>
+
+            <!-- Trip 2: TRP-2026-0846 -->
+            <article data-trip-ref="TRP-2026-0846" data-trip-status="Scheduled" data-trip-vehicle="FL-033 · NDO 1180" data-trip-driver="Jerome Villanueva" data-trip-origin="Valenzuela Main Depot" data-trip-destination="Laguna Technopark" data-trip-time="Departs 01:30 PM" data-trip-cargo="Electronics &amp; Crates · 18 pallets" data-trip-notes="Gate pass #LG-884 confirmed for 03:00 PM dock." class="bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">TRP-2026-0846</span>
+                  </div>
+                  <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight mt-1">Valenzuela → Laguna Technopark</h4>
+                  <p data-trip-time-label class="font-mono text-label-sm text-on-surface-variant mt-1">Departs <span data-time-iso="2026-12-13T13:30:00">01:30 PM</span></p>
+                </div>
+                <span data-trip-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm flex-shrink-0">Scheduled</span>
+              </div>
+              <a href="../gps-yolo-cartography/GpsYoloCartography.html?unit=FL-033" aria-label="View Valenzuela to Laguna Technopark route on GPS map" class="relative block h-32 w-full overflow-hidden border-t border-b border-border bg-surface-subtle group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8uBzoZ6jGbPeh5i4DexRD351_OKcVbgcQcx0qD5cWpXn7FJz3u2XeWfWUSs7f5dPd1gyfwZ3DdDRdPNhl_kGVYKh6Pwayn4haDQc1sULqjDAZWNfqW5RXCtj7IUnZyxK-DI2iQdiCyPH_tXz2Xh5AodlGWjDiAHZuxyWURWx_3o0L7K6uwg0glzSrKKFvHro-3sV_Qf59o1WRUkKSdu8AlvZWNtmLsmPs9nWrHWfxBDz_J80YltwdrUPVrw" alt="Route map from Valenzuela to Laguna Technopark" class="w-full h-full object-cover object-[56%_60%] group-hover:scale-105 transition-transform duration-300" data-stitch-original-src="53d5382684edb1e5===../../images/gps_map_editorial.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/70 via-dark-navy/10 to-transparent"></div>
+                <svg viewBox="0 0 400 128" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                  <path d="M 190 28 Q 208 62 232 96" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"></path>
+                  <circle cx="190" cy="28" r="5" fill="#111827" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <circle cx="232" cy="96" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"></circle>
+                </svg>
+                <div class="absolute top-2.5 left-3 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface/95 border border-border shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-warning"></span>
+                  <span class="font-mono text-label-sm text-dark-navy font-medium">SLEX · Planned</span>
+                </div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm text-white drop-shadow">46 km · Est. 1h 20m</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-navy/90 text-white font-label text-label-sm group-hover:bg-primary transition-colors">
+                    <i data-lucide="map-pin" class="w-3 h-3" aria-hidden="true"></i>
+                    <span>Open Map</span>
+                  </span>
+                </div>
+              </a>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md grid grid-cols-2 gap-gutter-sm text-body-sm">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Vehicle</p>
+                  <p data-trip-vehicle-label class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">FL-033 · NDO 1180</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Driver</p>
+                  <p data-trip-driver-label class="font-body text-body-sm text-on-surface font-medium mt-0.5">Jerome Villanueva</p>
+                </div>
+                <div class="col-span-2">
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Cargo / Waybill</p>
+                  <p data-trip-cargo-label class="font-body text-body-sm text-on-surface-variant mt-0.5">Electronics &amp; Crates · 18 pallets</p>
+                </div>
+              </div>
+              <footer data-trip-actions class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="FleetUI.openTripDrawer(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+                <button type="button" data-trip-primary-btn onclick="FleetUI.confirmCancelTrip(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-danger text-danger-dark bg-surface hover:bg-danger-container font-label text-label-md transition-colors duration-state-change">Cancel</button>
+              </footer>
+            </article>
+
+            <!-- Trip 3: TRP-2026-0847 -->
+            <article data-trip-ref="TRP-2026-0847" data-trip-status="Scheduled" data-trip-vehicle="FL-019 · NGA 7712" data-trip-driver="Daniel Reyes" data-trip-origin="Valenzuela Main Depot" data-trip-destination="Subic Bay Freeport" data-trip-time="Departs 03:00 PM" data-trip-cargo="Port Container Freight · 22 pallets" data-trip-notes="SCTEX toll transponder loaded. Customs clearance attached." class="bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">TRP-2026-0847</span>
+                  </div>
+                  <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight mt-1">Valenzuela → Subic Bay Freeport</h4>
+                  <p data-trip-time-label class="font-mono text-label-sm text-on-surface-variant mt-1">Departs <span data-time-iso="2026-12-13T15:00:00">03:00 PM</span></p>
+                </div>
+                <span data-trip-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm flex-shrink-0">Scheduled</span>
+              </div>
+              <a href="../gps-yolo-cartography/GpsYoloCartography.html?unit=FL-019" aria-label="View Valenzuela to Subic Bay Freeport route on GPS map" class="relative block h-32 w-full overflow-hidden border-t border-b border-border bg-surface-subtle group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8uBzoZ6jGbPeh5i4DexRD351_OKcVbgcQcx0qD5cWpXn7FJz3u2XeWfWUSs7f5dPd1gyfwZ3DdDRdPNhl_kGVYKh6Pwayn4haDQc1sULqjDAZWNfqW5RXCtj7IUnZyxK-DI2iQdiCyPH_tXz2Xh5AodlGWjDiAHZuxyWURWx_3o0L7K6uwg0glzSrKKFvHro-3sV_Qf59o1WRUkKSdu8AlvZWNtmLsmPs9nWrHWfxBDz_J80YltwdrUPVrw" alt="Route map from Valenzuela to Subic Bay Freeport" class="w-full h-full object-cover object-[38%_38%] group-hover:scale-105 transition-transform duration-300" data-stitch-original-src="53d5382684edb1e5===../../images/gps_map_editorial.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/70 via-dark-navy/10 to-transparent"></div>
+                <svg viewBox="0 0 400 128" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                  <path d="M 270 90 Q 210 50 118 58" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"></path>
+                  <circle cx="270" cy="90" r="5" fill="#111827" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <circle cx="118" cy="58" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"></circle>
+                </svg>
+                <div class="absolute top-2.5 left-3 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface/95 border border-border shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-warning"></span>
+                  <span class="font-mono text-label-sm text-dark-navy font-medium">SCTEX · Planned</span>
+                </div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm text-white drop-shadow">118 km · Est. 2h 15m</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-navy/90 text-white font-label text-label-sm group-hover:bg-primary transition-colors">
+                    <i data-lucide="map-pin" class="w-3 h-3" aria-hidden="true"></i>
+                    <span>Open Map</span>
+                  </span>
+                </div>
+              </a>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md grid grid-cols-2 gap-gutter-sm text-body-sm">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Vehicle</p>
+                  <p data-trip-vehicle-label class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">FL-019 · NGA 7712</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Driver</p>
+                  <p data-trip-driver-label class="font-body text-body-sm text-on-surface font-medium mt-0.5">Daniel Reyes</p>
+                </div>
+                <div class="col-span-2">
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Cargo / Waybill</p>
+                  <p data-trip-cargo-label class="font-body text-body-sm text-on-surface-variant mt-0.5">Port Container Freight · 22 pallets</p>
+                </div>
+              </div>
+              <footer data-trip-actions class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="FleetUI.openTripDrawer(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+                <button type="button" data-trip-primary-btn onclick="FleetUI.confirmCancelTrip(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-danger text-danger-dark bg-surface hover:bg-danger-container font-label text-label-md transition-colors duration-state-change">Cancel</button>
+              </footer>
+            </article>
+
+            <!-- Trip 4: TRP-2026-0844 -->
+            <article data-trip-ref="TRP-2026-0844" data-trip-status="Completed" data-trip-vehicle="FL-014 · NGA 4821" data-trip-driver="Mateo Santos" data-trip-origin="Valenzuela Main Depot" data-trip-destination="Batangas Port" data-trip-time="Completed 10:42 AM" data-trip-cargo="Retail FMCG · 112 km · 28.4 L diesel" data-trip-notes="Signed POD #WB-2026-0844 uploaded." class="bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change">
+              <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">TRP-2026-0844</span>
+                  </div>
+                  <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight mt-1">Valenzuela → Batangas Port</h4>
+                  <p data-trip-time-label class="font-mono text-label-sm text-on-surface-variant mt-1">Completed <span data-time-iso="2026-12-13T10:42:00">10:42 AM</span></p>
+                </div>
+                <span data-trip-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm flex-shrink-0">Completed</span>
+              </div>
+              <a href="../gps-yolo-cartography/GpsYoloCartography.html?unit=FL-014" aria-label="View Valenzuela to Batangas Port route on GPS map" class="relative block h-32 w-full overflow-hidden border-t border-b border-border bg-surface-subtle group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8uBzoZ6jGbPeh5i4DexRD351_OKcVbgcQcx0qD5cWpXn7FJz3u2XeWfWUSs7f5dPd1gyfwZ3DdDRdPNhl_kGVYKh6Pwayn4haDQc1sULqjDAZWNfqW5RXCtj7IUnZyxK-DI2iQdiCyPH_tXz2Xh5AodlGWjDiAHZuxyWURWx_3o0L7K6uwg0glzSrKKFvHro-3sV_Qf59o1WRUkKSdu8AlvZWNtmLsmPs9nWrHWfxBDz_J80YltwdrUPVrw" alt="Route map from Valenzuela to Batangas Port" class="w-full h-full object-cover object-[50%_76%] group-hover:scale-105 transition-transform duration-300" data-stitch-original-src="53d5382684edb1e5===../../images/gps_map_editorial.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/70 via-dark-navy/10 to-transparent"></div>
+                <svg viewBox="0 0 400 128" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                  <path d="M 205 24 Q 212 64 185 102" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round"></path>
+                  <circle cx="205" cy="24" r="5" fill="#111827" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <circle cx="185" cy="102" r="5" fill="#15803D" stroke="#FFFFFF" stroke-width="2"></circle>
+                </svg>
+                <div class="absolute top-2.5 left-3 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface/95 border border-border shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-accent-green"></span>
+                  <span class="font-mono text-label-sm text-dark-navy font-medium">STAR · Completed</span>
+                </div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm text-white drop-shadow">112 km · 28.4 L diesel</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-navy/90 text-white font-label text-label-sm group-hover:bg-primary transition-colors">
+                    <i data-lucide="map-pin" class="w-3 h-3" aria-hidden="true"></i>
+                    <span>Open Map</span>
+                  </span>
+                </div>
+              </a>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md grid grid-cols-2 gap-gutter-sm text-body-sm">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Vehicle</p>
+                  <p data-trip-vehicle-label class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">FL-014 · NGA 4821</p>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Driver</p>
+                  <p data-trip-driver-label class="font-body text-body-sm text-on-surface font-medium mt-0.5">Mateo Santos</p>
+                </div>
+                <div class="col-span-2">
+                  <p class="font-label text-label-sm text-on-surface-variant uppercase">Summary</p>
+                  <p data-trip-cargo-label class="font-body text-body-sm text-on-surface-variant mt-0.5">Retail FMCG · 112 km · 28.4 L diesel</p>
+                </div>
+              </div>
+              <footer data-trip-actions class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                <button type="button" onclick="FleetUI.openTripDrawer(this.closest(&#39;article&#39;))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Summary</button>
+              </footer>
+            </article>
+          </div>
+          <div id="trips-empty-state" hidden class="p-gutter-xl text-center border-t border-border">
+            <p class="font-title text-title-sm text-dark-navy">No matching dispatches</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Try clearing the search query or selecting a different status filter.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="confirm-modal" aria-modal="true" aria-labelledby="confirm-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div><h2 id="confirm-title" class="font-headline text-headline-md text-dark-navy">Confirm?</h2><p id="confirm-desc" class="font-body text-body-md text-on-surface-variant mt-gutter-xs"></p></div>
+      <button type="button" id="confirm-close-btn" aria-label="Close" class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </header>
+    <footer class="flex items-center justify-end gap-gutter-md pt-gutter-lg border-t border-border">
+      <button type="button" id="confirm-cancel-btn" class="px-gutter-lg py-gutter-sm rounded bg-surface border border-border-strong font-label text-label-lg">Cancel</button>
+      <button type="button" id="confirm-ok-btn" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg"><span id="confirm-ok-label">Confirm</span></button>
+    </footer>
+  </dialog>
+
+    <!-- Profile Settings Modal -->
+  <dialog id="profile-settings-modal" aria-labelledby="profile-settings-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="profile-settings-title" class="font-headline text-headline-md text-dark-navy">Profile Settings</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Update your personal details and account password.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" aria-label="Close profile settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form onsubmit="FleetUI.saveProfileSettings(event)" class="space-y-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="profile-name-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name</label>
+          <input id="profile-name-input" type="text" value="Carlos Mendoza" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+        <div>
+          <label for="profile-role-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Position</label>
+          <input id="profile-role-input" type="text" value="Admin" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+      <div>
+        <label for="profile-email-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Email Address</label>
+        <input id="profile-email-input" type="email" value="carlos.mendoza@goldenchoice.ph" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-phone-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Contact Number</label>
+        <input id="profile-phone-input" type="tel" value="+63 917 555 0142" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-password-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">New Password (optional)</label>
+        <input id="profile-password-input" type="password" placeholder="Leave blank to keep current password" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Save Profile</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Schedule Trip Modal -->
+  <dialog id="schedule-trip-modal" aria-modal="true" aria-labelledby="schedule-trip-title" class="overscroll-contain m-auto w-full max-w-2xl bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-border">
+      <div>
+        <h2 id="schedule-trip-title" class="font-headline text-headline-md text-dark-navy">Schedule New Trip</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Assign a fleet unit, driver, route, and departure schedule.</p>
+      </div>
+      <button type="button" onclick="FleetUI.closeScheduleTripModal()" aria-label="Close schedule trip form" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <form id="schedule-trip-form" novalidate class="space-y-gutter-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="trip-vehicle-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Assigned Vehicle <span class="text-danger-dark">*</span></label>
+          <select id="trip-vehicle-select" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <option value>Select vehicle...</option>
+            <option value="FL-014 · NGA 4821">FL-014 · NGA 4821 (Closed Van)</option>
+            <option value="FL-019 · NGA 7712">FL-019 · NGA 7712 (Wing Van)</option>
+            <option value="FL-021 · NBF 9034">FL-021 · NBF 9034 (Closed Van)</option>
+            <option value="FL-027 · NDO 3319">FL-027 · NDO 3319 (Utility Van)</option>
+            <option value="FL-033 · NDO 1180">FL-033 · NDO 1180 (Tractor Head)</option>
+          </select>
+          <p id="err-trip-vehicle-select" hidden class="font-body text-label-sm text-danger-dark mt-1">Please select a vehicle.</p>
+        </div>
+
+        <div>
+          <label for="trip-driver-select" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Assigned Driver <span class="text-danger-dark">*</span></label>
+          <select id="trip-driver-select" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <option value>Select driver...</option>
+            <option value="Mateo Santos">Mateo Santos</option>
+            <option value="Rico Bautista">Rico Bautista</option>
+            <option value="Jerome Villanueva">Jerome Villanueva</option>
+            <option value="Daniel Reyes">Daniel Reyes</option>
+          </select>
+          <p id="err-trip-driver-select" hidden class="font-body text-label-sm text-danger-dark mt-1">Please select a driver.</p>
+        </div>
+
+        <div>
+          <label for="trip-origin-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Origin Hub <span class="text-danger-dark">*</span></label>
+          <input id="trip-origin-input" type="text" value="Valenzuela Main Depot" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          <p id="err-trip-origin-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Origin hub is required.</p>
+        </div>
+
+        <div>
+          <label for="trip-destination-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Destination <span class="text-danger-dark">*</span></label>
+          <input id="trip-destination-input" type="text" placeholder="e.g. Cavite Gateway Terminal" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          <p id="err-trip-destination-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Destination is required.</p>
+        </div>
+
+        <div>
+          <label for="trip-departure-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Departure Time <span class="text-danger-dark">*</span></label>
+          <input id="trip-departure-input" type="time" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface font-mono focus:border-primary focus:ring-primary">
+          <p id="err-trip-departure-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Departure time is required.</p>
+        </div>
+
+        <div>
+          <label for="trip-cargo-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Cargo / Waybill <span class="text-danger-dark">*</span></label>
+          <input id="trip-cargo-input" type="text" placeholder="e.g. Retail Goods · 16 pallets" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          <p id="err-trip-cargo-input" hidden class="font-body text-label-sm text-danger-dark mt-1">Cargo summary is required.</p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="trip-notes-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Dispatch Notes (Optional)</label>
+          <input id="trip-notes-input" type="text" placeholder="Toll transponder, gate pass, or special handling instructions..." class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="FleetUI.closeScheduleTripModal()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="reset" id="trip-reset-btn" disabled onclick="FleetUI.clearScheduleTripErrors()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface-variant border border-border hover:bg-surface-subtle disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-surface font-label text-label-lg transition-opacity duration-state-change">Reset</button>
+        <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg transition-colors duration-state-change">
+          <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Create Dispatch</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Trip Detail & Manage Drawer -->
+  <dialog id="trip-detail-drawer" aria-modal="true" aria-labelledby="drawer-trip-title" class="overscroll-contain m-0 ml-auto h-screen max-h-screen w-full max-w-lg bg-surface text-on-surface border-l border-border shadow-xl p-0 overflow-hidden">
+    <form id="trip-drawer-form" onsubmit="FleetUI.saveTripDrawer(event)" class="h-full flex flex-col">
+      <header class="px-gutter-xl py-gutter-lg border-b border-border flex items-start justify-between gap-gutter-md bg-surface">
+        <div class="min-w-0">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <h2 id="drawer-trip-title" class="font-headline text-headline-md text-dark-navy leading-tight">TRP-2026-0845</h2>
+            <span id="drawer-trip-status-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Ongoing</span>
+          </div>
+          <p id="drawer-trip-route-subtitle" class="font-body text-body-sm text-on-surface-variant mt-0.5"></p>
+        </div>
+        <button type="button" onclick="FleetUI.closeTripDrawer()" aria-label="Close trip drawer" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface flex-shrink-0">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="flex-1 overflow-y-auto overlay-scroll p-gutter-xl space-y-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="drawer-trip-vehicle" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Assigned Vehicle</label>
+            <select id="drawer-trip-vehicle" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="FL-014 · NGA 4821">FL-014 · NGA 4821</option>
+              <option value="FL-019 · NGA 7712">FL-019 · NGA 7712</option>
+              <option value="FL-021 · NBF 9034">FL-021 · NBF 9034</option>
+              <option value="FL-027 · NDO 3319">FL-027 · NDO 3319</option>
+              <option value="FL-033 · NDO 1180">FL-033 · NDO 1180</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-trip-driver" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Assigned Driver</label>
+            <select id="drawer-trip-driver" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Mateo Santos">Mateo Santos</option>
+              <option value="Rico Bautista">Rico Bautista</option>
+              <option value="Jerome Villanueva">Jerome Villanueva</option>
+              <option value="Daniel Reyes">Daniel Reyes</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-trip-origin" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Origin Hub</label>
+            <input id="drawer-trip-origin" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-trip-destination" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Destination</label>
+            <input id="drawer-trip-destination" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+          <div>
+            <label for="drawer-trip-status" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Dispatch Status</label>
+            <select id="drawer-trip-status" class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Ongoing">Ongoing</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div>
+            <label for="drawer-trip-cargo" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Cargo / Waybill</label>
+            <input id="drawer-trip-cargo" type="text" required class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="drawer-trip-notes" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Dispatch Notes</label>
+            <input id="drawer-trip-notes" type="text" placeholder="Route clearances, gate passes, or fuel notes..." class="w-full rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+      </div>
+
+      <footer class="px-gutter-xl py-gutter-lg border-t border-border bg-surface flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="../gps-yolo-cartography/GpsYoloCartography.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy">
+          <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Track on GPS</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="FleetUI.closeTripDrawer()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+          <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">
+            <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 mr-auto min-h-screen w-72 bg-surface text-on-surface border-r border-border shadow-xl p-gutter-lg">
+    <header class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-border">
+      <h2 id="mobile-drawer-title" class="font-headline text-title-md text-dark-navy">Golden Choice</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </header>
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="../dashboard/Dashboard.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Dashboard</a>
+      <a href="../gps-yolo-cartography/GpsYoloCartography.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">GPS Monitoring</a>
+      <a href="../vehicles/Vehicles.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Vehicles</a>
+      <a href="../drivers/Drivers.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Drivers</a>
+      <a href="../trips/Trips.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Trips</a>
+      <a href="../fuel-management/FuelManagement.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Fuel Management</a>
+      <a href="../maintenance/Maintenance.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Maintenance</a>
+      <a href="../deliveries/Deliveries.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Deliveries</a>
+      <a href="../expenses/Expenses.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Expenses</a>
+      <a href="../reports/Reports.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Reports</a>
+      <a href="../user-management/UserManagement.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">User Management</a>
+      <a href="../activity-logs/ActivityLogs.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Activity Logs</a>
+    </nav>
+  </dialog>
+
+  <!-- Floating Schedule Trip Button (shown when scrolled) -->
+  <button id="floating-schedule-trip-btn" type="button" hidden onclick="FleetUI.openScheduleTripModal()" aria-label="Schedule Trip" class="fixed bottom-6 right-6 z-30 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-dark-navy shadow-xl border border-dark-navy/15 transition-all duration-200">
+    <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+    <span class="font-label text-label-lg">Schedule Trip</span>
+  </button>
+
+  <div id="toast-container" aria-live="polite" class="fixed top-4 inset-x-4 sm:inset-x-auto sm:top-5 sm:right-5 sm:w-96 z-50 flex flex-col gap-gutter-md pointer-events-none"></div>
+
+  <script data-stitch-original-script="53d5382684edb1e5===../../images/gps_map_editorial.jpg">
+    const FleetUI = (() => {
+      const modal = document.getElementById('confirm-modal');
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const okLabel = document.getElementById('confirm-ok-label');
+      const toastContainer = document.getElementById('toast-container');
+      let activeOnConfirm = null;
+      let activeTripCard = null;
+      let tripSeq = 848;
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => modal.close());
+      document.getElementById('confirm-close-btn').addEventListener('click', () => modal.close());
+      okBtn.addEventListener('click', async () => { if (activeOnConfirm) { await activeOnConfirm(); modal.close(); } });
+
+      function useConfirm({ title, message, confirmLabel = 'Confirm', variant = 'primary', onConfirm }) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = message;
+        okLabel.textContent = confirmLabel;
+        okBtn.className = variant === 'danger' ? 'px-gutter-lg py-gutter-sm rounded bg-danger-dark text-on-danger-dark font-label text-label-lg' : 'px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg';
+        activeOnConfirm = onConfirm;
+        modal.showModal();
+      }
+
+      function showToast(type, title, description) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-enter pointer-events-auto relative overflow-hidden bg-surface border border-border rounded shadow-lg p-gutter-lg';
+        toast.innerHTML = `<p class="font-title text-title-sm text-on-surface">${title}</p><p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">${description}</p>`;
+        toastContainer.prepend(toast);
+        setTimeout(() => { if (toast.isConnected) toast.remove(); }, 4000);
+      }
+
+      function formatPhilippineMobile(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        let subscriber = '';
+        if (digits.startsWith('00639') && digits.length >= 14) subscriber = digits.slice(4, 14);
+        else if (digits.startsWith('639') && digits.length >= 12) subscriber = digits.slice(2, 12);
+        else if (digits.startsWith('09') && digits.length >= 11) subscriber = digits.slice(1, 11);
+        else if (digits.startsWith('9') && digits.length >= 10) subscriber = digits.slice(0, 10);
+        if (subscriber.length === 10 && subscriber.startsWith('9')) {
+          return `+63 ${subscriber.slice(0, 3)} ${subscriber.slice(3, 6)} ${subscriber.slice(6, 10)}`;
+        }
+        return null;
+      }
+
+      const profilePhoneInput = document.getElementById('profile-phone-input');
+      if (profilePhoneInput) {
+        const applyPhone = () => {
+          const formatted = formatPhilippineMobile(profilePhoneInput.value);
+          if (formatted) profilePhoneInput.value = formatted;
+        };
+        profilePhoneInput.addEventListener('input', applyPhone);
+        profilePhoneInput.addEventListener('blur', applyPhone);
+      }
+
+      function closeCustomSelects(exceptWrap = null) {
+        document.querySelectorAll('[data-custom-select]').forEach((wrap) => {
+          if (exceptWrap && wrap === exceptWrap) return;
+          const menu = wrap.querySelector('[data-custom-select-menu]');
+          const trigger = wrap.querySelector('[data-custom-select-trigger]');
+          const chevron = wrap.querySelector('[data-custom-select-chevron]');
+          if (menu) menu.hidden = true;
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.classList.remove('rotate-180');
+        });
+      }
+
+      function syncCustomSelects() {
+        document.querySelectorAll('[data-custom-select]').forEach((wrap) => {
+          const select = wrap.querySelector('select');
+          const valueEl = wrap.querySelector('[data-custom-select-value]');
+          const menu = wrap.querySelector('[data-custom-select-menu]');
+          if (!select || !valueEl || !menu) return;
+          const selectedOpt = select.options[select.selectedIndex];
+          valueEl.textContent = selectedOpt ? selectedOpt.textContent : '';
+          valueEl.classList.toggle('text-on-surface-variant', !select.value);
+          valueEl.classList.toggle('text-on-surface', Boolean(select.value));
+          menu.querySelectorAll('[data-custom-select-option]').forEach((optBtn) => {
+            const isSelected = optBtn.getAttribute('data-value') === select.value;
+            optBtn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            optBtn.className = isSelected
+              ? 'w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm text-left text-body-sm font-semibold text-dark-navy bg-warning/20 hover:bg-warning/30 transition-colors duration-state-change'
+              : 'w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm text-left text-body-sm text-on-surface hover:bg-surface-subtle transition-colors duration-state-change';
+            const check = optBtn.querySelector('[data-custom-select-check]');
+            if (check) check.classList.toggle('opacity-0', !isSelected);
+          });
+        });
+      }
+
+      function initCustomSelects() {
+        document.querySelectorAll('select').forEach((select) => {
+          if (select.dataset.customized === 'true') return;
+          select.dataset.customized = 'true';
+          const wrap = document.createElement('div');
+          wrap.className = 'relative';
+          wrap.setAttribute('data-custom-select', 'true');
+          select.parentNode.insertBefore(wrap, select);
+          wrap.appendChild(select);
+          select.classList.add('sr-only');
+          select.tabIndex = -1;
+
+          const trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.setAttribute('data-custom-select-trigger', 'true');
+          trigger.setAttribute('aria-haspopup', 'listbox');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.className = 'w-full flex items-center justify-between gap-gutter-sm rounded border border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface hover:border-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change text-left';
+
+          const valueSpan = document.createElement('span');
+          valueSpan.setAttribute('data-custom-select-value', 'true');
+          valueSpan.className = 'truncate';
+          const chevron = document.createElement('i');
+          chevron.setAttribute('data-lucide', 'chevron-down');
+          chevron.setAttribute('data-custom-select-chevron', 'true');
+          chevron.setAttribute('aria-hidden', 'true');
+          chevron.className = 'w-4 h-4 text-on-surface-variant flex-shrink-0 transition-transform duration-150';
+          trigger.appendChild(valueSpan);
+          trigger.appendChild(chevron);
+
+          const menu = document.createElement('div');
+          menu.setAttribute('data-custom-select-menu', 'true');
+          menu.setAttribute('role', 'listbox');
+          menu.hidden = true;
+          menu.className = 'fixed z-[70] bg-surface border border-border-strong rounded-md shadow-xl py-1 max-h-60 overflow-y-auto overlay-scroll';
+
+          Array.from(select.options).forEach((opt) => {
+            const optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            optBtn.setAttribute('data-custom-select-option', 'true');
+            optBtn.setAttribute('data-value', opt.value);
+            optBtn.setAttribute('role', 'option');
+            optBtn.innerHTML = `<span class="truncate">${opt.textContent}</span><i data-lucide="check" data-custom-select-check="true" class="w-4 h-4 text-primary flex-shrink-0 opacity-0" aria-hidden="true"></i>`;
+            optBtn.addEventListener('click', () => {
+              select.value = opt.value;
+              select.dispatchEvent(new Event('change', { bubbles: true }));
+              syncCustomSelects();
+              closeCustomSelects();
+              trigger.focus();
+            });
+            menu.appendChild(optBtn);
+          });
+
+          trigger.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const willOpen = menu.hidden;
+            closeCustomSelects(wrap);
+            if (!willOpen) {
+              menu.hidden = true;
+              trigger.setAttribute('aria-expanded', 'false');
+              chevron.classList.remove('rotate-180');
+              return;
+            }
+            const rect = trigger.getBoundingClientRect();
+            menu.style.width = `${Math.max(rect.width, 180)}px`;
+            menu.style.left = `${rect.left}px`;
+            menu.hidden = false;
+            const menuH = menu.offsetHeight || 160;
+            const spaceBelow = window.innerHeight - rect.bottom;
+            menu.style.top = (spaceBelow < menuH + 12 && rect.top > menuH + 12)
+              ? `${rect.top - menuH - 4}px`
+              : `${rect.bottom + 4}px`;
+            trigger.setAttribute('aria-expanded', 'true');
+            chevron.classList.add('rotate-180');
+          });
+
+          select.addEventListener('change', () => syncCustomSelects());
+          if (select.form) {
+            select.form.addEventListener('reset', () => setTimeout(() => syncCustomSelects(), 0));
+          }
+          wrap.appendChild(trigger);
+          wrap.appendChild(menu);
+        });
+        syncCustomSelects();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function statusPillClasses(status) {
+        if (status === 'Ongoing') return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex-shrink-0';
+        if (status === 'Scheduled') return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm flex-shrink-0';
+        if (status === 'Completed') return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm flex-shrink-0';
+        return 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm flex-shrink-0';
+      }
+
+      function renderTripFooter(card, status) {
+        const footer = card.querySelector('[data-trip-actions]');
+        if (!footer) return;
+        if (status === 'Ongoing') {
+          footer.innerHTML = `
+            <button type="button" onclick="FleetUI.openTripDrawer(this.closest('article'))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+            <button type="button" data-trip-primary-btn onclick="FleetUI.confirmCompleteTrip(this.closest('article'))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Complete</button>
+          `;
+        } else if (status === 'Scheduled') {
+          footer.innerHTML = `
+            <button type="button" onclick="FleetUI.openTripDrawer(this.closest('article'))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+            <button type="button" data-trip-primary-btn onclick="FleetUI.confirmCancelTrip(this.closest('article'))" class="px-gutter-md py-gutter-xs rounded border border-danger text-danger-dark bg-surface hover:bg-danger-container font-label text-label-md transition-colors duration-state-change">Cancel</button>
+          `;
+        } else {
+          footer.innerHTML = `
+            <button type="button" onclick="FleetUI.openTripDrawer(this.closest('article'))" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy transition-colors duration-state-change">Summary</button>
+          `;
+        }
+      }
+
+      function applyTripStatus(card, nextStatus, timeText) {
+        if (!card) return;
+        card.setAttribute('data-trip-status', nextStatus);
+        const pill = card.querySelector('[data-trip-status-pill]');
+        if (pill) {
+          pill.textContent = nextStatus;
+          pill.className = statusPillClasses(nextStatus);
+        }
+        if (timeText) {
+          card.setAttribute('data-trip-time', timeText);
+          const timeLabel = card.querySelector('[data-trip-time-label]');
+          if (timeLabel) timeLabel.textContent = timeText;
+        }
+        renderTripFooter(card, nextStatus);
+        filterTrips();
+      }
+
+      function filterTrips() {
+        const grid = document.getElementById('trips-grid');
+        if (!grid) return;
+        const q = (document.getElementById('trips-search-input')?.value || '').trim().toLowerCase();
+        const statusFilter = document.getElementById('trips-status-filter')?.value || 'All';
+        const cards = Array.from(grid.querySelectorAll('article'));
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const status = card.getAttribute('data-trip-status') || '';
+          const haystack = (card.textContent + ' ' + (card.getAttribute('data-trip-ref') || '')).toLowerCase();
+          const matchStatus = statusFilter === 'All' || status === statusFilter;
+          const matchQuery = !q || haystack.includes(q);
+          const show = matchStatus && matchQuery;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        const countLabel = document.getElementById('trips-count-label');
+        if (countLabel) {
+          countLabel.textContent = `Showing ${visibleCount} of ${cards.length} dispatches`;
+        }
+        const emptyEl = document.getElementById('trips-empty-state');
+        if (emptyEl) emptyEl.hidden = visibleCount > 0;
+      }
+
+      function clearScheduleTripErrors() {
+        ['trip-vehicle-select', 'trip-driver-select', 'trip-origin-input', 'trip-destination-input', 'trip-departure-input', 'trip-cargo-input'].forEach((id) => {
+          const el = document.getElementById(id);
+          const err = document.getElementById('err-' + id);
+          if (el) {
+            el.classList.remove('border-danger');
+            el.classList.add('border-border-strong');
+          }
+          if (err) err.hidden = true;
+        });
+      }
+
+      function updateScheduleResetState() {
+        const resetBtn = document.getElementById('trip-reset-btn');
+        if (!resetBtn) return;
+        const v = (document.getElementById('trip-vehicle-select')?.value || '').trim();
+        const d = (document.getElementById('trip-driver-select')?.value || '').trim();
+        const o = (document.getElementById('trip-origin-input')?.value || '').trim();
+        const dest = (document.getElementById('trip-destination-input')?.value || '').trim();
+        const dep = (document.getElementById('trip-departure-input')?.value || '').trim();
+        const cargo = (document.getElementById('trip-cargo-input')?.value || '').trim();
+        resetBtn.disabled = !(v && d && o && dest && dep && cargo);
+      }
+
+      function formatTime24To12(hhmm) {
+        if (!hhmm || !hhmm.includes(':')) return hhmm || '02:00 PM';
+        const [hStr, mStr] = hhmm.split(':');
+        let h = parseInt(hStr, 10);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${String(h).padStart(2, '0')}:${mStr} ${ampm}`;
+      }
+
+      const scheduleForm = document.getElementById('schedule-trip-form');
+      if (scheduleForm) {
+        scheduleForm.addEventListener('input', updateScheduleResetState);
+        scheduleForm.addEventListener('change', updateScheduleResetState);
+        scheduleForm.addEventListener('reset', () => setTimeout(updateScheduleResetState, 0));
+
+        scheduleForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          clearScheduleTripErrors();
+          const requiredIds = ['trip-vehicle-select', 'trip-driver-select', 'trip-origin-input', 'trip-destination-input', 'trip-departure-input', 'trip-cargo-input'];
+          let valid = true;
+          requiredIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el || !el.value.trim()) {
+              valid = false;
+              if (el) {
+                el.classList.remove('border-border-strong');
+                el.classList.add('border-danger');
+                const err = document.getElementById('err-' + id);
+                if (err) err.hidden = false;
+              }
+            }
+          });
+          if (!valid) {
+            showToast('info', 'Missing Required Fields', 'Please complete all highlighted dispatch fields.');
+            return;
+          }
+
+          const vehicle = document.getElementById('trip-vehicle-select').value;
+          const driver = document.getElementById('trip-driver-select').value;
+          const origin = document.getElementById('trip-origin-input').value.trim();
+          const destination = document.getElementById('trip-destination-input').value.trim();
+          const depRaw = document.getElementById('trip-departure-input').value.trim();
+          const depFormatted = formatTime24To12(depRaw);
+          const cargo = document.getElementById('trip-cargo-input').value.trim();
+          const notes = (document.getElementById('trip-notes-input')?.value || '').trim();
+          const ref = `TRP-2026-0${tripSeq}`;
+
+          useConfirm({
+            title: 'Schedule New Trip?',
+            message: `Create dispatch ${ref} (${vehicle} · ${driver}) to ${destination} at ${depFormatted}?`,
+            confirmLabel: 'Confirm & Schedule',
+            onConfirm: () => {
+              tripSeq += 1;
+              const grid = document.getElementById('trips-grid');
+              if (grid) {
+                const card = document.createElement('article');
+                card.setAttribute('data-trip-ref', ref);
+                card.setAttribute('data-trip-status', 'Scheduled');
+                card.setAttribute('data-trip-vehicle', vehicle);
+                card.setAttribute('data-trip-driver', driver);
+                card.setAttribute('data-trip-origin', origin);
+                card.setAttribute('data-trip-destination', destination);
+                card.setAttribute('data-trip-time', `Departs ${depFormatted}`);
+                card.setAttribute('data-trip-cargo', cargo);
+                card.setAttribute('data-trip-notes', notes);
+                card.className = 'bg-background border border-border rounded-md overflow-hidden flex flex-col hover:border-border-strong transition-colors duration-state-change';
+                card.innerHTML = `
+                  <div class="p-gutter-lg flex items-start justify-between gap-gutter-md">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">${ref}</span>
+                      </div>
+                      <h4 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy leading-tight mt-1">${origin.replace(' Main Depot', '')} → ${destination}</h4>
+                      <p data-trip-time-label class="font-mono text-label-sm text-on-surface-variant mt-1">Departs ${depFormatted}</p>
+                    </div>
+                    <span data-trip-status-pill class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm flex-shrink-0">Scheduled</span>
+                  </div>
+                  <a href="../gps-yolo-cartography/GpsYoloCartography.html?unit=${encodeURIComponent(vehicle.split(' · ')[0])}" aria-label="View ${origin.replace(' Main Depot', '')} to ${destination} route on GPS map" class="relative block h-32 w-full overflow-hidden border-t border-b border-border bg-surface-subtle group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8uBzoZ6jGbPeh5i4DexRD351_OKcVbgcQcx0qD5cWpXn7FJz3u2XeWfWUSs7f5dPd1gyfwZ3DdDRdPNhl_kGVYKh6Pwayn4haDQc1sULqjDAZWNfqW5RXCtj7IUnZyxK-DI2iQdiCyPH_tXz2Xh5AodlGWjDiAHZuxyWURWx_3o0L7K6uwg0glzSrKKFvHro-3sV_Qf59o1WRUkKSdu8AlvZWNtmLsmPs9nWrHWfxBDz_J80YltwdrUPVrw" alt="Route map from ${origin.replace(' Main Depot', '')} to ${destination}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/70 via-dark-navy/10 to-transparent"></div>
+                    <svg viewBox="0 0 400 128" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                      <path d="M 190 92 Q 210 58 242 36" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"/>
+                      <circle cx="190" cy="92" r="5" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>
+                      <circle cx="242" cy="36" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                    <div class="absolute top-2.5 left-3 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface/95 border border-border shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-warning"></span>
+                      <span class="font-mono text-label-sm text-dark-navy font-medium">Route · Planned</span>
+                    </div>
+                    <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                      <span class="font-mono text-label-sm text-white drop-shadow">Departs ${depFormatted}</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-navy/90 text-white font-label text-label-sm group-hover:bg-primary transition-colors">
+                        <i data-lucide="map-pin" class="w-3 h-3" aria-hidden="true"></i>
+                        <span>Open Map</span>
+                      </span>
+                    </div>
+                  </a>
+                  <div class="px-gutter-lg pb-gutter-lg pt-gutter-md grid grid-cols-2 gap-gutter-sm text-body-sm">
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Vehicle</p>
+                      <p data-trip-vehicle-label class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">${vehicle}</p>
+                    </div>
+                    <div>
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Driver</p>
+                      <p data-trip-driver-label class="font-body text-body-sm text-on-surface font-medium mt-0.5">${driver}</p>
+                    </div>
+                    <div class="col-span-2">
+                      <p class="font-label text-label-sm text-on-surface-variant uppercase">Cargo / Waybill</p>
+                      <p data-trip-cargo-label class="font-body text-body-sm text-on-surface-variant mt-0.5">${cargo}</p>
+                    </div>
+                  </div>
+                  <footer data-trip-actions class="mt-auto px-gutter-lg py-gutter-md bg-surface border-t border-border flex items-center justify-end gap-gutter-sm">
+                    <button type="button" onclick="FleetUI.openTripDrawer(this.closest('article'))" class="px-gutter-md py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant transition-colors duration-state-change">Details</button>
+                    <button type="button" data-trip-primary-btn onclick="FleetUI.confirmCancelTrip(this.closest('article'))" class="px-gutter-md py-gutter-xs rounded border border-danger text-danger-dark bg-surface hover:bg-danger-container font-label text-label-md transition-colors duration-state-change">Cancel</button>
+                  </footer>
+                `;
+                grid.prepend(card);
+              }
+              const schedKpi = document.getElementById('kpi-scheduled-count');
+              if (schedKpi) schedKpi.textContent = String((parseInt(schedKpi.textContent, 10) || 8) + 1);
+              scheduleForm.reset();
+              clearScheduleTripErrors();
+              syncCustomSelects();
+              updateScheduleResetState();
+              filterTrips();
+              const dlg = document.getElementById('schedule-trip-modal');
+              if (dlg && dlg.open) dlg.close();
+              showToast('success', 'Trip Scheduled', `${ref} assigned to ${driver} (${vehicle}).`);
+            }
+          });
+        });
+      }
+
+      return {
+        initCustomSelects,
+        closeCustomSelects,
+        filterTrips,
+        clearScheduleTripErrors,
+        openScheduleTripModal: () => {
+          clearScheduleTripErrors();
+          updateScheduleResetState();
+          const dlg = document.getElementById('schedule-trip-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        closeScheduleTripModal: () => {
+          closeCustomSelects();
+          const dlg = document.getElementById('schedule-trip-modal');
+          if (dlg && dlg.open) dlg.close();
+        },
+        openTripDrawer: (card) => {
+          if (!card) return;
+          activeTripCard = card;
+          const ref = card.getAttribute('data-trip-ref') || '';
+          const status = card.getAttribute('data-trip-status') || 'Ongoing';
+          const vehicle = card.getAttribute('data-trip-vehicle') || '';
+          const driver = card.getAttribute('data-trip-driver') || '';
+          const origin = card.getAttribute('data-trip-origin') || 'Valenzuela Main Depot';
+          const destination = card.getAttribute('data-trip-destination') || '';
+          const cargo = card.getAttribute('data-trip-cargo') || '';
+          const notes = card.getAttribute('data-trip-notes') || '';
+
+          document.getElementById('drawer-trip-title').textContent = ref;
+          document.getElementById('drawer-trip-route-subtitle').textContent = `${origin} → ${destination}`;
+          const badge = document.getElementById('drawer-trip-status-badge');
+          if (badge) {
+            badge.textContent = status;
+            badge.className = statusPillClasses(status);
+          }
+
+          document.getElementById('drawer-trip-vehicle').value = vehicle;
+          document.getElementById('drawer-trip-driver').value = driver;
+          document.getElementById('drawer-trip-origin').value = origin;
+          document.getElementById('drawer-trip-destination').value = destination;
+          document.getElementById('drawer-trip-status').value = status;
+          document.getElementById('drawer-trip-cargo').value = cargo;
+          document.getElementById('drawer-trip-notes').value = notes;
+          syncCustomSelects();
+
+          const dlg = document.getElementById('trip-detail-drawer');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        closeTripDrawer: () => {
+          closeCustomSelects();
+          const dlg = document.getElementById('trip-detail-drawer');
+          if (dlg && dlg.open) dlg.close();
+        },
+        saveTripDrawer: (e) => {
+          e.preventDefault();
+          const ref = document.getElementById('drawer-trip-title').textContent;
+          const vehicle = document.getElementById('drawer-trip-vehicle').value;
+          const driver = document.getElementById('drawer-trip-driver').value;
+          const origin = document.getElementById('drawer-trip-origin').value.trim();
+          const destination = document.getElementById('drawer-trip-destination').value.trim();
+          const status = document.getElementById('drawer-trip-status').value;
+          const cargo = document.getElementById('drawer-trip-cargo').value.trim();
+          const notes = document.getElementById('drawer-trip-notes').value.trim();
+
+          useConfirm({
+            title: 'Save Dispatch Changes?',
+            message: `Update ${ref} (${status} · ${vehicle} · ${driver})?`,
+            confirmLabel: 'Save Changes',
+            onConfirm: () => {
+              if (activeTripCard) {
+                activeTripCard.setAttribute('data-trip-vehicle', vehicle);
+                activeTripCard.setAttribute('data-trip-driver', driver);
+                activeTripCard.setAttribute('data-trip-origin', origin);
+                activeTripCard.setAttribute('data-trip-destination', destination);
+                activeTripCard.setAttribute('data-trip-cargo', cargo);
+                activeTripCard.setAttribute('data-trip-notes', notes);
+                const h4 = activeTripCard.querySelector('h4');
+                const vEl = activeTripCard.querySelector('[data-trip-vehicle-label]');
+                const dEl = activeTripCard.querySelector('[data-trip-driver-label]');
+                const cEl = activeTripCard.querySelector('[data-trip-cargo-label]');
+                if (h4) h4.textContent = `${origin.replace(' Main Depot', '')} → ${destination}`;
+                if (vEl) vEl.textContent = vehicle;
+                if (dEl) dEl.textContent = driver;
+                if (cEl) cEl.textContent = cargo;
+                applyTripStatus(activeTripCard, status);
+              }
+              const dlg = document.getElementById('trip-detail-drawer');
+              if (dlg && dlg.open) dlg.close();
+              showToast('success', 'Dispatch Updated', `${ref} changes have been saved.`);
+            }
+          });
+        },
+        confirmCompleteTrip: (cardOrRef) => {
+          const card = typeof cardOrRef === 'string' ? null : cardOrRef;
+          const ref = card ? (card.getAttribute('data-trip-ref') || 'Trip') : cardOrRef;
+          useConfirm({
+            title: 'Complete Trip?',
+            message: `Mark ${ref} as completed and log arrival?`,
+            confirmLabel: 'Complete Trip',
+            onConfirm: () => {
+              if (card) applyTripStatus(card, 'Completed', 'Completed just now');
+              const compKpi = document.getElementById('kpi-completed-count');
+              if (compKpi) compKpi.textContent = String((parseInt(compKpi.textContent, 10) || 128) + 1);
+              showToast('success', 'Trip Completed', `${ref} marked completed.`);
+            }
+          });
+        },
+        confirmCancelTrip: (cardOrRef) => {
+          const card = typeof cardOrRef === 'string' ? null : cardOrRef;
+          const ref = card ? (card.getAttribute('data-trip-ref') || 'Trip') : cardOrRef;
+          useConfirm({
+            title: 'Cancel Trip?',
+            message: `Cancel dispatch ${ref}? This will free the assigned vehicle and driver.`,
+            confirmLabel: 'Cancel Trip',
+            variant: 'danger',
+            onConfirm: () => {
+              if (card) applyTripStatus(card, 'Cancelled', 'Cancelled just now');
+              const cancKpi = document.getElementById('kpi-cancelled-count');
+              if (cancKpi) cancKpi.textContent = String((parseInt(cancKpi.textContent, 10) || 2) + 1);
+              showToast('success', 'Trip Cancelled', `${ref} was cancelled.`);
+            }
+          });
+        },
+        toggleAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (!dlg) return;
+          const willOpen = dlg.hidden;
+          dlg.hidden = !willOpen;
+          if (backdrop) backdrop.hidden = !willOpen;
+          if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        },
+        openProfileSettings: () => {
+          const dlg = document.getElementById('profile-settings-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        saveProfileSettings: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('profile-name-input').value.trim();
+          const role = document.getElementById('profile-role-input').value.trim();
+          const footer = document.querySelector('.sidebar-footer .sidebar-label');
+          if (footer && name && role) {
+            const ps = footer.querySelectorAll('p');
+            if (ps[0]) ps[0].textContent = name;
+            if (ps[1]) ps[1].textContent = role;
+          }
+          const menuTitle = document.getElementById('account-menu-title');
+          if (menuTitle && name) menuTitle.textContent = name;
+          document.getElementById('profile-settings-modal').close();
+          FleetUI.showToast('success', 'Profile Updated', 'Your personal profile settings have been saved.');
+        },
+        closeAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (dlg) dlg.hidden = true;
+          if (backdrop) backdrop.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        },
+        showToast,
+        openDrawer: () => document.getElementById('mobile-drawer').showModal(),
+        toggleSidebar: () => {
+          const s = document.getElementById('app-sidebar');
+          const next = s.getAttribute('data-collapsed') !== 'true';
+          s.setAttribute('data-collapsed', next ? 'true' : 'false');
+          const icon = document.getElementById('sidebar-collapse-icon');
+          if (icon) icon.setAttribute('data-lucide', next ? 'panel-left-open' : 'panel-left-close');
+          if (window.lucide) lucide.createIcons();
+          try { localStorage.setItem('fleetcore_sidebar_collapsed', next ? '1' : '0'); } catch (_) {}
+        },
+        confirmLogout: () => useConfirm({ title: 'Log Out?', message: 'Sign out of your account?', confirmLabel: 'Log Out', onConfirm: () => showToast('info', 'Signed Out', 'Session closed.') })
+      };
+    })();
+    document.addEventListener('click', (e) => {
+      const dlg = document.getElementById('account-menu-modal');
+      const btn = document.getElementById('account-menu-btn');
+      if (dlg && !dlg.hidden && !dlg.contains(e.target) && btn && !btn.contains(e.target)) {
+        FleetUI.closeAccountMenu();
+      }
+      if (!e.target.closest || !e.target.closest('[data-custom-select]')) {
+        FleetUI.closeCustomSelects();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        FleetUI.closeAccountMenu();
+        FleetUI.closeCustomSelects();
+      }
+    });
+    window.addEventListener('resize', () => FleetUI.closeCustomSelects());
+    window.addEventListener('scroll', () => FleetUI.closeCustomSelects(), { passive: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('fleetcore_sidebar_collapsed') === '1') {
+          document.getElementById('app-sidebar').setAttribute('data-collapsed', 'true');
+          const icon = document.getElementById('sidebar-collapse-icon');
+          if (icon) icon.setAttribute('data-lucide', 'panel-left-open');
+        }
+      } catch (_) {}
+      const sidebarEl = document.getElementById('app-sidebar');
+      if (sidebarEl) {
+        sidebarEl.addEventListener('wheel', (e) => {
+          const nav = sidebarEl.querySelector('nav');
+          if (!nav || !nav.contains(e.target) || nav.scrollHeight <= nav.clientHeight + 2) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const atTop = nav.scrollTop <= 0 && e.deltaY < 0;
+          const atBottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 2 && e.deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, { passive: false });
+      }
+
+      let is24h = false;
+      try { is24h = localStorage.getItem('fleetcore_time_format') === '24h'; } catch (_) {}
+      document.querySelectorAll('[data-time-iso]').forEach((el) => {
+        const dt = new Date(el.getAttribute('data-time-iso'));
+        if (isNaN(dt.getTime())) return;
+        el.textContent = dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: !is24h });
+      });
+      try {
+        const savedPhoto = localStorage.getItem('fleetcore_profile_photo');
+        document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+          const init = img.parentElement && img.parentElement.querySelector('[data-profile-initials]');
+          if (savedPhoto === 'none') {
+            img.hidden = true;
+            if (init) init.hidden = false;
+          } else if (savedPhoto && savedPhoto.startsWith('data:image/')) {
+            img.src = savedPhoto;
+            img.hidden = false;
+            if (init) init.hidden = true;
+          }
+        });
+      } catch (_) {}
+
+      const scheduleBtn = document.getElementById('schedule-trip-btn');
+      const floatingScheduleBtn = document.getElementById('floating-schedule-trip-btn');
+      if (scheduleBtn && floatingScheduleBtn) {
+        let hideTimer;
+        const scheduleHide = () => {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { floatingScheduleBtn.hidden = true; }, 2500);
+        };
+        const updateFloatingBtn = (fromScroll = false) => {
+          const pastHeader = scheduleBtn.getBoundingClientRect().bottom <= 64;
+          if (!pastHeader) {
+            clearTimeout(hideTimer);
+            floatingScheduleBtn.hidden = true;
+            return;
+          }
+          if (fromScroll) {
+            floatingScheduleBtn.hidden = false;
+            scheduleHide();
+          }
+        };
+        floatingScheduleBtn.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        floatingScheduleBtn.addEventListener('mouseleave', () => {
+          if (!floatingScheduleBtn.hidden) scheduleHide();
+        });
+        floatingScheduleBtn.addEventListener('focusin', () => clearTimeout(hideTimer));
+        floatingScheduleBtn.addEventListener('focusout', () => {
+          if (!floatingScheduleBtn.hidden) scheduleHide();
+        });
+        window.addEventListener('scroll', () => updateFloatingBtn(true), { passive: true });
+        updateFloatingBtn(false);
+      }
+
+      FleetUI.initCustomSelects();
+      FleetUI.filterTrips();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

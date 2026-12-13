@@ -1,0 +1,1064 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management — FleetCore PH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7e3461320aa318===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141619',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FEF6E7',
+        'on-primary-container': '#141619',
+        'dark-navy': '#141619',
+        'on-dark-navy': '#F5C451',
+        'accent-green': '#15803D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-dark': '#991B1B',
+        'on-danger-dark': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'warning': '#D99B26',
+        'on-warning': '#141619',
+        'warning-container': '#FEF6E7',
+        'on-warning-container': '#784F00',
+        'background': '#F4F1EA',
+        'on-background': '#1A1C20',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C20',
+        'surface-subtle': '#EDE9E0',
+        'on-surface-subtle': '#2E323A',
+        'on-surface-variant': '#5B606B',
+        'muted-text': '#787C87',
+        'border': '#DFDBD2',
+        'border-strong': '#C7C1B5',
+        'scrim': '#141619',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+        'toast-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scrollbar-gutter: stable; }
+    html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+    dialog { overscroll-behavior: contain; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(20, 22, 25, 0.72); }
+    dialog[open] { animation: modalIn 180ms cubic-bezier(0.2, 0, 0, 1); }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.97) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-enter { animation: toastIn 200ms cubic-bezier(0.2, 0, 0, 1); }
+
+
+    /* Overlay / Auto-hiding Scrollbar */
+    .overlay-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+    .overlay-scroll:hover,
+    .overlay-scroll:focus-within,
+    .overlay-scroll.is-scrolling {
+      scrollbar-color: #CBD5E1 transparent;
+    }
+    .overlay-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .overlay-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .overlay-scroll::-webkit-scrollbar-thumb {
+      background-color: transparent;
+      border-radius: 9999px;
+    }
+    .overlay-scroll:hover::-webkit-scrollbar-thumb,
+    .overlay-scroll:focus-within::-webkit-scrollbar-thumb,
+    .overlay-scroll.is-scrolling::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+    }
+    .overlay-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #8995A7;
+    }
+
+    /* Collapsible Sidebar State */
+    #app-sidebar[data-collapsed="true"] {
+      width: 5rem;
+    }
+    #app-sidebar[data-collapsed="true"] .sidebar-label,
+    #app-sidebar[data-collapsed="true"] #sidebar-collapse-btn,
+    #app-sidebar[data-collapsed="true"] .sidebar-footer {
+      display: none;
+    }
+    #app-sidebar[data-collapsed="true"] .sidebar-header {
+      justify-content: center;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    #app-sidebar[data-collapsed="true"] nav a {
+      justify-content: center;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    @media (min-width: 1024px) {
+      #app-sidebar[data-collapsed="true"] + div.flex-1 {
+        padding-left: 5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overlay-scroll">
+
+  <div class="min-h-screen flex bg-background">
+
+    <!-- Persistent Collapsible Desktop Sidebar -->
+    <aside id="app-sidebar" data-collapsed="false" class="overscroll-contain hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 w-64 flex-shrink-0 bg-dark-navy border-r border-on-surface-subtle">
+      <div class="flex-1 min-h-0 flex flex-col">
+      <div class="sidebar-header h-16 px-gutter-lg flex items-center justify-between gap-gutter-sm border-b border-on-surface-subtle">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="if (document.getElementById(&#39;app-sidebar&#39;).getAttribute(&#39;data-collapsed&#39;) === &#39;true&#39;) FleetUI.toggleSidebar();" aria-label="Golden Choice" class="flex-shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-9 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+          </button>
+          <div class="sidebar-label min-w-0">
+            <p class="font-headline font-bold italic text-title-md tracking-tight leading-none uppercase text-on-dark-navy">
+              Golden Choice
+            </p>
+          </div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" onclick="FleetUI.toggleSidebar()" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-dark-navy hover:bg-on-surface-subtle hover:text-surface transition-colors duration-state-change flex-shrink-0">
+          <i id="sidebar-collapse-icon" data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="overscroll-contain overlay-scroll flex-1 px-gutter-md py-gutter-lg space-y-gutter-lg overflow-y-auto">
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Main</p>
+          <div class="space-y-gutter-xs">
+            <a href="../dashboard/Dashboard.html" title="Dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Dashboard</span>
+            </a>
+            <a href="../gps-yolo-cartography/GpsYoloCartography.html" title="GPS Monitoring" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">GPS Monitoring</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Fleet Management</p>
+          <div class="space-y-gutter-xs">
+            <a href="../vehicles/Vehicles.html" title="Vehicles" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="car" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Vehicles</span>
+            </a>
+            <a href="../drivers/Drivers.html" title="Drivers" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="id-card" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Drivers</span>
+            </a>
+            <a href="../trips/Trips.html" title="Trips" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="route" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Trips</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Operations</p>
+          <div class="space-y-gutter-xs">
+            <a href="../fuel-management/FuelManagement.html" title="Fuel Management" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="fuel" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Fuel Management</span>
+            </a>
+            <a href="../maintenance/Maintenance.html" title="Maintenance" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="wrench" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Maintenance</span>
+            </a>
+            <a href="../deliveries/Deliveries.html" title="Deliveries" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="package-check" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Deliveries</span>
+            </a>
+            <a href="../expenses/Expenses.html" title="Expenses" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="receipt" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Expenses</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Analytics</p>
+          <div class="space-y-gutter-xs">
+            <a href="../reports/Reports.html" title="Reports" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Reports</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Administration</p>
+          <div class="space-y-gutter-xs">
+            <a href="../user-management/UserManagement.html" aria-current="page" title="User Management" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-warning text-on-warning font-semibold">
+              <i data-lucide="users" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">User Management</span>
+            </a>
+            <a href="../activity-logs/ActivityLogs.html" title="Activity Logs" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle hover:text-on-dark-navy transition-colors duration-state-change">
+              <i data-lucide="history" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Activity Logs</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer px-gutter-lg py-gutter-md border-t border-on-surface-subtle">
+        <div class="sidebar-label min-w-0">
+          <p class="font-label text-label-lg text-on-dark-navy leading-tight">Carlos Mendoza</p>
+          <p class="font-label text-label-sm text-border-strong leading-tight">Admin</p>
+        </div>
+      </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-64">
+
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="FleetUI.openDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface hover:bg-surface-subtle">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">User Management</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-64">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+            <input type="search" placeholder="Search users by name or email..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" onclick="FleetUI.showToast(&#39;info&#39;, &#39;3 Active Alerts&#39;, &#39;2 overdue maintenance schedules and 1 offline GPS unit.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface-variant hover:bg-surface-subtle">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger-dark text-on-danger-dark text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label overflow-hidden" title="Carlos Mendoza · Admin"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+            <div class="relative">
+              <button type="button" id="account-menu-btn" onclick="FleetUI.toggleAccountMenu()" aria-label="Account menu" aria-expanded="false" aria-controls="account-menu-modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+
+              <!-- Account Menu Backdrop & Modal (Settings, History, Log Out) -->
+              <div id="account-menu-backdrop" hidden onclick="FleetUI.closeAccountMenu()" class="fixed inset-0 bg-dark-navy/45 backdrop-blur-[2px] z-40"></div>
+              <div id="account-menu-modal" role="dialog" aria-labelledby="account-menu-title" hidden class="absolute right-0 mt-gutter-sm w-64 bg-surface opacity-100 text-on-surface border border-border rounded-md shadow-xl z-50 overflow-hidden">
+                <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between gap-gutter-sm bg-background">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label flex-shrink-0 overflow-hidden"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+                    <div class="min-w-0">
+                      <p id="account-menu-title" class="font-title text-title-sm text-dark-navy leading-tight">Carlos Mendoza</p>
+                      <p class="font-label text-label-sm text-on-surface-variant">Admin · Golden Choice</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="FleetUI.closeAccountMenu()" aria-label="Close account menu" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="p-gutter-xs divide-y divide-border">
+                  <div class="pb-gutter-xs space-y-0.5">
+                    <a href="../profile-settings/ProfileSettings.html" onclick="FleetUI.closeAccountMenu()" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change text-left">
+                      <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">Settings</p>
+                        <p class="text-label-sm text-on-surface-variant">Manage your profile &amp; password</p>
+                      </div>
+                    </a>
+                    <a href="../activity-logs/ActivityLogs.html" onclick="FleetUI.closeAccountMenu()" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                      <i data-lucide="history" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">History</p>
+                        <p class="text-label-sm text-on-surface-variant">Activity logs &amp; audit trail</p>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="pt-gutter-xs">
+                    <button type="button" onclick="FleetUI.closeAccountMenu(); FleetUI.confirmLogout();" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-danger-dark hover:bg-danger-container transition-colors duration-state-change text-left">
+                      <i data-lucide="log-out" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+                      <span>Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-gutter-lg lg:p-page-margin pb-24 space-y-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- Page Heading & Interactive Actions -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-navy">User Accounts &amp; Role Access</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+              Manage Admin and Staff accounts with standardized activation, deactivation, and deletion confirmations.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="FleetUI.showToast(&#39;success&#39;, &#39;Operation Successful&#39;, &#39;User permissions synced with Firebase Auth.&#39;)" class="px-gutter-md py-gutter-sm rounded bg-surface border border-border-strong text-label-md text-on-surface hover:bg-surface-subtle">Sync Auth</button>
+            <button id="add-user-btn" type="button" onclick="FleetUI.openAddUserModal()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy transition-colors duration-state-change">
+              <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Add User</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Dynamic AlertDialog Slot (e.g. Self-Deactivation Guard) -->
+        <div id="user-alert-slot" hidden></div>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Total Accounts</span>
+            <p id="kpi-total-users" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">3</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">1 Admin · 2 Staff</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Active Users</span>
+            <p id="kpi-active-users" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">2</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Verified in last 24h</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Inactive Accounts</span>
+            <p id="kpi-inactive-users" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">1</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Suspended access</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">2FA Enforcement</span>
+            <p class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">100%</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Admin &amp; Dispatchers</p>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-8 bg-surface border border-border rounded-md p-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Role &amp; Permission Coverage</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Access distribution across operational modules</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-background border border-border font-mono text-label-sm text-on-surface-variant">RBAC Enabled</span>
+            </div>
+            <div class="mt-gutter-lg space-y-gutter-md">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <span class="font-title text-title-sm text-dark-navy">Admin · Full System &amp; Financial Control</span>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">1 account (33%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 33%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <span class="font-title text-title-sm text-dark-navy">Staff · Dispatch, Fuel &amp; Maintenance Operations</span>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">2 accounts (67%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-accent-green" style="width: 67%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-surface border border-border rounded-md p-gutter-xl flex flex-col justify-between">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Security Guardrails</h3>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Active account protection policies</p>
+              <div class="mt-gutter-lg space-y-gutter-sm">
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-sm text-dark-navy">Self-Deactivation Guard</span>
+                  <span class="font-mono text-label-sm font-semibold text-on-success-container">Active</span>
+                </div>
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-sm text-dark-navy">Session Timeout</span>
+                  <span class="font-mono text-label-sm font-semibold text-dark-navy">8 hours</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- User Management Table -->
+        <section class="bg-surface border border-border rounded-md overflow-hidden">
+          <div class="px-gutter-xl py-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">User Directory</h3>
+              <p id="user-count-label" class="font-label text-label-sm text-on-surface-variant mt-0.5">Showing 3 of 3 accounts</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-full sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                <input id="user-search-input" type="search" oninput="FleetUI.filterUsers()" placeholder="Filter name or email..." aria-label="Filter user accounts" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+              </div>
+              <div class="w-40">
+                <select id="user-status-filter" onchange="FleetUI.filterUsers()" aria-label="Filter by account status" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-xs text-body-sm text-on-surface">
+                  <option value="All">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-background border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Name</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Email</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Role</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Account Status</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Last Login</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="user-table-body" class="divide-y divide-border">
+                <tr class="hover:bg-background transition-colors duration-state-change" data-user-row data-name="Carlos Mendoza (You)" data-email="carlos.mendoza@fleetcore.ph" data-status="Active">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-navy">Carlos Mendoza (You)</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">carlos.mendoza@fleetcore.ph</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Admin</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">2026-12-13 08:15</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <button type="button" onclick="FleetUI.warnSelfDeactivate()" class="px-gutter-sm py-gutter-xs rounded border border-border-strong text-label-md text-on-surface hover:bg-surface-subtle">Deactivate</button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-background transition-colors duration-state-change" data-user-row data-name="Elena Cruz" data-email="elena.cruz@fleetcore.ph" data-status="Active">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-navy">Elena Cruz</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">elena.cruz@fleetcore.ph</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md">Staff</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">2026-12-12 17:40</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right space-x-gutter-xs">
+                    <button type="button" onclick="FleetUI.confirmDeactivate(&#39;Elena Cruz&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-border-strong text-label-md text-on-surface hover:bg-surface-subtle">Deactivate</button>
+                    <button type="button" onclick="FleetUI.confirmDeleteUser(&#39;Elena Cruz&#39;, this)" aria-label="Delete Elena Cruz" class="inline-flex items-center justify-center w-8 h-8 rounded text-danger-dark hover:bg-danger-container">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-background transition-colors duration-state-change" data-user-row data-name="Paolo Reyes" data-email="paolo.reyes@fleetcore.ph" data-status="Inactive">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-navy">Paolo Reyes</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">paolo.reyes@fleetcore.ph</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md">Staff</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-md">Inactive</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">2026-11-28 14:05</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right space-x-gutter-xs">
+                    <button type="button" onclick="FleetUI.confirmActivate(&#39;Paolo Reyes&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary hover:bg-dark-navy text-label-md">Activate</button>
+                    <button type="button" onclick="FleetUI.confirmDeleteUser(&#39;Paolo Reyes&#39;, this)" aria-label="Delete Paolo Reyes" class="inline-flex items-center justify-center w-8 h-8 rounded text-danger-dark hover:bg-danger-container">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Standardized Confirmation Modal -->
+  <dialog id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <div id="confirm-icon-wrap" class="flex-shrink-0 w-10 h-10 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center">
+          <i id="confirm-icon" data-lucide="user-x" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h2 id="confirm-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Deactivate Account?</h2>
+          <p id="confirm-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Are you sure you want to deactivate this account? The user will no longer be able to access the system.</p>
+        </div>
+      </div>
+      <button type="button" id="confirm-close-btn" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <footer class="flex items-center justify-end gap-gutter-md pt-gutter-lg border-t border-border">
+      <button type="button" id="confirm-cancel-btn" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+      <button type="button" id="confirm-ok-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-danger-dark text-on-danger-dark hover:bg-on-danger-container font-label text-label-lg">
+        <span id="confirm-ok-label">Deactivate</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+    <!-- Profile Settings Modal -->
+  <dialog id="profile-settings-modal" aria-labelledby="profile-settings-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="profile-settings-title" class="font-headline text-headline-md text-dark-navy">Profile Settings</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Update your personal details and account password.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" aria-label="Close profile settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form onsubmit="FleetUI.saveProfileSettings(event)" class="space-y-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="profile-name-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name</label>
+          <input id="profile-name-input" type="text" value="Carlos Mendoza" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+        <div>
+          <label for="profile-role-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Position</label>
+          <input id="profile-role-input" type="text" value="Admin" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+      <div>
+        <label for="profile-email-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Email Address</label>
+        <input id="profile-email-input" type="email" value="carlos.mendoza@goldenchoice.ph" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-phone-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Contact Number</label>
+        <input id="profile-phone-input" type="tel" value="+63 917 555 0142" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-password-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">New Password (optional)</label>
+        <input id="profile-password-input" type="password" placeholder="Leave blank to keep current password" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Save Profile</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 mr-auto min-h-screen w-72 bg-surface text-on-surface border-r border-border shadow-xl p-gutter-lg">
+    <header class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-border">
+      <h2 id="mobile-drawer-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">FleetCore PH</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Dashboard</a>
+      <a href="../vehicles/Vehicles.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-subtle font-label text-label-lg">Vehicles</a>
+      <a href="../user-management/UserManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">User Management</a>
+    </nav>
+  </dialog>
+
+  <!-- Add User Modal -->
+  <dialog id="add-user-modal" aria-labelledby="add-user-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="add-user-title" class="font-headline text-headline-md text-dark-navy">Add User Account</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Create a new Admin or Staff account for Golden Choice.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;add-user-modal&#39;).close()" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form id="add-user-form" onsubmit="FleetUI.submitAddUser(event)" oninput="FleetUI.updateAddUserResetState()" class="space-y-gutter-md">
+      <div>
+        <label for="new-user-name" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name</label>
+        <input id="new-user-name" type="text" required placeholder="e.g. Marco Navarro" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="new-user-email" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Email Address</label>
+        <input id="new-user-email" type="email" required placeholder="marco.navarro@fleetcore.ph" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="new-user-role" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Role</label>
+        <select id="new-user-role" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          <option value="Staff">Staff</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+      <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-border">
+        <button id="add-user-reset-btn" type="button" disabled onclick="FleetUI.resetAddUserForm()" class="px-gutter-md py-gutter-sm rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle disabled:opacity-40 disabled:cursor-not-allowed font-label text-label-lg">Reset</button>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="document.getElementById(&#39;add-user-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Create User</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Floating Add User Button (shown when scrolled) -->
+  <button id="floating-add-user-btn" type="button" hidden onclick="FleetUI.openAddUserModal()" aria-label="Add User" class="fixed bottom-6 right-6 z-30 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-dark-navy shadow-xl border border-dark-navy/15 transition-all duration-200">
+    <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+    <span class="font-label text-label-lg">Add User</span>
+  </button>
+
+  <!-- Centralized Toast Container -->
+  <div id="toast-container" aria-live="polite" class="fixed top-4 inset-x-4 sm:inset-x-auto sm:top-5 sm:right-5 sm:w-96 z-50 flex flex-col gap-gutter-md pointer-events-none"></div>
+
+  <script>
+    const FleetUI = (() => {
+      let lastFocused = null;
+      let isSubmitting = false;
+      let activeOnConfirm = null;
+
+      const modal = document.getElementById('confirm-modal');
+      const titleEl = document.getElementById('confirm-title');
+      const descEl = document.getElementById('confirm-desc');
+      const iconWrap = document.getElementById('confirm-icon-wrap');
+      const iconEl = document.getElementById('confirm-icon');
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const okLabel = document.getElementById('confirm-ok-label');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const closeBtn = document.getElementById('confirm-close-btn');
+      const toastContainer = document.getElementById('toast-container');
+
+      function closeConfirm() {
+        if (isSubmitting) return;
+        modal.close();
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+      cancelBtn.addEventListener('click', closeConfirm);
+      closeBtn.addEventListener('click', closeConfirm);
+
+      okBtn.addEventListener('click', async () => {
+        if (isSubmitting || !activeOnConfirm) return;
+        isSubmitting = true;
+        okBtn.disabled = true;
+        cancelBtn.disabled = true;
+        const prev = okLabel.textContent;
+        okLabel.textContent = 'Processing...';
+        try {
+          await activeOnConfirm();
+          isSubmitting = false;
+          okBtn.disabled = false;
+          cancelBtn.disabled = false;
+          okLabel.textContent = prev;
+          modal.close();
+          if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+        } catch (err) {
+          isSubmitting = false;
+          okBtn.disabled = false;
+          cancelBtn.disabled = false;
+          okLabel.textContent = prev;
+          showToast('error', 'Something Went Wrong', err.message || 'Please try again.');
+        }
+      });
+
+      function useConfirm({ title, message, confirmLabel = 'Confirm', variant = 'primary', icon = 'help-circle', onConfirm }) {
+        lastFocused = document.activeElement;
+        titleEl.textContent = title;
+        descEl.textContent = message;
+        okLabel.textContent = confirmLabel;
+        activeOnConfirm = onConfirm;
+        if (variant === 'danger') {
+          iconWrap.className = 'flex-shrink-0 w-10 h-10 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center';
+          okBtn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-danger-dark text-on-danger-dark hover:bg-on-danger-container font-label text-label-lg';
+        } else {
+          iconWrap.className = 'flex-shrink-0 w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center';
+          okBtn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg';
+        }
+        iconEl.setAttribute('data-lucide', icon);
+      try {
+        const savedPhoto = localStorage.getItem('fleetcore_profile_photo');
+        document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+          const init = img.parentElement && img.parentElement.querySelector('[data-profile-initials]');
+          if (savedPhoto === 'none') {
+            img.hidden = true;
+            if (init) init.hidden = false;
+          } else if (savedPhoto && savedPhoto.startsWith('data:image/')) {
+            img.src = savedPhoto;
+            img.hidden = false;
+            if (init) init.hidden = true;
+          }
+        });
+      } catch (_) {}
+if (window.lucide) lucide.createIcons();
+        modal.showModal();
+      }
+
+      function showToast(type, title, description) {
+        const styles = {
+          success: { wrap: 'bg-success-container text-success', bar: 'bg-accent-green', icon: 'check-circle-2', role: 'status' },
+          error:   { wrap: 'bg-danger-container text-danger-dark', bar: 'bg-danger', icon: 'alert-circle', role: 'alert' },
+          warning: { wrap: 'bg-warning-container text-on-warning-container', bar: 'bg-warning', icon: 'alert-triangle', role: 'status' },
+          info:    { wrap: 'bg-primary-container text-primary', bar: 'bg-primary', icon: 'info', role: 'status' }
+        };
+        const cfg = styles[type] || styles.info;
+        const duration = type === 'error' ? 6500 : 4500;
+        const toast = document.createElement('div');
+        toast.setAttribute('role', cfg.role);
+        toast.className = 'toast-enter pointer-events-auto relative overflow-hidden bg-surface border border-border rounded shadow-lg p-gutter-lg flex items-start gap-gutter-md';
+        toast.innerHTML = `
+          <div class="w-8 h-8 rounded-full ${cfg.wrap} flex items-center justify-center flex-shrink-0">
+            <i data-lucide="${cfg.icon}" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title-sm text-on-surface">${title}</p>
+            ${description ? `<p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">${description}</p>` : ''}
+          </div>
+          <button type="button" aria-label="Dismiss feedback" class="inline-flex items-center justify-center w-6 h-6 rounded text-on-surface-variant hover:bg-surface-subtle">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <div class="absolute bottom-0 left-0 h-1 w-full ${cfg.bar}"></div>
+        `;
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        toastContainer.prepend(toast);
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { if (toast.isConnected) toast.remove(); }, duration);
+      }
+
+      function applySidebarState(collapsed) {
+        const sidebar = document.getElementById('app-sidebar');
+        const btn = document.getElementById('sidebar-collapse-btn');
+        const icon = document.getElementById('sidebar-collapse-icon');
+        if (!sidebar || !btn || !icon) return;
+        sidebar.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        btn.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        icon.setAttribute('data-lucide', collapsed ? 'panel-left-open' : 'panel-left-close');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      return {
+        filterUsers: () => {
+          const q = (document.getElementById('user-search-input')?.value || '').trim().toLowerCase();
+          const st = document.getElementById('user-status-filter')?.value || 'All';
+          const rows = Array.from(document.querySelectorAll('[data-user-row]'));
+          let visible = 0;
+          rows.forEach((row) => {
+            const hay = `${row.dataset.name} ${row.dataset.email}`.toLowerCase();
+            const matchQ = !q || hay.includes(q);
+            const matchS = st === 'All' || row.dataset.status === st;
+            const show = matchQ && matchS;
+            row.hidden = !show;
+            if (show) visible += 1;
+          });
+          const lbl = document.getElementById('user-count-label');
+          if (lbl) lbl.textContent = `Showing ${visible} of ${rows.length} accounts`;
+        },
+        openAddUserModal: () => {
+          FleetUI.updateAddUserResetState();
+          document.getElementById('add-user-modal').showModal();
+        },
+        updateAddUserResetState: () => {
+          const n = document.getElementById('new-user-name')?.value.trim();
+          const em = document.getElementById('new-user-email')?.value.trim();
+          const btn = document.getElementById('add-user-reset-btn');
+          if (btn) btn.disabled = !(n && em);
+        },
+        resetAddUserForm: () => {
+          document.getElementById('add-user-form').reset();
+          FleetUI.updateAddUserResetState();
+        },
+        submitAddUser: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('new-user-name').value.trim();
+          const email = document.getElementById('new-user-email').value.trim();
+          const role = document.getElementById('new-user-role').value;
+          document.getElementById('add-user-modal').close();
+          useConfirm({
+            title: 'Create User Account?',
+            message: `Provision ${role} access for ${name} (${email})?`,
+            confirmLabel: 'Create User',
+            variant: 'primary',
+            icon: 'user-plus',
+            onConfirm: () => new Promise(res => setTimeout(() => {
+              const tbody = document.getElementById('user-table-body');
+              const tr = document.createElement('tr');
+              tr.className = 'hover:bg-background transition-colors duration-state-change';
+              tr.setAttribute('data-user-row', '');
+              tr.dataset.name = name;
+              tr.dataset.email = email;
+              tr.dataset.status = 'Active';
+              const roleBadge = role === 'Admin' ? 'bg-primary-container text-on-primary-container' : 'bg-surface-subtle text-on-surface-subtle';
+              tr.innerHTML = `
+                <td class="px-gutter-lg py-gutter-md"><span class="font-title text-title-sm text-dark-navy">${name}</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span class="font-body text-body-md text-on-surface-variant">${email}</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${roleBadge} font-label text-label-md">${role}</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Active</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span class="font-mono text-mono-md text-on-surface-variant tabular-nums">Just now</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right space-x-gutter-xs">
+                  <button type="button" onclick="FleetUI.confirmDeactivate('${name.replace(/'/g, "\\'")}')" class="px-gutter-sm py-gutter-xs rounded border border-border-strong text-label-md text-on-surface hover:bg-surface-subtle">Deactivate</button>
+                  <button type="button" onclick="FleetUI.confirmDeleteUser('${name.replace(/'/g, "\\'")}', this)" aria-label="Delete ${name}" class="inline-flex items-center justify-center w-8 h-8 rounded text-danger-dark hover:bg-danger-container"><i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i></button>
+                </td>
+              `;
+              tbody.appendChild(tr);
+              document.getElementById('add-user-form').reset();
+              FleetUI.updateAddUserResetState();
+              FleetUI.filterUsers();
+              if (window.lucide) lucide.createIcons();
+              showToast('success', 'User Created', `${name} added with ${role} role.`);
+              res();
+            }, 400))
+          });
+        },
+        toggleAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (!dlg) return;
+          const willOpen = dlg.hidden;
+          dlg.hidden = !willOpen;
+          if (backdrop) backdrop.hidden = !willOpen;
+          if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        },
+        openProfileSettings: () => {
+          const dlg = document.getElementById('profile-settings-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        saveProfileSettings: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('profile-name-input').value.trim();
+          const role = document.getElementById('profile-role-input').value.trim();
+          const footer = document.querySelector('.sidebar-footer .sidebar-label');
+          if (footer && name && role) {
+            const ps = footer.querySelectorAll('p');
+            if (ps[0]) ps[0].textContent = name;
+            if (ps[1]) ps[1].textContent = role;
+          }
+          const menuTitle = document.getElementById('account-menu-title');
+          if (menuTitle && name) menuTitle.textContent = name;
+          document.getElementById('profile-settings-modal').close();
+          FleetUI.showToast('success', 'Profile Updated', 'Your personal profile settings have been saved.');
+        },
+        closeAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (dlg) dlg.hidden = true;
+          if (backdrop) backdrop.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        },
+        showToast,
+        toggleSidebar: () => {
+          const sidebar = document.getElementById('app-sidebar');
+          const next = sidebar.getAttribute('data-collapsed') !== 'true';
+          applySidebarState(next);
+          try { localStorage.setItem('fleetcore_sidebar_collapsed', next ? '1' : '0'); } catch (_) {}
+        },
+        openDrawer: () => document.getElementById('mobile-drawer').showModal(),
+        warnSelfDeactivate: () => {
+          const slot = document.getElementById('user-alert-slot');
+          slot.hidden = false;
+          slot.innerHTML = `
+            <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start justify-between gap-gutter-md p-gutter-lg rounded-md bg-warning-container border border-warning text-on-warning-container">
+              <div class="flex items-start gap-gutter-md">
+                <i data-lucide="alert-triangle" class="w-5 h-5 flex-shrink-0 mt-0.5 text-on-warning-container" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-sm text-on-warning-container">Action Not Permitted</p>
+                  <p class="font-body text-body-sm text-on-warning-container mt-gutter-xs">Administrators cannot deactivate their own active account.</p>
+                </div>
+              </div>
+              <button type="button" onclick="document.getElementById('user-alert-slot').hidden = true" aria-label="Dismiss alert" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-warning-container hover:bg-surface">
+                <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          `;
+          if (window.lucide) lucide.createIcons();
+          showToast('warning', 'Self-Deactivation Blocked', 'Use another Admin account to change this status.');
+        },
+        confirmLogout: () => useConfirm({
+          title: 'Log Out?',
+          message: 'Are you sure you want to log out of your account?',
+          confirmLabel: 'Log Out',
+          variant: 'primary',
+          icon: 'log-out',
+          onConfirm: () => new Promise(res => setTimeout(() => {
+            showToast('info', 'Signed Out', 'Your session has been securely closed.');
+            res();
+          }, 500))
+        }),
+        confirmDeactivate: (name) => useConfirm({
+          title: 'Deactivate Account?',
+          message: 'Are you sure you want to deactivate this account? The user will no longer be able to access the system.',
+          confirmLabel: 'Deactivate',
+          variant: 'danger',
+          icon: 'user-x',
+          onConfirm: () => new Promise(res => setTimeout(() => {
+            showToast('success', 'Account Deactivated', `${name} can no longer sign in.`);
+            res();
+          }, 600))
+        }),
+        confirmActivate: (name) => useConfirm({
+          title: 'Activate Account?',
+          message: 'Are you sure you want to activate this account?',
+          confirmLabel: 'Activate',
+          variant: 'primary',
+          icon: 'user-check',
+          onConfirm: () => new Promise(res => setTimeout(() => {
+            showToast('success', 'Account Activated', `${name} now has system access.`);
+            res();
+          }, 600))
+        }),
+        confirmDeleteUser: (name, btn) => useConfirm({
+          title: 'Delete Record?',
+          message: 'Are you sure you want to delete this record? This action cannot be undone.',
+          confirmLabel: 'Delete',
+          variant: 'danger',
+          icon: 'trash-2',
+          onConfirm: () => new Promise(res => setTimeout(() => {
+            const row = btn.closest('tr');
+            if (row) row.remove();
+            FleetUI.filterUsers();
+            showToast('success', 'User Deleted', `${name}'s account has been permanently removed.`);
+            res();
+          }, 600))
+        })
+      };
+    })();
+
+    document.addEventListener('click', (e) => {
+      const dlg = document.getElementById('account-menu-modal');
+      const btn = document.getElementById('account-menu-btn');
+      if (dlg && !dlg.hidden && !dlg.contains(e.target) && btn && !btn.contains(e.target)) {
+        FleetUI.closeAccountMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') FleetUI.closeAccountMenu();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('fleetcore_sidebar_collapsed') === '1') {
+          const sidebar = document.getElementById('app-sidebar');
+          const btn = document.getElementById('sidebar-collapse-btn');
+          const icon = document.getElementById('sidebar-collapse-icon');
+          if (sidebar && btn && icon) {
+            sidebar.setAttribute('data-collapsed', 'true');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Expand sidebar');
+            btn.setAttribute('title', 'Expand sidebar');
+            icon.setAttribute('data-lucide', 'panel-left-open');
+          }
+        }
+      } catch (_) {}
+            const sidebarEl = document.getElementById('app-sidebar');
+      if (sidebarEl) {
+        sidebarEl.addEventListener('wheel', (e) => {
+          const nav = sidebarEl.querySelector('nav');
+          if (!nav || !nav.contains(e.target) || nav.scrollHeight <= nav.clientHeight + 2) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const atTop = nav.scrollTop <= 0 && e.deltaY < 0;
+          const atBottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 2 && e.deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, { passive: false });
+      }
+
+      const addUserBtn = document.getElementById('add-user-btn');
+      const floatingAddUserBtn = document.getElementById('floating-add-user-btn');
+      if (addUserBtn && floatingAddUserBtn) {
+        let hideTimer;
+        const scheduleHide = () => {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { floatingAddUserBtn.hidden = true; }, 2500);
+        };
+        const updateFloatingBtn = (fromScroll = false) => {
+          const pastHeader = addUserBtn.getBoundingClientRect().bottom <= 64;
+          if (!pastHeader) {
+            clearTimeout(hideTimer);
+            floatingAddUserBtn.hidden = true;
+            return;
+          }
+          if (fromScroll) {
+            floatingAddUserBtn.hidden = false;
+            scheduleHide();
+          }
+        };
+        floatingAddUserBtn.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        floatingAddUserBtn.addEventListener('mouseleave', () => {
+          if (!floatingAddUserBtn.hidden) scheduleHide();
+        });
+        floatingAddUserBtn.addEventListener('focusin', () => clearTimeout(hideTimer));
+        floatingAddUserBtn.addEventListener('focusout', () => {
+          if (!floatingAddUserBtn.hidden) scheduleHide();
+        });
+        window.addEventListener('scroll', () => updateFloatingBtn(true), { passive: true });
+        updateFloatingBtn(false);
+      }
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

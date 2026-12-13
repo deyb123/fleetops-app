@@ -1,0 +1,1066 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance — Golden Choice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ed7e3461320aa318===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#141619',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FEF6E7',
+        'on-primary-container': '#141619',
+        'dark-navy': '#141619',
+        'on-dark-navy': '#F5C451',
+        'accent-green': '#15803D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-dark': '#991B1B',
+        'on-danger-dark': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'warning': '#D99B26',
+        'on-warning': '#141619',
+        'warning-container': '#FEF6E7',
+        'on-warning-container': '#784F00',
+        'background': '#F4F1EA',
+        'on-background': '#1A1C20',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C20',
+        'surface-subtle': '#EDE9E0',
+        'on-surface-subtle': '#2E323A',
+        'on-surface-variant': '#5B606B',
+        'muted-text': '#787C87',
+        'border': '#DFDBD2',
+        'border-strong': '#C7C1B5',
+        'scrim': '#141619',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+        'toast-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'toast-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'toast-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;0,700;1,700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scrollbar-gutter: stable; }
+    html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+    dialog { overscroll-behavior: contain; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(20, 22, 25, 0.72); }
+    .overlay-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    .overlay-scroll:hover { scrollbar-color: #CBD5E1 transparent; }
+    #app-sidebar[data-collapsed="true"] { width: 5rem; }
+    #app-sidebar[data-collapsed="true"] .sidebar-label,
+    #app-sidebar[data-collapsed="true"] #sidebar-collapse-btn,
+    #app-sidebar[data-collapsed="true"] .sidebar-footer { display: none; }
+    #app-sidebar[data-collapsed="true"] .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    #app-sidebar[data-collapsed="true"] nav a { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+    @media (min-width: 1024px) {
+      #app-sidebar[data-collapsed="true"] + div.flex-1 {
+        padding-left: 5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased overlay-scroll">
+  <div class="min-h-screen flex bg-background">
+    <aside id="app-sidebar" data-collapsed="false" class="overscroll-contain hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 w-64 flex-shrink-0 bg-dark-navy border-r border-on-surface-subtle">
+      <div class="flex-1 min-h-0 flex flex-col">
+      <div class="sidebar-header h-16 px-gutter-lg flex items-center justify-between gap-gutter-sm border-b border-on-surface-subtle">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="if (document.getElementById(&#39;app-sidebar&#39;).getAttribute(&#39;data-collapsed&#39;) === &#39;true&#39;) FleetUI.toggleSidebar();" aria-label="Golden Choice" class="flex-shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQyhQerMI197b-qeGlHhaf2UZ47HcmSCk5qwjFvMZr273yDsoKofh1_xJaAyo0vR7nHPxJaA3ByZLj84G2xmLYh2RhffJXbWInM3O3qs8XnU3Wmf8AUV2YT4Tc_vUP1_hBlwUYCVbPT3mDZxFDgHlhFVJoK2D9Gy0OC-xmwbQZML9GObHoDuCxvHbp7HPan0heXXt11uwTnOYw1io18UdbbeXlNA--zr33J8zA4d7fTkI9wP-xOjfHkQ2uUy4" alt="Golden Choice Logo" class="h-9 w-auto object-contain flex-shrink-0" data-stitch-original-src="d06774ad8504c88e===../../images/gc_logo_transparent.png">
+          </button>
+          <div class="sidebar-label min-w-0">
+            <p class="font-headline font-bold italic text-title-md tracking-tight leading-none uppercase text-on-dark-navy">Golden Choice</p>
+          </div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" onclick="FleetUI.toggleSidebar()" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-dark-navy hover:bg-on-surface-subtle flex-shrink-0"><i data-lucide="panel-left-close" class="w-4 h-4"></i></button>
+      </div>
+      <nav aria-label="Primary Navigation" class="overscroll-contain overlay-scroll flex-1 px-gutter-md py-gutter-lg space-y-gutter-lg overflow-y-auto">
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Main</p>
+          <div class="space-y-gutter-xs">
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="layout-dashboard" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Dashboard</span></a>
+            <a href="../gps-yolo-cartography/GpsYoloCartography.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">GPS Monitoring</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Fleet Management</p>
+          <div class="space-y-gutter-xs">
+            <a href="../vehicles/Vehicles.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="car" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Vehicles</span></a>
+            <a href="../drivers/Drivers.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="id-card" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Drivers</span></a>
+            <a href="../trips/Trips.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="route" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Trips</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Operations</p>
+          <div class="space-y-gutter-xs">
+            <a href="../fuel-management/FuelManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="fuel" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Fuel Management</span></a>
+            <a href="../maintenance/Maintenance.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-warning text-on-warning font-semibold"><i data-lucide="wrench" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Maintenance</span></a>
+            <a href="../deliveries/Deliveries.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="package-check" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Deliveries</span></a>
+            <a href="../expenses/Expenses.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="receipt" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Expenses</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Analytics</p>
+          <div class="space-y-gutter-xs">
+            <a href="../reports/Reports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="bar-chart-3" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Reports</span></a>
+          </div>
+        </div>
+        <div>
+          <p class="sidebar-label px-gutter-md mb-gutter-xs font-label text-label-sm text-border-strong uppercase">Administration</p>
+          <div class="space-y-gutter-xs">
+            <a href="../user-management/UserManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="users" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">User Management</span></a>
+            <a href="../activity-logs/ActivityLogs.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-surface hover:bg-on-surface-subtle"><i data-lucide="history" class="w-4 h-4 flex-shrink-0"></i><span class="sidebar-label font-label text-label-lg">Activity Logs</span></a>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-footer px-gutter-lg py-gutter-md border-t border-on-surface-subtle">
+        <div class="sidebar-label min-w-0">
+          <p class="font-label text-label-lg text-on-dark-navy leading-tight">Carlos Mendoza</p>
+          <p class="font-label text-label-sm text-border-strong leading-tight">Admin</p>
+        </div>
+      </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="FleetUI.openDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface"><i data-lucide="menu" class="w-5 h-5"></i></button>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-navy">Maintenance</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label overflow-hidden" title="Carlos Mendoza · Admin"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+            <div class="relative">
+              <button type="button" id="account-menu-btn" onclick="FleetUI.toggleAccountMenu()" aria-label="Account menu" aria-expanded="false" aria-controls="account-menu-modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+
+              <!-- Account Menu Backdrop & Modal (Settings, History, Log Out) -->
+              <div id="account-menu-backdrop" hidden onclick="FleetUI.closeAccountMenu()" class="fixed inset-0 bg-dark-navy/45 backdrop-blur-[2px] z-40"></div>
+              <div id="account-menu-modal" role="dialog" aria-labelledby="account-menu-title" hidden class="absolute right-0 mt-gutter-sm w-64 bg-surface opacity-100 text-on-surface border border-border rounded-md shadow-xl z-50 overflow-hidden">
+                <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between gap-gutter-sm bg-background">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center text-label-md font-label flex-shrink-0 overflow-hidden"><img data-profile-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrC9_TDsRDXTMitpaONZ2pw1VOKbXysPAuDUXbfoYWehZmKfY43_oY_TjgBr4WOTW3PcENXdNZGkwuzcLbqqBspLbAHx_ZyxY8RrwCLmBvfbDPKbQw9eOE5AAcUim3JXeyIS6cNdv-LtXcG7iXEWDe2NS1GtKK5_mtBbbtniirfvv41l5zvnTmbX-KAh9-y3I_cnleMOYzKuukIVLl0YsteG0qOXda-tLsgsNVPIOIPG82HDGts3XWbUSU-1QQAP8lCE" alt="Carlos Mendoza" class="w-full h-full object-cover" data-stitch-original-src="f4826e647a0a2929===../../images/profile_carlos_mendoza.jpg"><span data-profile-initials hidden>CM</span></div>
+                    <div class="min-w-0">
+                      <p id="account-menu-title" class="font-title text-title-sm text-dark-navy leading-tight">Carlos Mendoza</p>
+                      <p class="font-label text-label-sm text-on-surface-variant">Admin · Golden Choice</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="FleetUI.closeAccountMenu()" aria-label="Close account menu" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="p-gutter-xs divide-y divide-border">
+                  <div class="pb-gutter-xs space-y-0.5">
+                    <a href="../profile-settings/ProfileSettings.html" onclick="FleetUI.closeAccountMenu()" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change text-left">
+                      <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">Settings</p>
+                        <p class="text-label-sm text-on-surface-variant">Manage your profile &amp; password</p>
+                      </div>
+                    </a>
+                    <a href="../activity-logs/ActivityLogs.html" onclick="FleetUI.closeAccountMenu()" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                      <i data-lucide="history" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                      <div>
+                        <p class="leading-tight">History</p>
+                        <p class="text-label-sm text-on-surface-variant">Activity logs &amp; audit trail</p>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="pt-gutter-xs">
+                    <button type="button" onclick="FleetUI.closeAccountMenu(); FleetUI.showToast(&#39;info&#39;, &#39;Signed Out&#39;, &#39;Your session has been securely closed.&#39;);" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-body-sm font-medium text-danger-dark hover:bg-danger-container transition-colors duration-state-change text-left">
+                      <i data-lucide="log-out" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+                      <span>Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-page-margin pb-24 space-y-gutter-xl max-w-7xl w-full mx-auto">
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-navy">Preventive Maintenance &amp; Work Orders</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Schedule PMS intervals, track brake and tire repairs, and release serviced units back to active duty.</p>
+          </div>
+          <button id="create-work-order-btn" type="button" onclick="FleetUI.openWorkOrderModal()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Create Work Order</span>
+          </button>
+        </section>
+
+        <div id="overdue-pms-banner" role="alert" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-danger-container border border-danger text-on-danger-container">
+          <div class="flex items-start gap-gutter-md">
+            <i data-lucide="alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm">2 Overdue Preventive Maintenance Units</p>
+              <p id="overdue-pms-banner-text" data-design-text-token="body-sm" class="font-body text-body-sm mt-gutter-xs">Unit FL-019 (NGA 7712) brake overhaul is 3 days overdue. Unit FL-004 oil service is 1 day overdue.</p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;wo-status-filter&#39;).value=&#39;Overdue&#39;; FleetUI.filterWorkOrders();" class="px-gutter-md py-gutter-xs rounded bg-surface border border-border-strong text-on-surface font-label text-label-md hover:bg-surface-subtle flex-shrink-0">Review Overdue</button>
+        </div>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Open Work Orders</span>
+            <p id="kpi-open-wo" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">4</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">2 overdue · 1 in bay</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Units in Service Bay</span>
+            <p id="kpi-in-bay" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">2</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">FL-004 &amp; FL-027 active</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">Monthly Repair Spend</span>
+            <p id="kpi-repair-spend" class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">₱54,900</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">December 2026 · 62% of budget</p>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-xl">
+            <span class="font-label text-label-md text-on-surface-variant">PMS Compliance</span>
+            <p class="font-headline text-headline-lg text-dark-navy mt-gutter-md tabular-nums">88%</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">15 of 17 units on schedule</p>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-8 bg-surface border border-border rounded-md p-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">PMS Interval Readiness</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Odometer utilization against 10,000 km preventive service threshold</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-background border border-border font-mono text-label-sm text-on-surface-variant">Interval: 10,000 km</span>
+            </div>
+            <div class="mt-gutter-lg space-y-gutter-md">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy">FL-019 · NGA 7712</span>
+                    <span class="font-body text-body-sm text-on-surface-variant truncate">10W Wing Van · Brake Overhaul</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md flex-shrink-0 font-mono text-mono-md tabular-nums">
+                    <span class="text-on-surface-variant">10,420 km</span>
+                    <span class="font-semibold text-danger-dark">Overdue</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-danger" style="width: 100%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy">FL-004 · NBD 2190</span>
+                    <span class="font-body text-body-sm text-on-surface-variant truncate">Closed Van · 10,000 km PMS</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md flex-shrink-0 font-mono text-mono-md tabular-nums">
+                    <span class="text-on-surface-variant">9,850 km</span>
+                    <span class="font-semibold text-on-warning-container">In Bay</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 98.5%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy">FL-027 · NDE 4410</span>
+                    <span class="font-body text-body-sm text-on-surface-variant truncate">Utility Van · Cooling System</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md flex-shrink-0 font-mono text-mono-md tabular-nums">
+                    <span class="text-on-surface-variant">9,120 km</span>
+                    <span class="font-semibold text-on-warning-container">Due Soon</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 91.2%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md text-body-sm mb-1.5">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="font-mono text-mono-md font-semibold text-dark-navy">FL-012 · NCG 8842</span>
+                    <span class="font-body text-body-sm text-on-surface-variant truncate">Closed Van · Tire &amp; Alignment</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md flex-shrink-0 font-mono text-mono-md tabular-nums">
+                    <span class="text-on-surface-variant">2,400 km</span>
+                    <span class="font-semibold text-success">On Schedule</span>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-accent-green" style="width: 24%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-surface border border-border rounded-md p-gutter-xl flex flex-col justify-between">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Workshop &amp; Cost Mix</h3>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5">December allocation by service bay</p>
+              <div class="mt-gutter-lg space-y-gutter-md">
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-dark-navy">Valenzuela Main Bay</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">2 active lifts · 50% share</p>
+                  </div>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱27,700</span>
+                </div>
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-dark-navy">Partner Service Centers</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Isuzu &amp; Hino · 38% share</p>
+                  </div>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱20,800</span>
+                </div>
+                <div class="p-gutter-md rounded bg-background border border-border flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-dark-navy">Parts &amp; Consumables</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant mt-0.5">Filters, pads, oil · 12% share</p>
+                  </div>
+                  <span class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱6,400</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-surface border border-border rounded-md overflow-hidden">
+          <div class="px-gutter-xl py-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-navy">Service Work Orders</h3>
+              <p id="wo-count-label" class="font-label text-label-sm text-on-surface-variant mt-0.5">Showing 5 of 5 work orders</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm bg-background border border-border rounded px-gutter-md py-gutter-xs w-full sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-on-surface-variant flex-shrink-0" aria-hidden="true"></i>
+                <input id="wo-search-input" type="search" oninput="FleetUI.filterWorkOrders()" placeholder="Filter WO ref, unit, or service..." aria-label="Filter service work orders" class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+              </div>
+              <div class="w-40">
+                <select id="wo-status-filter" onchange="FleetUI.filterWorkOrders()" aria-label="Filter by work order status" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-xs text-body-sm text-on-surface">
+                  <option value="All">All Statuses</option>
+                  <option value="Overdue">Overdue</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="overflow-x-auto overlay-scroll">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-background border-b border-border text-on-surface-variant font-label text-label-md uppercase">
+                  <th scope="col" class="px-gutter-xl py-gutter-md">Work Order &amp; Date</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">Unit &amp; Odometer</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">Service Type &amp; Bay</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right">Est. Cost</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">Status</th>
+                  <th scope="col" class="px-gutter-xl py-gutter-md text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="wo-table-body" class="divide-y divide-border text-body-md">
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change" data-wo-row data-wo-id="WO-2026-118" data-unit="FL-019 · NGA 7712" data-service="Brake Pad &amp; Drum Overhaul" data-bay="Valenzuela Bay 1" data-status="Overdue" data-cost="18500">
+                  <td class="px-gutter-xl py-gutter-md">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy">WO-2026-118</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Due Dec 10, 2026</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-mono text-mono-md text-dark-navy">FL-019 · NGA 7712</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums">148,420 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-title text-title-sm text-dark-navy">Brake Pad &amp; Drum Overhaul</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Valenzuela Bay 1</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱18,500.00</td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-status-badge class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Overdue</span></td>
+                  <td class="px-gutter-xl py-gutter-md text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openWoDetails(&#39;WO-2026-118&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface">Details</button>
+                      <button type="button" onclick="FleetUI.confirmWorkOrderAction(&#39;WO-2026-118&#39;, &#39;In Progress&#39;, this)" class="whitespace-nowrap px-gutter-md py-gutter-xs rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-md">Start Service</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change" data-wo-row data-wo-id="WO-2026-117" data-unit="FL-004 · NBD 2190" data-service="10,000 km PMS &amp; Oil Change" data-bay="Valenzuela Bay 2" data-status="In Progress" data-cost="9200">
+                  <td class="px-gutter-xl py-gutter-md">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy">WO-2026-117</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Started Dec 12, 2026</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-mono text-mono-md text-dark-navy">FL-004 · NBD 2190</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums">94,850 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-title text-title-sm text-dark-navy">10,000 km PMS &amp; Oil Change</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Valenzuela Bay 2</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱9,200.00</td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-status-badge class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Progress</span></td>
+                  <td class="px-gutter-xl py-gutter-md text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openWoDetails(&#39;WO-2026-117&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface">Details</button>
+                      <button type="button" onclick="FleetUI.confirmWorkOrderAction(&#39;WO-2026-117&#39;, &#39;Completed&#39;, this)" class="whitespace-nowrap px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy">Mark Done</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change" data-wo-row data-wo-id="WO-2026-116" data-unit="FL-027 · NDE 4410" data-service="Radiator Flush &amp; Coolant Hose" data-bay="Isuzu Balintawak" data-status="Overdue" data-cost="12400">
+                  <td class="px-gutter-xl py-gutter-md">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy">WO-2026-116</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Due Dec 11, 2026</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-mono text-mono-md text-dark-navy">FL-027 · NDE 4410</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums">79,120 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-title text-title-sm text-dark-navy">Radiator Flush &amp; Coolant Hose</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Isuzu Balintawak</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱12,400.00</td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-status-badge class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Overdue</span></td>
+                  <td class="px-gutter-xl py-gutter-md text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openWoDetails(&#39;WO-2026-116&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface">Details</button>
+                      <button type="button" onclick="FleetUI.confirmWorkOrderAction(&#39;WO-2026-116&#39;, &#39;In Progress&#39;, this)" class="whitespace-nowrap px-gutter-md py-gutter-xs rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-md">Start Service</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change" data-wo-row data-wo-id="WO-2026-115" data-unit="FL-014 · NGA 4821" data-service="Alternator &amp; Battery Inspection" data-bay="Hino North EDSA" data-status="Scheduled" data-cost="8400">
+                  <td class="px-gutter-xl py-gutter-md">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy">WO-2026-115</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Scheduled Dec 15, 2026</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-mono text-mono-md text-dark-navy">FL-014 · NGA 4821</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums">112,300 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-title text-title-sm text-dark-navy">Alternator &amp; Battery Inspection</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Hino North EDSA</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱8,400.00</td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-status-badge class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface-variant font-label text-label-sm">Scheduled</span></td>
+                  <td class="px-gutter-xl py-gutter-md text-right">
+                    <div class="inline-flex items-center justify-end gap-gutter-xs">
+                      <button type="button" onclick="FleetUI.openWoDetails(&#39;WO-2026-115&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface">Details</button>
+                      <button type="button" onclick="FleetUI.confirmWorkOrderAction(&#39;WO-2026-115&#39;, &#39;In Progress&#39;, this)" class="whitespace-nowrap px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy">Start Service</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change" data-wo-row data-wo-id="WO-2026-114" data-unit="FL-012 · NCG 8842" data-service="Tire Rotation &amp; Alignment" data-bay="Valenzuela Bay 1" data-status="Completed" data-cost="6400">
+                  <td class="px-gutter-xl py-gutter-md">
+                    <p class="font-mono text-mono-md font-semibold text-dark-navy">WO-2026-114</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Completed Dec 09, 2026</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-mono text-mono-md text-dark-navy">FL-012 · NCG 8842</p>
+                    <p class="font-mono text-label-sm text-on-surface-variant tabular-nums">62,400 km</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <p class="font-title text-title-sm text-dark-navy">Tire Rotation &amp; Alignment</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Valenzuela Bay 1</p>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱6,400.00</td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-status-badge class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span></td>
+                  <td class="px-gutter-xl py-gutter-md text-right">
+                    <button type="button" onclick="FleetUI.openWoDetails(&#39;WO-2026-114&#39;)" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy">Details</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="wo-empty-state" hidden class="p-gutter-xl text-center">
+            <p class="font-title text-title-sm text-dark-navy">No matching work orders</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Try clearing your search or selecting a different status filter.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+    <!-- Profile Settings Modal -->
+  <dialog id="profile-settings-modal" aria-labelledby="profile-settings-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="profile-settings-title" class="font-headline text-headline-md text-dark-navy">Profile Settings</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Update your personal details and account password.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" aria-label="Close profile settings" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form onsubmit="FleetUI.saveProfileSettings(event)" class="space-y-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="profile-name-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Full Name</label>
+          <input id="profile-name-input" type="text" value="Carlos Mendoza" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+        <div>
+          <label for="profile-role-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Position</label>
+          <input id="profile-role-input" type="text" value="Admin" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+      <div>
+        <label for="profile-email-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Email Address</label>
+        <input id="profile-email-input" type="email" value="carlos.mendoza@goldenchoice.ph" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-phone-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Contact Number</label>
+        <input id="profile-phone-input" type="tel" value="+63 917 555 0142" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="profile-password-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">New Password (optional)</label>
+        <input id="profile-password-input" type="password" placeholder="Leave blank to keep current password" class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-md pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;profile-settings-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Save Profile</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 mr-auto min-h-screen w-72 bg-surface text-on-surface border-r border-border shadow-xl p-gutter-lg">
+    <header class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-border">
+      <h2 id="mobile-drawer-title" class="font-headline text-title-md text-dark-navy">Golden Choice</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </header>
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="../dashboard/Dashboard.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg">Dashboard</a>
+      <a href="../maintenance/Maintenance.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Maintenance</a>
+    </nav>
+  </dialog>
+
+  <!-- Floating Create Work Order Button (shown when scrolled) -->
+  <button id="floating-create-work-order-btn" type="button" hidden onclick="FleetUI.openWorkOrderModal()" aria-label="Create Work Order" class="fixed bottom-6 right-6 z-30 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-dark-navy shadow-xl border border-dark-navy/15 transition-all duration-200">
+    <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+    <span class="font-label text-label-lg">Create Work Order</span>
+  </button>
+
+  <!-- Create Work Order Modal -->
+  <dialog id="work-order-modal" aria-labelledby="work-order-modal-title" class="overscroll-contain m-auto w-full max-w-lg bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="work-order-modal-title" class="font-headline text-headline-md text-dark-navy">Create Service Work Order</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Schedule a preventive maintenance check or repair ticket.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;work-order-modal&#39;).close()" aria-label="Close work order form" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <form id="work-order-form" onsubmit="FleetUI.submitWorkOrder(event)" oninput="FleetUI.updateWorkOrderResetState()" onchange="FleetUI.updateWorkOrderResetState()" class="space-y-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="wo-unit-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Vehicle Unit</label>
+          <select id="wo-unit-input" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <option value>Select unit...</option>
+            <option value="FL-019 · NGA 7712">FL-019 · NGA 7712</option>
+            <option value="FL-004 · NBD 2190">FL-004 · NBD 2190</option>
+            <option value="FL-027 · NDE 4410">FL-027 · NDE 4410</option>
+            <option value="FL-014 · NGA 4821">FL-014 · NGA 4821</option>
+            <option value="FL-021 · NBF 9034">FL-021 · NBF 9034</option>
+            <option value="FL-033 · NDO 1180">FL-033 · NDO 1180</option>
+          </select>
+        </div>
+        <div>
+          <label for="wo-odometer-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Current Odometer (km)</label>
+          <input id="wo-odometer-input" type="number" min="1" placeholder="e.g. 95400" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm font-mono text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+      <div>
+        <label for="wo-service-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Service Type</label>
+        <input id="wo-service-input" type="text" placeholder="e.g. 10,000 km PMS &amp; Oil Change" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="wo-bay-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Service Bay / Center</label>
+          <select id="wo-bay-input" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <option value>Select bay...</option>
+            <option value="Valenzuela Bay 1">Valenzuela Bay 1</option>
+            <option value="Valenzuela Bay 2">Valenzuela Bay 2</option>
+            <option value="Isuzu Balintawak">Isuzu Balintawak</option>
+            <option value="Hino North EDSA">Hino North EDSA</option>
+          </select>
+        </div>
+        <div>
+          <label for="wo-cost-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Estimated Cost (₱)</label>
+          <input id="wo-cost-input" type="number" min="100" step="50" placeholder="e.g. 9500" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm font-mono text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+      <div>
+        <label for="wo-status-input" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">Initial Status</label>
+        <select id="wo-status-input" required class="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+          <option value="Scheduled">Scheduled</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Overdue">Overdue</option>
+        </select>
+      </div>
+      <footer class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;work-order-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+        <button id="wo-reset-btn" type="button" disabled onclick="FleetUI.resetWorkOrderForm()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle disabled:opacity-40 disabled:cursor-not-allowed font-label text-label-lg">Reset</button>
+        <button type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Save Work Order</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Work Order Details Modal -->
+  <dialog id="wo-details-modal" aria-labelledby="wo-details-title" class="overscroll-contain m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-border">
+      <div>
+        <h2 id="wo-details-title" class="font-headline text-headline-md text-dark-navy">Work Order Details</h2>
+        <p id="wo-details-ref" class="font-mono text-mono-md text-on-surface-variant mt-gutter-xs">WO-2026-118</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;wo-details-modal&#39;).close()" aria-label="Close work order details" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <dl class="space-y-gutter-sm text-body-sm">
+      <div class="flex items-center justify-between py-gutter-xs border-b border-border">
+        <dt class="text-on-surface-variant font-label text-label-md">Vehicle Unit</dt>
+        <dd id="wo-details-unit" class="font-mono text-mono-md text-dark-navy font-semibold"></dd>
+      </div>
+      <div class="flex items-center justify-between py-gutter-xs border-b border-border">
+        <dt class="text-on-surface-variant font-label text-label-md">Service Type</dt>
+        <dd id="wo-details-service" class="text-dark-navy font-medium text-right"></dd>
+      </div>
+      <div class="flex items-center justify-between py-gutter-xs border-b border-border">
+        <dt class="text-on-surface-variant font-label text-label-md">Service Bay</dt>
+        <dd id="wo-details-bay" class="text-dark-navy"></dd>
+      </div>
+      <div class="flex items-center justify-between py-gutter-xs border-b border-border">
+        <dt class="text-on-surface-variant font-label text-label-md">Estimated Cost</dt>
+        <dd id="wo-details-cost" class="font-mono text-mono-md font-semibold text-dark-navy tabular-nums"></dd>
+      </div>
+      <div class="flex items-center justify-between py-gutter-xs">
+        <dt class="text-on-surface-variant font-label text-label-md">Current Status</dt>
+        <dd id="wo-details-status" class="font-label text-label-md text-dark-navy"></dd>
+      </div>
+    </dl>
+    <footer class="flex items-center justify-end pt-gutter-lg mt-gutter-md border-t border-border">
+      <button type="button" onclick="document.getElementById(&#39;wo-details-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Close</button>
+    </footer>
+  </dialog>
+
+  <!-- Confirmation Modal -->
+  <dialog id="confirm-modal" aria-labelledby="confirm-modal-title" class="overscroll-contain m-auto w-full max-w-md bg-surface text-on-surface border border-border rounded-md shadow-xl p-gutter-xl">
+    <div class="flex items-start gap-gutter-md">
+      <div class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center flex-shrink-0">
+        <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <h2 id="confirm-modal-title" class="font-headline text-headline-md text-dark-navy">Confirm Action</h2>
+        <p id="confirm-modal-desc" class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Are you sure you want to proceed?</p>
+      </div>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-lg mt-gutter-lg border-t border-border">
+      <button type="button" onclick="document.getElementById(&#39;confirm-modal&#39;).close()" class="px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-border-strong hover:bg-surface-subtle font-label text-label-lg">Cancel</button>
+      <button id="confirm-modal-action-btn" type="button" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg">Confirm</button>
+    </footer>
+  </dialog>
+
+  <div id="toast-container" aria-live="polite" class="fixed top-4 inset-x-4 sm:inset-x-auto sm:top-5 sm:right-5 sm:w-96 z-50 flex flex-col gap-gutter-md pointer-events-none"></div>
+
+  <script>
+    const FleetUI = (() => {
+      const toastContainer = document.getElementById('toast-container');
+      let pendingConfirmAction = null;
+      let woCounter = 119;
+
+      const statusBadgeClasses = {
+        'Overdue': 'inline-flex px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm',
+        'In Progress': 'inline-flex px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm',
+        'Scheduled': 'inline-flex px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface-variant font-label text-label-sm',
+        'Completed': 'inline-flex px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+      };
+
+      const openConfirm = (title, desc, confirmLabel, onConfirm) => {
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-desc').textContent = desc;
+        const btn = document.getElementById('confirm-modal-action-btn');
+        btn.textContent = confirmLabel;
+        pendingConfirmAction = onConfirm;
+        btn.onclick = () => {
+          document.getElementById('confirm-modal').close();
+          if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+          pendingConfirmAction = null;
+        };
+        document.getElementById('confirm-modal').showModal();
+      };
+
+      const refreshKpis = () => {
+        const rows = Array.from(document.querySelectorAll('#wo-table-body tr[data-wo-row]'));
+        let openCount = 0;
+        let inBayCount = 0;
+        let totalCost = 0;
+        rows.forEach((row) => {
+          const status = row.getAttribute('data-status');
+          const cost = parseFloat(row.getAttribute('data-cost') || '0');
+          if (status !== 'Completed') openCount++;
+          if (status === 'In Progress') inBayCount++;
+          totalCost += cost;
+        });
+        const openEl = document.getElementById('kpi-open-wo');
+        const bayEl = document.getElementById('kpi-in-bay');
+        const spendEl = document.getElementById('kpi-repair-spend');
+        if (openEl) openEl.textContent = String(openCount);
+        if (bayEl) bayEl.textContent = String(inBayCount);
+        if (spendEl) spendEl.textContent = '₱' + totalCost.toLocaleString('en-PH');
+      };
+
+      return {
+        toggleAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (!dlg) return;
+          const willOpen = dlg.hidden;
+          dlg.hidden = !willOpen;
+          if (backdrop) backdrop.hidden = !willOpen;
+          if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        },
+        openProfileSettings: () => {
+          const dlg = document.getElementById('profile-settings-modal');
+          if (dlg && !dlg.open) dlg.showModal();
+        },
+        saveProfileSettings: (e) => {
+          e.preventDefault();
+          const name = document.getElementById('profile-name-input').value.trim();
+          const role = document.getElementById('profile-role-input').value.trim();
+          const footer = document.querySelector('.sidebar-footer .sidebar-label');
+          if (footer && name && role) {
+            const ps = footer.querySelectorAll('p');
+            if (ps[0]) ps[0].textContent = name;
+            if (ps[1]) ps[1].textContent = role;
+          }
+          const menuTitle = document.getElementById('account-menu-title');
+          if (menuTitle && name) menuTitle.textContent = name;
+          document.getElementById('profile-settings-modal').close();
+          FleetUI.showToast('success', 'Profile Updated', 'Your personal profile settings have been saved.');
+        },
+        closeAccountMenu: () => {
+          const dlg = document.getElementById('account-menu-modal');
+          const backdrop = document.getElementById('account-menu-backdrop');
+          const btn = document.getElementById('account-menu-btn');
+          if (dlg) dlg.hidden = true;
+          if (backdrop) backdrop.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        },
+        openDrawer: () => document.getElementById('mobile-drawer').showModal(),
+        toggleSidebar: () => {
+          const s = document.getElementById('app-sidebar');
+          const next = s.getAttribute('data-collapsed') !== 'true';
+          s.setAttribute('data-collapsed', next ? 'true' : 'false');
+          try { localStorage.setItem('fleetcore_sidebar_collapsed', next ? '1' : '0'); } catch (_) {}
+        },
+        filterWorkOrders: () => {
+          const query = (document.getElementById('wo-search-input')?.value || '').trim().toLowerCase();
+          const statusFilter = document.getElementById('wo-status-filter')?.value || 'All';
+          const rows = Array.from(document.querySelectorAll('#wo-table-body tr[data-wo-row]'));
+          let visible = 0;
+          rows.forEach((row) => {
+            const id = (row.getAttribute('data-wo-id') || '').toLowerCase();
+            const unit = (row.getAttribute('data-unit') || '').toLowerCase();
+            const service = (row.getAttribute('data-service') || '').toLowerCase();
+            const bay = (row.getAttribute('data-bay') || '').toLowerCase();
+            const status = row.getAttribute('data-status') || '';
+            const matchesQuery = !query || id.includes(query) || unit.includes(query) || service.includes(query) || bay.includes(query);
+            const matchesStatus = statusFilter === 'All' || status === statusFilter;
+            const show = matchesQuery && matchesStatus;
+            row.hidden = !show;
+            if (show) visible++;
+          });
+          const label = document.getElementById('wo-count-label');
+          if (label) label.textContent = `Showing ${visible} of ${rows.length} work orders`;
+          const emptyState = document.getElementById('wo-empty-state');
+          if (emptyState) emptyState.hidden = visible > 0;
+        },
+        openWorkOrderModal: () => {
+          FleetUI.updateWorkOrderResetState();
+          document.getElementById('work-order-modal').showModal();
+        },
+        updateWorkOrderResetState: () => {
+          const unit = document.getElementById('wo-unit-input')?.value.trim();
+          const odo = document.getElementById('wo-odometer-input')?.value.trim();
+          const service = document.getElementById('wo-service-input')?.value.trim();
+          const bay = document.getElementById('wo-bay-input')?.value.trim();
+          const cost = document.getElementById('wo-cost-input')?.value.trim();
+          const resetBtn = document.getElementById('wo-reset-btn');
+          if (resetBtn) {
+            resetBtn.disabled = !(unit && odo && service && bay && cost);
+          }
+        },
+        resetWorkOrderForm: () => {
+          document.getElementById('work-order-form').reset();
+          FleetUI.updateWorkOrderResetState();
+        },
+        submitWorkOrder: (e) => {
+          e.preventDefault();
+          const unit = document.getElementById('wo-unit-input').value;
+          const odo = Number(document.getElementById('wo-odometer-input').value).toLocaleString('en-PH');
+          const service = document.getElementById('wo-service-input').value.trim();
+          const bay = document.getElementById('wo-bay-input').value;
+          const costNum = parseFloat(document.getElementById('wo-cost-input').value || '0');
+          const status = document.getElementById('wo-status-input').value;
+          const woId = `WO-2026-${woCounter++}`;
+
+          openConfirm(
+            'Create Work Order?',
+            `Initialize ${woId} for ${unit} (${service}) with an estimated cost of ₱${costNum.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}?`,
+            'Create Work Order',
+            () => {
+              const tbody = document.getElementById('wo-table-body');
+              const tr = document.createElement('tr');
+              tr.className = 'hover:bg-surface-subtle transition-colors duration-state-change';
+              tr.setAttribute('data-wo-row', '');
+              tr.setAttribute('data-wo-id', woId);
+              tr.setAttribute('data-unit', unit);
+              tr.setAttribute('data-service', service);
+              tr.setAttribute('data-bay', bay);
+              tr.setAttribute('data-status', status);
+              tr.setAttribute('data-cost', String(costNum));
+              const actionHtml = status === 'In Progress'
+                ? `<button type="button" onclick="FleetUI.confirmWorkOrderAction('${woId}', 'Completed', this)" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy">Mark Done</button>`
+                : `<button type="button" onclick="FleetUI.confirmWorkOrderAction('${woId}', 'In Progress', this)" class="px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy">Start Service</button>`;
+              tr.innerHTML = `
+                <td class="px-gutter-xl py-gutter-md">
+                  <p class="font-mono text-mono-md font-semibold text-dark-navy">${woId}</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Created Dec 13, 2026</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p class="font-mono text-mono-md text-dark-navy">${unit}</p>
+                  <p class="font-mono text-label-sm text-on-surface-variant tabular-nums">${odo} km</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <p class="font-title text-title-sm text-dark-navy">${service}</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">${bay}</p>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right font-mono text-mono-md font-semibold text-dark-navy tabular-nums">₱${costNum.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                <td class="px-gutter-lg py-gutter-md"><span data-status-badge class="${statusBadgeClasses[status] || statusBadgeClasses.Scheduled}">${status}</span></td>
+                <td class="px-gutter-xl py-gutter-md text-right">
+                  <div class="inline-flex items-center justify-end gap-gutter-xs">
+                    <button type="button" onclick="FleetUI.openWoDetails('${woId}')" class="px-gutter-sm py-gutter-xs rounded border border-border bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface">Details</button>
+                    ${actionHtml}
+                  </div>
+                </td>`;
+              tbody.prepend(tr);
+              document.getElementById('work-order-form').reset();
+              FleetUI.updateWorkOrderResetState();
+              document.getElementById('work-order-modal').close();
+              refreshKpis();
+              FleetUI.filterWorkOrders();
+              FleetUI.showToast('success', 'Work Order Created', `${woId} for ${unit} added to the service queue.`);
+            }
+          );
+        },
+        confirmWorkOrderAction: (woId, nextStatus, btnEl) => {
+          const row = btnEl.closest('tr[data-wo-row]');
+          if (!row) return;
+          const unit = row.getAttribute('data-unit');
+          const isComplete = nextStatus === 'Completed';
+          openConfirm(
+            isComplete ? 'Release Unit to Active Duty?' : 'Move Unit to Service Bay?',
+            isComplete ? `Mark ${woId} (${unit}) as Completed and clear the vehicle for dispatch?` : `Start service on ${woId} (${unit}) and mark it In Progress?`,
+            isComplete ? 'Mark Done' : 'Start Service',
+            () => {
+              row.setAttribute('data-status', nextStatus);
+              const badge = row.querySelector('[data-status-badge]');
+              if (badge) {
+                badge.textContent = nextStatus;
+                badge.className = statusBadgeClasses[nextStatus] || statusBadgeClasses.Scheduled;
+              }
+              if (isComplete) {
+                btnEl.remove();
+              } else {
+                btnEl.textContent = 'Mark Done';
+                btnEl.className = 'px-gutter-md py-gutter-xs rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy';
+                btnEl.setAttribute('onclick', `FleetUI.confirmWorkOrderAction('${woId}', 'Completed', this)`);
+              }
+              refreshKpis();
+              FleetUI.filterWorkOrders();
+              FleetUI.showToast('success', isComplete ? 'Unit Released' : 'Service Started', `${woId} (${unit}) updated to ${nextStatus}.`);
+            }
+          );
+        },
+        openWoDetails: (woId) => {
+          const row = document.querySelector(`#wo-table-body tr[data-wo-id="${woId}"]`);
+          if (!row) return;
+          document.getElementById('wo-details-ref').textContent = woId;
+          document.getElementById('wo-details-unit').textContent = row.getAttribute('data-unit') || '';
+          document.getElementById('wo-details-service').textContent = row.getAttribute('data-service') || '';
+          document.getElementById('wo-details-bay').textContent = row.getAttribute('data-bay') || '';
+          const cost = parseFloat(row.getAttribute('data-cost') || '0');
+          document.getElementById('wo-details-cost').textContent = '₱' + cost.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          document.getElementById('wo-details-status').textContent = row.getAttribute('data-status') || '';
+          document.getElementById('wo-details-modal').showModal();
+        },
+        showToast: (type, title, desc) => {
+          const toast = document.createElement('div');
+          toast.className = 'pointer-events-auto bg-surface border border-border rounded shadow-lg p-gutter-lg';
+          toast.innerHTML = `<p class="font-title text-title-sm text-on-surface">${title}</p><p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">${desc}</p>`;
+          toastContainer.prepend(toast);
+          setTimeout(() => { if (toast.isConnected) toast.remove(); }, 4000);
+        }
+      };
+    })();
+    document.addEventListener('click', (e) => {
+      const dlg = document.getElementById('account-menu-modal');
+      const btn = document.getElementById('account-menu-btn');
+      if (dlg && !dlg.hidden && !dlg.contains(e.target) && btn && !btn.contains(e.target)) {
+        FleetUI.closeAccountMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') FleetUI.closeAccountMenu();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      try { if (localStorage.getItem('fleetcore_sidebar_collapsed') === '1') document.getElementById('app-sidebar').setAttribute('data-collapsed', 'true'); } catch (_) {}
+      document.querySelectorAll('.overlay-scroll').forEach(el => {
+        let timer;
+        el.addEventListener('scroll', () => {
+          el.classList.add('is-scrolling');
+          clearTimeout(timer);
+          timer = setTimeout(() => el.classList.remove('is-scrolling'), 800);
+        }, { passive: true });
+      });
+      const sidebarEl = document.getElementById('app-sidebar');
+      if (sidebarEl) {
+        sidebarEl.addEventListener('wheel', (e) => {
+          const nav = sidebarEl.querySelector('nav');
+          if (!nav || !nav.contains(e.target) || nav.scrollHeight <= nav.clientHeight + 2) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const atTop = nav.scrollTop <= 0 && e.deltaY < 0;
+          const atBottom = nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 2 && e.deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, { passive: false });
+      }
+      try {
+        const savedPhoto = localStorage.getItem('fleetcore_profile_photo');
+        document.querySelectorAll('[data-profile-avatar]').forEach((img) => {
+          const init = img.parentElement && img.parentElement.querySelector('[data-profile-initials]');
+          if (savedPhoto === 'none') {
+            img.hidden = true;
+            if (init) init.hidden = false;
+          } else if (savedPhoto && savedPhoto.startsWith('data:image/')) {
+            img.src = savedPhoto;
+            img.hidden = false;
+            if (init) init.hidden = true;
+          }
+        });
+      } catch (_) {}
+
+      const createWoBtn = document.getElementById('create-work-order-btn');
+      const floatingCreateWoBtn = document.getElementById('floating-create-work-order-btn');
+      if (createWoBtn && floatingCreateWoBtn) {
+        let hideTimer;
+        const scheduleHide = () => {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => { floatingCreateWoBtn.hidden = true; }, 2500);
+        };
+        const updateFloatingBtn = (fromScroll = false) => {
+          const pastHeader = createWoBtn.getBoundingClientRect().bottom <= 64;
+          if (!pastHeader) {
+            clearTimeout(hideTimer);
+            floatingCreateWoBtn.hidden = true;
+            return;
+          }
+          if (fromScroll) {
+            floatingCreateWoBtn.hidden = false;
+            scheduleHide();
+          }
+        };
+        floatingCreateWoBtn.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        floatingCreateWoBtn.addEventListener('mouseleave', () => {
+          if (!floatingCreateWoBtn.hidden) scheduleHide();
+        });
+        floatingCreateWoBtn.addEventListener('focusin', () => clearTimeout(hideTimer));
+        floatingCreateWoBtn.addEventListener('focusout', () => {
+          if (!floatingCreateWoBtn.hidden) scheduleHide();
+        });
+        window.addEventListener('scroll', () => updateFloatingBtn(true), { passive: true });
+        updateFloatingBtn(false);
+      }
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>
