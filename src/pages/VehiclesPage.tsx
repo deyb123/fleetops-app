@@ -6,6 +6,7 @@ import {
   Plus,
   Search,
   Trash2,
+  Truck,
   Upload,
   X,
 } from 'lucide-react';
@@ -585,7 +586,7 @@ export const VehiclesPage: React.FC = () => {
                         Fuel / Year
                       </span>
                       <span className="font-medium text-dark-navy">
-                        {v.fuelType || 'Diesel'} · {v.year || 2024}
+                        Diesel · 2024
                       </span>
                     </div>
                     <div>
