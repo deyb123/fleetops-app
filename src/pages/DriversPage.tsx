@@ -323,20 +323,17 @@ export const DriversPage: React.FC = () => {
                   src={d.avatarUrl}
                   alt={d.name}
                   fallbackText={d.initials}
-                  className="w-14 h-14 rounded-full object-cover border border-border-strong flex-shrink-0"
-                  fallbackClassName="w-14 h-14 rounded-full bg-dark-navy text-on-dark-navy text-headline-md border border-border-strong flex-shrink-0"
+                  className="w-16 h-16 rounded-lg object-cover border border-border flex-shrink-0"
+                  fallbackClassName="w-16 h-16 rounded-lg bg-obsidian text-amber-bright text-lg font-bold flex-shrink-0"
                 />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h4 className="font-headline text-headline-md text-dark-navy truncate">
-                      {d.name}
-                    </h4>
-                    <span className="font-mono text-[11px] text-on-surface-variant">{d.id}</span>
-                  </div>
-                  <p className="font-mono text-[12px] text-on-surface-variant">
-                    LTO: {d.licenseNumber} · {d.restrictions}
+                  <h4 className="font-headline text-headline-md text-dark-navy truncate">
+                    {d.name}
+                  </h4>
+                  <p className="font-mono text-[12px] text-on-surface-variant mt-0.5">
+                    {d.licenseNumber}
                   </p>
-                  <p className="font-body text-[12px] text-on-surface-variant mt-0.5">{d.address}</p>
+                  <p className="font-mono text-[12px] text-on-surface-variant mt-0.5">{d.phone}</p>
                 </div>
               </div>
               <span
@@ -354,51 +351,48 @@ export const DriversPage: React.FC = () => {
 
             <div className="grid grid-cols-3 gap-gutter-md p-gutter-md rounded bg-background border border-border text-[12px]">
               <div>
-                <span className="text-on-surface-variant block">Assigned Unit</span>
+                <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block mb-1">
+                  Assigned Unit
+                </span>
                 <span className="font-mono font-semibold text-dark-navy">{d.assignedUnit}</span>
               </div>
               <div>
-                <span className="text-on-surface-variant block">License Expiry</span>
+                <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block mb-1">
+                  Restriction
+                </span>
+                <span className="font-medium text-dark-navy">{d.restrictions}</span>
+              </div>
+              <div>
+                <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block mb-1">
+                  License Expiry
+                </span>
                 <span
                   className={`font-mono font-semibold ${
-                    d.expirySoon ? 'text-danger' : 'text-dark-navy'
+                    d.expirySoon ? 'text-warning' : 'text-dark-navy'
                   }`}
                 >
                   {d.expiryDate}
                 </span>
               </div>
-              <div className="text-right">
-                <span className="text-on-surface-variant block">Safety Score</span>
-                <span className="font-mono font-semibold text-accent-green inline-flex items-center gap-1">
-                  <Award className="w-3.5 h-3.5" />
-                  {d.safetyRating}
-                </span>
-              </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-gutter-sm border-t border-border">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-on-surface-variant">
-                <Phone className="w-3.5 h-3.5" />
-                {d.phone}
-              </span>
-              <div className="flex items-center gap-gutter-sm">
-                {d.expirySoon && (
-                  <button
-                    type="button"
-                    onClick={() => handleSendReminder(d.name)}
-                    className="px-gutter-sm py-1.5 rounded bg-warning-container text-on-warning-container font-label text-label-md hover:opacity-90"
-                  >
-                    Remind
-                  </button>
-                )}
+            <div className="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+              {d.expirySoon && (
                 <button
                   type="button"
-                  onClick={() => setSelectedDriver(d)}
-                  className="px-gutter-md py-1.5 rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy"
+                  onClick={() => handleSendReminder(d.name)}
+                  className="px-gutter-sm py-1.5 rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-on-surface-variant"
                 >
-                  Manage
+                  Remind
                 </button>
-              </div>
+              )}
+              <button
+                type="button"
+                onClick={() => setSelectedDriver(d)}
+                className="px-gutter-md py-1.5 rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy"
+              >
+                Manage
+              </button>
             </div>
           </article>
         ))}
