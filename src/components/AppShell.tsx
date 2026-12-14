@@ -3,6 +3,7 @@ import {
   Activity,
   AlertTriangle,
   Bell,
+  MoreVertical,
   Car,
   ChevronDown,
   FileSpreadsheet,
@@ -324,14 +325,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             ) : (
               <div className="flex items-center justify-between gap-2 px-gutter-sm">
                 <div className="min-w-0">
-                  <p className="font-label text-label-sm text-surface truncate">
+                  <p className="font-label text-label-sm font-semibold text-amber-bright truncate">
                     {currentUser.name}
                   </p>
-                  <p className="font-body text-[11px] text-border-strong truncate">
-                    {currentUser.roleTitle} · FleetCore PH
+                  <p className="font-body text-[11px] text-surface/80 truncate">
+                    {currentUser.role}
                   </p>
                 </div>
-                <span className="w-2 h-2 rounded-full bg-accent-green flex-shrink-0" title="Online" />
               </div>
             )}
           </div>
@@ -475,28 +475,21 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
             {/* User Account Dropdown */}
             <div ref={accountRef} className="relative">
+              <div className="h-5 w-px bg-border hidden sm:block mr-1" />
               <button
                 type="button"
                 onClick={() => setAccountOpen((p) => !p)}
                 aria-expanded={accountOpen}
-                className="flex items-center gap-gutter-sm pl-1 pr-2 py-1 rounded border border-border bg-surface hover:bg-surface-subtle transition-colors"
+                className="flex items-center gap-1.5 p-1 rounded-full hover:bg-surface-subtle transition-colors"
               >
                 <ImageWithFallback
                   src={currentUser.avatarUrl}
                   alt={currentUser.name}
                   fallbackText={currentUser.initials}
-                  className="w-7 h-7 rounded-full object-cover flex-shrink-0"
-                  fallbackClassName="w-7 h-7 rounded-full bg-dark-navy text-on-dark-navy text-[11px]"
+                  className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+                  fallbackClassName="w-8 h-8 rounded-full bg-dark-navy text-on-dark-navy text-[11px]"
                 />
-                <div className="hidden sm:block text-left leading-tight">
-                  <p className="font-title text-[13px] font-semibold text-dark-navy">
-                    {currentUser.name}
-                  </p>
-                  <p className="font-body text-[11px] text-on-surface-variant">
-                    {currentUser.roleTitle}
-                  </p>
-                </div>
-                <ChevronDown className="w-3.5 h-3.5 text-on-surface-variant" />
+                <MoreVertical className="w-4 h-4 text-on-surface-variant" />
               </button>
 
               {accountOpen && (
