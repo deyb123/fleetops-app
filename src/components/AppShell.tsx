@@ -474,8 +474,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </div>
 
             {/* User Account Dropdown */}
-            <div ref={accountRef} className="relative">
-              <div className="h-5 w-px bg-border hidden sm:block self-center mx-1" />
+            <div ref={accountRef} className="relative flex items-center gap-2">
+              <div className="h-5 w-px bg-border hidden sm:block" />
               <button
                 type="button"
                 onClick={() => setAccountOpen((p) => !p)}
