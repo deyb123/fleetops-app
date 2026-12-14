@@ -220,9 +220,9 @@ export const VehiclesPage: React.FC = () => {
       {/* Header Row */}
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
         <div>
-          <h2 className="font-headline text-headline-lg text-dark-navy">Fleet Registry</h2>
+          <h2 className="font-headline text-headline-lg text-dark-navy">Vehicle Registry</h2>
           <p className="font-body text-body-md text-on-surface-variant mt-gutter-xs">
-            Manage Golden Choice trucks, closed vans, plate numbers, assigned drivers, and LTO OR/CR expirations.
+            Manage fleet units, registration expirations, driver assignments, and operational status.
           </p>
         </div>
         <button
@@ -491,38 +491,60 @@ export const VehiclesPage: React.FC = () => {
                 </div>
 
                 <div className="p-gutter-lg space-y-gutter-md">
-                  <div className="flex items-center justify-between gap-gutter-sm">
-                    <div className="flex items-center gap-gutter-sm min-w-0">
-                      <ImageWithFallback
-                        src={v.driverAvatar}
-                        alt={v.driverName}
-                        fallbackText={v.driverInitials}
-                        className="w-8 h-8 rounded-full object-cover border border-border flex-shrink-0"
-                        fallbackClassName="w-8 h-8 rounded-full text-[11px] bg-primary-container text-dark-navy"
-                      />
-                      <div className="min-w-0">
-                        <p className="font-title text-title-sm text-dark-navy truncate">
-                          {v.driverName}
-                        </p>
-                        <p className="font-body text-[12px] text-on-surface-variant truncate">
-                          {v.type}
-                        </p>
-                      </div>
+                  <div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="font-headline text-base font-bold text-dark-navy truncate">
+                        {v.model}
+                      </p>
+                      <span className="font-mono text-xs text-on-surface-variant flex-shrink-0">
+                        {v.plateNumber}
+                      </span>
                     </div>
-                    <span className="font-mono text-[12px] text-on-surface-variant tabular-nums">
-                      {v.odometer.toLocaleString()} km
-                    </span>
+                    <p className="font-body text-xs text-on-surface-variant truncate mt-0.5">
+                      {v.type}
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-border text-[12px]">
+                  <div className="grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-md pt-gutter-sm border-t border-border text-[12px]">
                     <div>
-                      <span className="text-on-surface-variant block">Location</span>
-                      <span className="font-medium text-dark-navy truncate block">{v.corridor}</span>
+                      <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block mb-1">
+                        Assigned Driver
+                      </span>
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <ImageWithFallback
+                          src={v.driverAvatar}
+                          alt={v.driverName}
+                          fallbackText={v.driverInitials}
+                          className="w-5 h-5 rounded-full object-cover border border-border flex-shrink-0"
+                          fallbackClassName="w-5 h-5 rounded-full text-[9px] bg-primary-container text-dark-navy"
+                        />
+                        <span className="font-medium text-dark-navy truncate">
+                          {v.driverName || 'Unassigned'}
+                        </span>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <span className="text-on-surface-variant block">Fuel Tank</span>
-                      <span className="font-mono font-semibold text-dark-navy tabular-nums">
-                        {v.fuelLevel}%
+                    <div>
+                      <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block mb-1">
+                        Reg. Expiry
+                      </span>
+                      <span className="font-mono font-medium text-dark-navy">
+                        {v.orcrExpiry || '2027-04-18'}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block mb-1">
+                        Fuel / Year
+                      </span>
+                      <span className="font-medium text-dark-navy">
+                        {v.fuelType || 'Diesel'} · {v.year || 2024}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant block mb-1">
+                        Odometer
+                      </span>
+                      <span className="font-mono font-medium text-dark-navy tabular-nums">
+                        {v.odometer.toLocaleString()} km
                       </span>
                     </div>
                   </div>
@@ -539,13 +561,21 @@ export const VehiclesPage: React.FC = () => {
                     <Eye className="w-3.5 h-3.5" />
                     <span>Details</span>
                   </button>
-                  {v.status !== 'Available' && (
+                  {v.status === 'Available' ? (
+                    <button
+                      type="button"
+                      onClick={() => handleQuickStatus(v, 'Maintenance')}
+                      className="px-2.5 py-1.5 rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy"
+                    >
+                      Set Maintenance
+                    </button>
+                  ) : (
                     <button
                       type="button"
                       onClick={() => handleQuickStatus(v, 'Available')}
-                      className="px-2.5 py-1.5 rounded bg-success-container text-on-success-container hover:opacity-90 font-label text-label-md"
+                      className="px-2.5 py-1.5 rounded border border-border-strong bg-surface hover:bg-surface-subtle font-label text-label-md text-dark-navy"
                     >
-                      Mark Available
+                      Set Available
                     </button>
                   )}
                 </div>
