@@ -103,11 +103,11 @@ export const GpsMonitoringPage: React.FC = () => {
           prev.map((u) =>
             u.unitNumber === unitNumber
               ? {
-                  ...u,
-                  signal: u.signal === 'Offline' ? 'Parked' : u.signal,
-                  speedKmh: u.signal === 'Offline' ? 0 : u.speedKmh,
-                  lastPing: 'Just now',
-                }
+                ...u,
+                signal: u.signal === 'Offline' ? 'Parked' : u.signal,
+                speedKmh: u.signal === 'Offline' ? 0 : u.speedKmh,
+                lastPing: 'Just now',
+              }
               : u
           )
         );
@@ -249,18 +249,18 @@ export const GpsMonitoringPage: React.FC = () => {
               unit.unitNumber === 'FL-021'
                 ? Truck
                 : unit.unitNumber === 'FL-033'
-                ? Navigation
-                : unit.unitNumber === 'FL-008'
-                ? AlertTriangle
-                : Anchor;
+                  ? Navigation
+                  : unit.unitNumber === 'FL-008'
+                    ? AlertTriangle
+                    : Anchor;
             const bgClass =
               unit.signal === 'Moving' && unit.unitNumber === 'FL-021'
                 ? 'bg-forest text-ivory'
                 : unit.signal === 'Offline'
-                ? 'bg-terracotta text-ivory'
-                : unit.unitNumber === 'FL-014'
-                ? 'bg-amber text-obsidian'
-                : 'bg-obsidian text-ivory';
+                  ? 'bg-terracotta text-ivory'
+                  : unit.unitNumber === 'FL-014'
+                    ? 'bg-amber text-obsidian'
+                    : 'bg-obsidian text-ivory';
 
             return (
               <button
@@ -272,9 +272,8 @@ export const GpsMonitoringPage: React.FC = () => {
                 }}
                 title={`${unit.unitNumber} · ${unit.location}`}
                 style={{ left: `${unit.pinLeftPct}%`, top: `${unit.pinTopPct}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full ${bgClass} border-2 border-ivory shadow-lg flex items-center justify-center transition-all ${
-                  active ? 'scale-110 ring-2 ring-ivory/80 opacity-100' : 'opacity-55 hover:opacity-100'
-                }`}
+                className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full ${bgClass} border-2 border-ivory shadow-lg flex items-center justify-center transition-all ${active ? 'scale-110 ring-2 ring-ivory/80 opacity-100' : 'opacity-55 hover:opacity-100'
+                  }`}
               >
                 <IconComp className="w-4 h-4" />
               </button>
@@ -378,17 +377,22 @@ export const GpsMonitoringPage: React.FC = () => {
                 Philippines · Mindanao Corridor Map
               </h3>
               <p className="text-xs text-ink-muted">
-                Interactive OpenStreetMap · Drag to pan, scroll to zoom, click pins for telemetry
+                Live geofence zones: Davao Depot · GenSan Port · CDO Macabalan
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setExpandedOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-border bg-ivory text-ink text-xs font-semibold hover:bg-stone transition-colors"
-            >
-              <Maximize2 className="w-3.5 h-3.5 text-ink-muted" />
-              <span>Expand</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                Live Feed
+              </span>
+              <button
+                type="button"
+                onClick={() => setExpandedOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-border bg-ivory text-ink text-xs font-semibold hover:bg-stone transition-colors"
+              >
+                <Maximize2 className="w-3.5 h-3.5 text-ink-muted" />
+                <span>Expand</span>
+              </button>
+            </div>
           </div>
 
           {/* Multi-Unit Track Filter Chips */}
@@ -402,11 +406,10 @@ export const GpsMonitoringPage: React.FC = () => {
                     key={u.unitNumber}
                     type="button"
                     onClick={() => toggleUnitTrack(u.unitNumber)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border transition-colors ${
-                      active
-                        ? 'bg-obsidian text-ivory border-obsidian font-semibold'
-                        : 'bg-ivory text-ink border-stone-border hover:bg-stone'
-                    }`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border transition-colors ${active
+                      ? 'bg-obsidian text-ivory border-obsidian font-semibold'
+                      : 'bg-ivory text-ink border-stone-border hover:bg-stone'
+                      }`}
                   >
                     <span
                       className="w-2 h-2 rounded-full"
@@ -429,13 +432,44 @@ export const GpsMonitoringPage: React.FC = () => {
             </span>
           </div>
 
-          <MindanaoLeafletMap
-            gpsUnits={gpsUnits}
-            trips={trips}
-            selectedUnits={selectedUnits}
-            onSelectUnit={toggleUnitTrack}
-            className="w-full h-[440px]"
-          />
+          <div className="relative w-full h-[440px]">
+            <MindanaoLeafletMap
+              gpsUnits={gpsUnits}
+              trips={trips}
+              selectedUnits={selectedUnits}
+              onSelectUnit={toggleUnitTrack}
+              className="w-full h-full"
+            />
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[400] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="pointer-events-auto rounded-lg bg-ivory/95 backdrop-blur-sm border border-stone-border px-3 py-2 shadow-sm">
+                <p className="font-mono text-[10px] font-semibold text-ink-muted">
+                  7.0731° N, 125.6128° E
+                </p>
+                <p className="font-headline text-xs font-bold text-ink mt-0.5">
+                  Davao City Main Depot
+                </p>
+                <p className="text-[11px] text-ink-muted mt-0.5">18 units parked · 4 loading</p>
+              </div>
+              <div className="pointer-events-auto rounded-lg bg-ivory/95 backdrop-blur-sm border border-stone-border px-3 py-2 shadow-sm">
+                <p className="font-mono text-[10px] font-semibold text-emerald-700">
+                  6.4974° N, 124.8470° E
+                </p>
+                <p className="font-headline text-xs font-bold text-ink mt-0.5">
+                  Digos–GenSan Corridor
+                </p>
+                <p className="text-[11px] text-ink-muted mt-0.5">FL-021 moving at 64 km/h</p>
+              </div>
+              <div className="pointer-events-auto rounded-lg bg-ivory/95 backdrop-blur-sm border border-stone-border px-3 py-2 shadow-sm">
+                <p className="font-mono text-[10px] font-semibold text-amber-700">
+                  8.4542° N, 124.6319° E
+                </p>
+                <p className="font-headline text-xs font-bold text-ink mt-0.5">
+                  CDO Macabalan Port
+                </p>
+                <p className="text-[11px] text-ink-muted mt-0.5">FL-014 unloading bay 3</p>
+              </div>
+            </div>
+          </div>
 
           <div className="px-5 py-3 border-t border-stone-border flex items-center justify-between text-xs text-ink-muted bg-stone/60">
             <span>Refresh interval: 15 seconds</span>
@@ -571,9 +605,8 @@ export const GpsMonitoringPage: React.FC = () => {
               {gpsUnits.map((unit) => (
                 <tr key={unit.unitNumber} className="hover:bg-stone/50">
                   <td
-                    className={`px-5 py-3 font-mono text-xs tabular-nums ${
-                      unit.signal === 'Offline' ? 'text-terracotta' : 'text-ink'
-                    }`}
+                    className={`px-5 py-3 font-mono text-xs tabular-nums ${unit.signal === 'Offline' ? 'text-terracotta' : 'text-ink'
+                      }`}
                   >
                     {unit.unitNumber} · {unit.plateNumber}
                   </td>
@@ -584,13 +617,12 @@ export const GpsMonitoringPage: React.FC = () => {
                   </td>
                   <td className="px-4 py-3">
                     <span
-                      className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                        unit.signal === 'Moving'
-                          ? 'bg-forest-tint text-forest'
-                          : unit.signal === 'Offline'
+                      className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${unit.signal === 'Moving'
+                        ? 'bg-forest-tint text-forest'
+                        : unit.signal === 'Offline'
                           ? 'bg-terracotta-tint text-terracotta'
                           : 'bg-amber-tint text-ink'
-                      }`}
+                        }`}
                     >
                       {unit.signal}
                     </span>
@@ -599,11 +631,10 @@ export const GpsMonitoringPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => confirmPingUnit(unit.unitNumber)}
-                      className={`px-3 py-1 rounded border text-xs font-medium ${
-                        unit.signal === 'Offline'
-                          ? 'border-terracotta text-terracotta bg-ivory hover:bg-terracotta-tint'
-                          : 'border-stone-border bg-ivory hover:bg-stone text-ink'
-                      }`}
+                      className={`px-3 py-1 rounded border text-xs font-medium ${unit.signal === 'Offline'
+                        ? 'border-terracotta text-terracotta bg-ivory hover:bg-terracotta-tint'
+                        : 'border-stone-border bg-ivory hover:bg-stone text-ink'
+                        }`}
                     >
                       {unit.signal === 'Offline' ? 'Reconnect' : 'Ping'}
                     </button>
@@ -682,11 +713,10 @@ export const GpsMonitoringPage: React.FC = () => {
                       return (
                         <label
                           key={unit.unitNumber}
-                          className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
-                            checked
-                              ? 'bg-ivory border-obsidian shadow-xs'
-                              : 'bg-ivory/60 border-stone-border hover:bg-ivory'
-                          }`}
+                          className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${checked
+                            ? 'bg-ivory border-obsidian shadow-xs'
+                            : 'bg-ivory/60 border-stone-border hover:bg-ivory'
+                            }`}
                         >
                           <input
                             type="checkbox"
