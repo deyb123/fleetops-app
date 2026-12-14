@@ -1,11 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
   <defs>
-    <linearGradient id="gcGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f3d078"/>
-      <stop offset="50%" stop-color="#d49b35"/>
-      <stop offset="100%" stop-color="#9e6b16"/>
+    <linearGradient id="gcGold" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#C87A19" />
+      <stop offset="35%" stop-color="#F5C451" />
+      <stop offset="65%" stop-color="#D99B26" />
+      <stop offset="100%" stop-color="#A8610E" />
+    </linearGradient>
+    <linearGradient id="gcSwoosh" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#B86B14" />
+      <stop offset="50%" stop-color="#F5C451" />
+      <stop offset="100%" stop-color="#D99B26" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#gcGold)"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff" letter-spacing="-1">GC</text>
+  <!-- Tilted Gold Oval -->
+  <ellipse cx="64" cy="46" rx="42" ry="34" transform="rotate(-14 64 46)" fill="url(#gcGold)" stroke="#7A4406" stroke-width="1.5" />
+  <!-- Bold White Italic GC -->
+  <text x="63" y="59" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="42" letter-spacing="-2" fill="#FFFFFF" stroke="#7A4406" stroke-width="1.5">GC</text>
+  <!-- Bottom Swoosh -->
+  <path d="M12 92 C36 74, 82 88, 108 54 C96 82, 54 96, 12 92 Z" fill="url(#gcSwoosh)" stroke="#7A4406" stroke-width="1" />
 </svg>
