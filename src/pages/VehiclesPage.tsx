@@ -78,7 +78,7 @@ export const VehiclesPage: React.FC = () => {
     setEditOdometer(String(v.odometer));
     setEditCorridor(v.corridor);
     setEditPhoto(v.imageUrl);
-    setIsEditingDrawer(true);
+    setIsEditingDrawer(false);
   };
 
   const filteredVehicles = useMemo(() => {
@@ -244,7 +244,7 @@ export const VehiclesPage: React.FC = () => {
                 Register New Vehicle
               </h3>
               <p className="font-body text-body-sm text-on-surface-variant">
-                Add a new unit to the active fleet dispatch pool.
+                Enter unit details, registration expiry, driver assignment, and upload a vehicle photo.
               </p>
             </div>
             <button
@@ -257,49 +257,66 @@ export const VehiclesPage: React.FC = () => {
           </div>
 
           <form onSubmit={handleRegisterVehicle} className="space-y-gutter-lg">
+            {/* Top Vehicle Photo Banner */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-lg border border-border bg-background/70 p-4">
+              <div className="w-28 h-20 rounded-md border border-border bg-surface flex flex-col items-center justify-center text-on-surface-variant overflow-hidden flex-shrink-0">
+                {photoPreview ? (
+                  <img src={photoPreview} alt="Vehicle preview" className="w-full h-full object-cover" />
+                ) : (
+                  <>
+                    <Truck className="w-5 h-5 mb-1 opacity-60" />
+                    <span className="text-[11px] font-medium">No Photo</span>
+                  </>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <p className="font-label text-sm font-semibold text-dark-navy">Vehicle Photo</p>
+                <p className="text-xs text-on-surface-variant">
+                  Upload a clear side or front-quarter photo of the unit (JPG, PNG, or WEBP).
+                </p>
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border-strong bg-surface text-xs font-semibold text-dark-navy hover:bg-surface-subtle cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{photoPreview ? 'Change Photo' : 'Upload Photo'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handlePhotoUpload(e, setPhotoPreview)}
+                    className="sr-only"
+                  />
+                </label>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
               <div>
                 <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Unit Number
+                  Unit Number <span className="text-danger">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={unitNumber}
                   onChange={(e) => setUnitNumber(e.target.value)}
-                  placeholder="e.g. FL-038"
+                  placeholder="e.g. FL-032"
                   className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none font-mono"
                 />
               </div>
               <div>
                 <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Plate Number
+                  Plate Number <span className="text-danger">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={plateNumber}
                   onChange={(e) => setPlateNumber(e.target.value)}
-                  placeholder="e.g. NHA 2904"
+                  placeholder="e.g. NGA 9042"
                   className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none font-mono"
                 />
               </div>
               <div>
                 <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Vehicle Model &amp; Year
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={model}
-                  onChange={(e) => setModel(e.target.value)}
-                  placeholder="e.g. 2024 Isuzu Elf NLR"
-                  className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Body Type
+                  Vehicle Type <span className="text-danger">*</span>
                 </label>
                 <select
                   value={type}
@@ -313,6 +330,33 @@ export const VehiclesPage: React.FC = () => {
                   <option>Utility Van</option>
                 </select>
               </div>
+
+              <div>
+                <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                  Make &amp; Model <span className="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={model}
+                  onChange={(e) => setModel(e.target.value)}
+                  placeholder="e.g. Isuzu Elf NLR77"
+                  className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                  Model Year
+                </label>
+                <input
+                  type="number"
+                  min={1990}
+                  max={2030}
+                  defaultValue={2024}
+                  placeholder="e.g. 2024"
+                  className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm font-mono focus:border-primary focus:outline-none"
+                />
+              </div>
               <div>
                 <label className="block font-label text-label-md text-on-surface-variant mb-1">
                   Assigned Driver
@@ -322,6 +366,7 @@ export const VehiclesPage: React.FC = () => {
                   onChange={(e) => setDriverName(e.target.value)}
                   className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none"
                 >
+                  <option value="">Unassigned</option>
                   {drivers.map((d) => (
                     <option key={d.id} value={d.name}>
                       {d.name} ({d.id})
@@ -329,18 +374,14 @@ export const VehiclesPage: React.FC = () => {
                   ))}
                 </select>
               </div>
+
               <div>
                 <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Initial Status
+                  Fuel Type
                 </label>
-                <select
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value as VehicleStatus)}
-                  className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none"
-                >
-                  <option value="Available">Available</option>
-                  <option value="In Use">In Use</option>
-                  <option value="Maintenance">Maintenance</option>
+                <select className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none">
+                  <option value="Diesel">Diesel</option>
+                  <option value="Gasoline">Gasoline</option>
                 </select>
               </div>
               <div>
@@ -352,40 +393,58 @@ export const VehiclesPage: React.FC = () => {
                   min={0}
                   value={odometer}
                   onChange={(e) => setOdometer(e.target.value)}
+                  placeholder="e.g. 42500"
                   className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm font-mono focus:border-primary focus:outline-none"
                 />
               </div>
               <div>
                 <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Assigned Hub / Corridor
+                  Registration Expiry <span className="text-danger">*</span>
+                </label>
+                <input
+                  type="date"
+                  required
+                  defaultValue="2027-04-18"
+                  className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm font-mono focus:border-primary focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                  Operational Status
+                </label>
+                <select
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value as VehicleStatus)}
+                  className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none"
+                >
+                  <option value="Available">Available</option>
+                  <option value="In Use">In Use</option>
+                  <option value="Maintenance">Maintenance</option>
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                  Notes / Remarks
                 </label>
                 <input
                   type="text"
                   value={corridor}
                   onChange={(e) => setCorridor(e.target.value)}
+                  placeholder="Optional chassis, GPS tracker ID, or insurance notes..."
                   className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm focus:border-primary focus:outline-none"
                 />
               </div>
-              <div>
-                <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Vehicle Photo (optional)
-                </label>
-                <label className="flex items-center gap-2 w-full rounded border border-dashed border-border-strong bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface-variant hover:bg-surface-subtle cursor-pointer">
-                  <Upload className="w-4 h-4" />
-                  <span className="truncate">
-                    {photoPreview ? 'Photo selected (replace)' : 'Upload unit photo'}
-                  </span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => handlePhotoUpload(e, setPhotoPreview)}
-                    className="sr-only"
-                  />
-                </label>
-              </div>
             </div>
 
-            <div className="flex items-center justify-between pt-gutter-md border-t border-border">
+            <div className="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-border">
+              <button
+                type="button"
+                onClick={() => setFormOpen(false)}
+                className="px-gutter-lg py-gutter-sm rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-lg"
+              >
+                Cancel
+              </button>
               <button
                 type="button"
                 disabled={!isDirty}
@@ -394,21 +453,12 @@ export const VehiclesPage: React.FC = () => {
               >
                 Reset
               </button>
-              <div className="flex items-center gap-gutter-md">
-                <button
-                  type="button"
-                  onClick={() => setFormOpen(false)}
-                  className="px-gutter-lg py-gutter-sm rounded border border-border-strong bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-lg"
-                >
-                  Cancel
-                </button>
                 <button
                   type="submit"
                   className="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg"
                 >
                   Save Vehicle
                 </button>
-              </div>
             </div>
           </form>
         </section>
@@ -474,13 +524,12 @@ export const VehiclesPage: React.FC = () => {
                       {v.unitNumber} · {v.plateNumber}
                     </span>
                     <span
-                      className={`px-2.5 py-0.5 rounded-full font-label text-label-sm ${
-                        v.status === 'Available'
-                          ? 'bg-success-container text-on-success-container'
-                          : v.status === 'In Use'
+                      className={`px-2.5 py-0.5 rounded-full font-label text-label-sm ${v.status === 'Available'
+                        ? 'bg-success-container text-on-success-container'
+                        : v.status === 'In Use'
                           ? 'bg-warning-container text-on-warning-container'
                           : 'bg-danger-container text-on-danger-container'
-                      }`}
+                        }`}
                     >
                       {v.status}
                     </span>
