@@ -783,19 +783,43 @@ export const VehiclesPage: React.FC = () => {
                 </>
               ) : (
                 <form onSubmit={handleSaveDrawerEdit} className="space-y-gutter-md">
-                  <div>
-                    <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                      Model
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={editModel}
-                      onChange={(e) => setEditModel(e.target.value)}
-                      className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm"
-                    />
+                  <div className="flex items-center justify-between py-2 border-b border-border">
+                    <span className="font-label text-xs font-medium text-on-surface-variant">
+                      Unit Photo
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-border-strong bg-surface text-xs font-medium text-dark-navy cursor-pointer hover:bg-surface-subtle">
+                        <Upload className="w-3 h-3" />
+                        <span>Change Photo</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => handlePhotoUpload(e, setEditPhoto)}
+                          className="sr-only"
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setEditPhoto('')}
+                        className="px-2.5 py-1 rounded border border-danger/40 text-xs font-medium text-danger hover:bg-danger-container"
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
+
                   <div className="grid grid-cols-2 gap-gutter-md">
+                    <div>
+                      <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                        Unit Number
+                      </label>
+                      <input
+                        type="text"
+                        readOnly
+                        value={selectedVehicle.unitNumber}
+                        className="w-full rounded border border-border bg-background/60 px-gutter-md py-gutter-sm text-body-sm font-mono text-on-surface-variant"
+                      />
+                    </div>
                     <div>
                       <label className="block font-label text-label-md text-on-surface-variant mb-1">
                         Plate Number
@@ -808,25 +832,40 @@ export const VehiclesPage: React.FC = () => {
                         className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm font-mono"
                       />
                     </div>
-                    <div>
-                      <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                        Status
-                      </label>
-                      <select
-                        value={editStatus}
-                        onChange={(e) => setEditStatus(e.target.value as VehicleStatus)}
-                        className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm"
-                      >
-                        <option value="Available">Available</option>
-                        <option value="In Use">In Use</option>
-                        <option value="Maintenance">Maintenance</option>
-                      </select>
-                    </div>
                   </div>
+
+                  <div>
+                    <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                      Make &amp; Model
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={editModel}
+                      onChange={(e) => setEditModel(e.target.value)}
+                      className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm"
+                    />
+                  </div>
+
                   <div className="grid grid-cols-2 gap-gutter-md">
                     <div>
                       <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                        Driver
+                        Vehicle Type
+                      </label>
+                      <select
+                        defaultValue={selectedVehicle.type}
+                        className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm"
+                      >
+                        <option>6-Wheeler Closed Van</option>
+                        <option>6-Wheeler Wing Van</option>
+                        <option>10-Wheeler Wing Van</option>
+                        <option>4-Wheeler Dropside</option>
+                        <option>Utility Van</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                        Assigned Driver
                       </label>
                       <select
                         value={editDriver}
@@ -840,6 +879,99 @@ export const VehiclesPage: React.FC = () => {
                         ))}
                       </select>
                     </div>
+                  </div>
+
+                  {(() => {
+                    const drv = drivers.find((d) => d.name === editDriver);
+                    if (!drv) return null;
+                    return (
+                      <div className="rounded-lg border border-border bg-background/70 p-3 space-y-2.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <ImageWithFallback
+                              src={drv.avatarUrl}
+                              alt={drv.name}
+                              fallbackText={drv.initials}
+                              className="w-9 h-9 rounded-full object-cover border border-border flex-shrink-0"
+                              fallbackClassName="w-9 h-9 rounded-full bg-primary-container text-dark-navy text-xs"
+                            />
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <p className="font-headline text-sm font-bold text-dark-navy truncate">
+                                  {drv.name}
+                                </p>
+                                <span className="px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container text-[10px] font-semibold">
+                                  {drv.status}
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-on-surface-variant truncate">
+                                Senior Fleet Driver · Mindanao Corridor
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedVehicle(null);
+                              navigate('drivers');
+                            }}
+                            className="text-xs font-medium text-dark-navy hover:underline flex-shrink-0"
+                          >
+                            View Roster
+                          </button>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border text-[11px]">
+                          <div>
+                            <span className="text-[10px] uppercase text-on-surface-variant block">
+                              License No.
+                            </span>
+                            <span className="font-mono font-medium text-dark-navy">
+                              {drv.licenseNumber}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] uppercase text-on-surface-variant block">
+                              Restriction
+                            </span>
+                            <span className="font-medium text-dark-navy">Prof. 1, 2, 3</span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] uppercase text-on-surface-variant block">
+                              Contact
+                            </span>
+                            <span className="font-mono font-medium text-dark-navy">{drv.phone}</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  <div className="grid grid-cols-2 gap-gutter-md">
+                    <div>
+                      <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                        Fuel Type
+                      </label>
+                      <select
+                        defaultValue="Diesel"
+                        className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm"
+                      >
+                        <option value="Diesel">Diesel</option>
+                        <option value="Gasoline">Gasoline</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block font-label text-label-md text-on-surface-variant mb-1">
+                        Model Year
+                      </label>
+                      <input
+                        type="number"
+                        defaultValue={2024}
+                        className="w-full rounded border border-border bg-background px-gutter-md py-gutter-sm text-body-sm font-mono"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-gutter-md">
                     <div>
                       <label className="block font-label text-label-md text-on-surface-variant mb-1">
                         Odometer (km)
