@@ -105,10 +105,10 @@ export const DashboardPage: React.FC = () => {
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
         <div>
           <h2 className="font-headline text-headline-lg text-dark-navy">
-            Fleet Operations Overview
+            Good morning, Carlos Mendoza
           </h2>
           <p className="font-body text-body-md text-on-surface-variant mt-gutter-xs">
-            Real-time snapshot of Golden Choice Logistics units, active Luzon dispatches, and maintenance status.
+            Sunday, December 13, 2026 · Metro Manila &amp; Luzon Fleet Operations Summary
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm">
