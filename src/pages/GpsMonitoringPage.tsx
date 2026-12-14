@@ -27,7 +27,12 @@ export const GpsMonitoringPage: React.FC = () => {
   const { gpsUnits, setGpsUnits, trips, focusedUnit, setFocusedUnit, confirmAction, showToast, recordAudit } =
     useFleet();
 
-  const [selectedUnits, setSelectedUnits] = useState<string[]>(['FL-021']);
+  const [selectedUnits, setSelectedUnits] = useState<string[]>([
+    'FL-021',
+    'FL-014',
+    'FL-033',
+    'FL-008',
+  ]);
   const [expandedOpen, setExpandedOpen] = useState(false);
   const [geofenceOpen, setGeofenceOpen] = useState(false);
   const [syncText, setSyncText] = useState('Dec 13, 2026 · 01:38:06 PM');
