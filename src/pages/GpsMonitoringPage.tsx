@@ -21,9 +21,10 @@ import {
 import { useFleet } from '../context/FleetContext';
 import { ASSETS } from '../data/seedData';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { MindanaoLeafletMap } from '../components/MindanaoLeafletMap';
 
 export const GpsMonitoringPage: React.FC = () => {
-  const { gpsUnits, setGpsUnits, focusedUnit, setFocusedUnit, confirmAction, showToast, recordAudit } =
+  const { gpsUnits, setGpsUnits, trips, focusedUnit, setFocusedUnit, confirmAction, showToast, recordAudit } =
     useFleet();
 
   const [selectedUnits, setSelectedUnits] = useState<string[]>(['FL-021']);
@@ -352,10 +353,10 @@ export const GpsMonitoringPage: React.FC = () => {
           <div className="px-5 py-3.5 border-b border-stone-border flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="font-headline text-base font-bold text-ink">
-                Luzon &amp; Metro Manila Corridor Map
+                Philippines · Mindanao Corridor Map
               </h3>
               <p className="text-xs text-ink-muted">
-                Drag canvas to pan · Click unit pins to poll telemetry
+                Interactive OpenStreetMap · Drag to pan, scroll to zoom, click pins for telemetry
               </p>
             </div>
             <button
@@ -406,7 +407,13 @@ export const GpsMonitoringPage: React.FC = () => {
             </span>
           </div>
 
-          {renderMapSurface('inline', 'h-[440px]')}
+          <MindanaoLeafletMap
+            gpsUnits={gpsUnits}
+            trips={trips}
+            selectedUnits={selectedUnits}
+            onSelectUnit={toggleUnitTrack}
+            className="w-full h-[440px]"
+          />
 
           <div className="px-5 py-3 border-t border-stone-border flex items-center justify-between text-xs text-ink-muted bg-stone/60">
             <span>Refresh interval: 15 seconds</span>
@@ -624,7 +631,15 @@ export const GpsMonitoringPage: React.FC = () => {
             </header>
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-8">{renderMapSurface('expanded', 'h-[500px]')}</div>
+              <div className="lg:col-span-8">
+                <MindanaoLeafletMap
+                  gpsUnits={gpsUnits}
+                  trips={trips}
+                  selectedUnits={selectedUnits}
+                  onSelectUnit={toggleUnitTrack}
+                  className="w-full h-[500px]"
+                />
+              </div>
               <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-stone-border p-4 bg-stone/40 flex flex-col justify-between gap-4">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
