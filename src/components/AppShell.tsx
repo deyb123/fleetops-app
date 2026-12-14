@@ -475,12 +475,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
             {/* User Account Dropdown */}
             <div ref={accountRef} className="relative">
-              <div className="h-5 w-px bg-border hidden sm:block mr-1" />
+              <div className="h-5 w-px bg-border hidden sm:block self-center mx-1" />
               <button
                 type="button"
                 onClick={() => setAccountOpen((p) => !p)}
                 aria-expanded={accountOpen}
-                className="flex items-center gap-1.5 p-1 rounded-full hover:bg-surface-subtle transition-colors"
+                className="flex items-center gap-1.5 p-1 rounded-full hover:bg-surface-subtle focus:outline-none transition-colors self-center"
               >
                 <ImageWithFallback
                   src={currentUser.avatarUrl}
