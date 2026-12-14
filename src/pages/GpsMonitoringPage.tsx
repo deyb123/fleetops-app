@@ -27,15 +27,32 @@ export const GpsMonitoringPage: React.FC = () => {
   const { gpsUnits, setGpsUnits, trips, focusedUnit, setFocusedUnit, confirmAction, showToast, recordAudit } =
     useFleet();
 
-  const [selectedUnits, setSelectedUnits] = useState<string[]>([
-    'FL-021',
-    'FL-014',
-    'FL-033',
-    'FL-008',
-  ]);
+  const [selectedUnits, setSelectedUnits] = useState<string[]>(['FL-021']);
   const [expandedOpen, setExpandedOpen] = useState(false);
   const [geofenceOpen, setGeofenceOpen] = useState(false);
-  const [syncText, setSyncText] = useState('Dec 13, 2026 · 01:38:06 PM');
+  const formatSyncNow = () => {
+    const d = new Date();
+    const datePart = d.toLocaleDateString('en-US', {
+      month: 'short',
+      day: '2-digit',
+      year: 'numeric',
+    });
+    const timePart = d.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    return `${datePart} · ${timePart}`;
+  };
+
+  const [syncText, setSyncText] = useState(formatSyncNow);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSyncText(formatSyncNow());
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Inline and Expanded Pan/Zoom states
   const [inlinePan, setInlinePan] = useState({ x: 0, y: 0, zoom: 1 });
