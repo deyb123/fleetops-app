@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Check, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, Lock, UserCog } from 'lucide-react';
 import { useFleet } from '../context/FleetContext';
 import { ASSETS } from '../data/seedData';
 import { UserRole } from '../types/fleet';
@@ -21,13 +21,15 @@ function formatPhMobile(val: string): string {
 export const SignUpPage: React.FC = () => {
   const { registerStaffUser, navigate, showToast } = useFleet();
 
-  const [fullName, setFullName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('+63 917 ');
-  const [role, setRole] = useState<UserRole>('Dispatcher');
+  const [role, setRole] = useState<UserRole | ''>('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
+  const [showConfirmPass, setShowConfirmPass] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
 
   const rules = useMemo(
@@ -45,8 +47,16 @@ export const SignUpPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!firstName.trim() || !lastName.trim()) {
+      showToast('warning', 'Missing Name', 'Enter both your first name and last name.');
+      return;
+    }
+    if (!role) {
+      showToast('warning', 'Select Department', 'Please select your department or operational role.');
+      return;
+    }
     if (passedCount < 3) {
-      showToast('warning', 'Weak Password', 'Satisfy at least 3 password security rules.');
+      showToast('warning', 'Weak Password', 'Satisfy at least 3 password security rules (8+ chars, uppercase, number, symbol).');
       return;
     }
     if (!passwordsMatch) {
@@ -54,7 +64,7 @@ export const SignUpPage: React.FC = () => {
       return;
     }
     if (!agreeTerms) {
-      showToast('warning', 'Accept Governance Terms', 'Please accept the fleet data policy.');
+      showToast('warning', 'Accept Security Policies', 'Please confirm your details and agree to company fleet data security policies.');
       return;
     }
 
@@ -65,7 +75,7 @@ export const SignUpPage: React.FC = () => {
     };
 
     registerStaffUser({
-      name: fullName,
+      name: `${firstName.trim()} ${lastName.trim()}`,
       email,
       phone,
       role,
@@ -75,15 +85,15 @@ export const SignUpPage: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-canvas-stone text-ink">
-      {/* Left 6 Cols: Obsidian Hero + Governance Cards */}
-      <section className="lg:w-6/12 relative bg-obsidian text-ivory flex flex-col justify-between p-8 sm:p-12 overflow-hidden min-h-[320px] lg:min-h-screen">
+      {/* Left 7 Cols: Obsidian Hero */}
+      <section className="lg:w-7/12 relative bg-obsidian text-ivory flex flex-col justify-between p-8 sm:p-12 overflow-hidden min-h-[340px] lg:min-h-screen">
         <ImageWithFallback
           src={ASSETS.heroTruck}
-          alt="Golden Choice fleet operations"
-          fallbackText="GOLDEN CHOICE"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
+          alt="Golden Choice commercial logistics fleet"
+          fallbackText="GOLDEN CHOICE FLEET"
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/45" />
 
         <div className="relative z-10 flex items-center gap-3">
           <ImageWithFallback
@@ -94,238 +104,252 @@ export const SignUpPage: React.FC = () => {
             fallbackClassName="h-10 w-10 rounded bg-amber text-obsidian text-title-md"
           />
           <div>
-            <p className="font-headline font-bold italic text-lg uppercase text-amber-bright leading-none">
+            <p className="font-headline font-bold italic text-lg tracking-tight uppercase text-amber-bright leading-none">
               Golden Choice
             </p>
-            <p className="text-xs text-border-strong mt-1">FleetCore PH Staff Onboarding</p>
+            <p className="text-[11px] uppercase tracking-wider text-border-strong mt-1">
+              Saver&apos;s Trade and General Merchandise Corporation
+            </p>
           </div>
         </div>
 
-        <div className="relative z-10 max-w-lg my-6 lg:my-0 space-y-6">
-          <h1 className="font-headline text-3xl sm:text-4xl font-bold leading-tight text-ivory">
-            Provision Your Operations Credential.
-          </h1>
-          <div className="space-y-3">
-            {[
-              {
-                title: 'Role-Based Access Control',
-                desc: 'Scoped permissions for Admins, Dispatchers, and Auditors.',
-              },
-              {
-                title: 'Real-Time Corridor Telemetry',
-                desc: 'Direct visibility into Valenzuela, Clark, Laguna, and Batangas runs.',
-              },
-              {
-                title: 'Immutable Audit Trail',
-                desc: 'Every trip dispatch, fuel verification, and POD is signed and logged.',
-              },
-            ].map((card) => (
-              <div
-                key={card.title}
-                className="p-3.5 rounded-lg bg-obsidian/80 border border-charcoal-border flex items-start gap-3"
-              >
-                <ShieldCheck className="w-5 h-5 text-amber-bright flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-title text-title-sm text-ivory">{card.title}</p>
-                  <p className="text-xs text-border-strong mt-0.5">{card.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <p className="relative z-10 text-xs text-border-strong">
-          Saver&apos;s Trade &amp; General Merchandise Corporation · Valenzuela City
-        </p>
-      </section>
-
-      {/* Right 6 Cols: Staff Registration Form */}
-      <section className="lg:w-6/12 flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-lg bg-surface border border-border rounded-lg shadow-sm p-8 space-y-5">
+        <div className="relative z-10 max-w-xl my-8 lg:my-0 space-y-6">
           <div>
-            <h2 className="font-headline text-2xl font-bold text-dark-navy">
-              Create Staff Account
-            </h2>
-            <p className="font-body text-body-sm text-on-surface-variant mt-1">
-              Register an authorized operations account for FleetCore PH.
+            <h1 className="font-headline text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.15] text-ivory">
+              Join your fleet operations team.
+            </h1>
+            <p className="font-body text-sm sm:text-base text-border-strong mt-4 leading-relaxed">
+              Create your staff account to log fuel transactions, manage deliveries, update trip schedules, and monitor vehicle readiness.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Bianca Villanueva"
-                  className="w-full rounded border border-border bg-background px-3 py-2 text-body-sm focus:border-primary focus:outline-none"
-                />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="rounded-lg bg-white/5 border border-white/10 p-4 backdrop-blur-sm">
+              <div className="flex items-center gap-2 text-ivory font-medium text-sm">
+                <Lock className="w-4 h-4 text-amber-bright shrink-0" />
+                <span>Enforced Password Security</span>
               </div>
-              <div>
-                <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Corporate Email
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@goldenchoice.ph"
-                  className="w-full rounded border border-border bg-background px-3 py-2 text-body-sm focus:border-primary focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Philippine Mobile
-                </label>
-                <input
-                  type="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(formatPhMobile(e.target.value))}
-                  className="w-full rounded border border-border bg-background px-3 py-2 text-body-sm font-mono focus:border-primary focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Department Role
-                </label>
-                <select
-                  value={role}
-                  onChange={(e) => setRole(e.target.value as UserRole)}
-                  className="w-full rounded border border-border bg-background px-3 py-2 text-body-sm focus:border-primary focus:outline-none"
-                >
-                  <option value="Dispatcher">Dispatcher</option>
-                  <option value="Admin">Operations Admin</option>
-                  <option value="Viewer">Audit Viewer</option>
-                </select>
-              </div>
+              <p className="text-xs text-border-strong mt-1.5 leading-relaxed">
+                Strong credential rules protect company fleet and financial records.
+              </p>
             </div>
+            <div className="rounded-lg bg-white/5 border border-white/10 p-4 backdrop-blur-sm">
+              <div className="flex items-center gap-2 text-ivory font-medium text-sm">
+                <UserCog className="w-4 h-4 text-amber-bright shrink-0" />
+                <span>Department-Scoped Access</span>
+              </div>
+              <p className="text-xs text-border-strong mt-1.5 leading-relaxed">
+                Accounts are provisioned with Staff permissions under Admin oversight.
+              </p>
+            </div>
+          </div>
+        </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    type={showPass ? 'text' : 'password'}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Min. 8 chars"
-                    className="w-full rounded border border-border bg-background pl-3 pr-9 py-2 text-body-sm focus:border-primary focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPass((p) => !p)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant"
+        <div className="relative z-10 pt-4">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-border-strong/80">
+            FLEETCORE PH · ENTERPRISE FLEET MANAGEMENT SYSTEM
+          </p>
+        </div>
+      </section>
+
+      {/* Right 5 Cols: Sign Up Card */}
+      <section className="lg:w-5/12 flex items-center justify-center p-6 sm:p-12">
+        <div className="w-full max-w-md space-y-6">
+          <div>
+            <h2 className="font-headline text-2xl sm:text-3xl font-bold text-dark-navy">
+              Create your account
+            </h2>
+            <p className="font-body text-body-sm text-on-surface-variant mt-1.5">
+              Fill in your details below to register for FleetCore PH.
+            </p>
+          </div>
+
+          <div className="bg-surface border border-border rounded-xl shadow-sm p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    htmlFor="signup-first-name"
+                    className="block font-label text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5"
                   >
-                    {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
+                    First Name <span className="text-error">*</span>
+                  </label>
+                  <input
+                    id="signup-first-name"
+                    type="text"
+                    required
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="Juan"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-border bg-background text-body-sm focus:border-obsidian focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="signup-last-name"
+                    className="block font-label text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5"
+                  >
+                    Last Name <span className="text-error">*</span>
+                  </label>
+                  <input
+                    id="signup-last-name"
+                    type="text"
+                    required
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    placeholder="Dela Cruz"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-border bg-background text-body-sm focus:border-obsidian focus:outline-none"
+                  />
                 </div>
               </div>
-              <div>
-                <label className="block font-label text-label-md text-on-surface-variant mb-1">
-                  Confirm Password
-                </label>
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  required
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Re-enter password"
-                  className="w-full rounded border border-border bg-background px-3 py-2 text-body-sm focus:border-primary focus:outline-none"
-                />
-              </div>
-            </div>
 
-            {/* 4-Rule Password Strength Meter */}
-            <div className="p-3 rounded bg-background border border-border space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-on-surface-variant">Password Strength</span>
-                <span className="font-mono font-semibold text-dark-navy">
-                  {passedCount}/4 rules
-                </span>
-              </div>
-              <div className="grid grid-cols-4 gap-1.5">
-                {[1, 2, 3, 4].map((step) => (
-                  <div
-                    key={step}
-                    className={`h-1.5 rounded-full transition-colors ${
-                      passedCount >= step
-                        ? passedCount >= 3
-                          ? 'bg-accent-green'
-                          : 'bg-warning'
-                        : 'bg-surface-subtle'
-                    }`}
-                  />
-                ))}
-              </div>
-              <div className="grid grid-cols-2 gap-1 text-[11px] pt-1">
-                {[
-                  { ok: rules.length, label: '8+ characters' },
-                  { ok: rules.upper, label: 'Uppercase letter' },
-                  { ok: rules.number, label: 'Numeric digit' },
-                  { ok: rules.symbol, label: 'Special symbol' },
-                ].map((r) => (
-                  <span
-                    key={r.label}
-                    className={`inline-flex items-center gap-1 ${
-                      r.ok ? 'text-accent-green font-medium' : 'text-on-surface-variant'
-                    }`}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    htmlFor="signup-email"
+                    className="block font-label text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5"
                   >
-                    <Check className="w-3 h-3" />
-                    {r.label}
-                  </span>
-                ))}
+                    Work Email <span className="text-error">*</span>
+                  </label>
+                  <input
+                    id="signup-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="juan.delacruz@fleetcore.ph"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-border bg-background text-body-sm focus:border-obsidian focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="signup-phone"
+                    className="block font-label text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5"
+                  >
+                    Contact Number <span className="text-error">*</span>
+                  </label>
+                  <input
+                    id="signup-phone"
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(formatPhMobile(e.target.value))}
+                    placeholder="+63 917 555 0142"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-border bg-background text-body-sm focus:border-obsidian focus:outline-none"
+                  />
+                </div>
               </div>
-              {confirmPassword && (
-                <p
-                  className={`text-[11px] font-medium ${
-                    passwordsMatch ? 'text-accent-green' : 'text-danger'
-                  }`}
+
+              <div>
+                <label
+                  htmlFor="signup-role"
+                  className="block font-label text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5"
                 >
-                  {passwordsMatch ? 'Passwords match' : 'Passwords do not match yet'}
-                </p>
-              )}
+                  Department / Operational Role <span className="text-error">*</span>
+                </label>
+                <select
+                  id="signup-role"
+                  required
+                  value={role}
+                  onChange={(e) => setRole(e.target.value as UserRole | '')}
+                  className="w-full px-3.5 py-2.5 rounded-md border border-border bg-background text-body-sm focus:border-obsidian focus:outline-none"
+                >
+                  <option value="" disabled>
+                    Select department...
+                  </option>
+                  <option value="Dispatcher">Dispatch &amp; Fleet Operations</option>
+                  <option value="Admin">Fleet Administration</option>
+                  <option value="Viewer">Finance &amp; Audit</option>
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    htmlFor="signup-password"
+                    className="block font-label text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5"
+                  >
+                    Password <span className="text-error">*</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="signup-password"
+                      type={showPass ? 'text' : 'password'}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Create password"
+                      className="w-full pl-3.5 pr-9 py-2.5 rounded-md border border-border bg-background text-body-sm focus:border-obsidian focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPass((p) => !p)}
+                      aria-label={showPass ? 'Hide password' : 'Show password'}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-dark-navy"
+                    >
+                      {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="signup-confirm-password"
+                    className="block font-label text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5"
+                  >
+                    Confirm Password <span className="text-error">*</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="signup-confirm-password"
+                      type={showConfirmPass ? 'text' : 'password'}
+                      required
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="Re-enter password"
+                      className="w-full pl-3.5 pr-9 py-2.5 rounded-md border border-border bg-background text-body-sm focus:border-obsidian focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPass((p) => !p)}
+                      aria-label={showConfirmPass ? 'Hide password' : 'Show password'}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-dark-navy"
+                    >
+                      {showConfirmPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <label className="flex items-start gap-2.5 text-xs text-on-surface-variant cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  checked={agreeTerms}
+                  onChange={(e) => setAgreeTerms(e.target.checked)}
+                  className="mt-0.5 rounded border-border text-obsidian focus:ring-obsidian"
+                />
+                <span>
+                  I confirm my details are accurate and agree to company fleet data security policies.
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-md bg-obsidian text-ivory hover:bg-obsidian/90 font-label text-sm font-semibold transition-colors"
+              >
+                Create Account
+              </button>
+            </form>
+
+            <div className="mt-5 pt-4 border-t border-border text-center text-xs text-on-surface-variant">
+              <span>Already have an account? </span>
+              <button
+                type="button"
+                onClick={() => navigate('login')}
+                className="font-medium text-dark-navy underline hover:text-primary"
+              >
+                Sign in
+              </button>
             </div>
-
-            <label className="flex items-start gap-2 text-body-sm text-on-surface-variant cursor-pointer">
-              <input
-                type="checkbox"
-                checked={agreeTerms}
-                onChange={(e) => setAgreeTerms(e.target.checked)}
-                className="mt-1 rounded border-border text-primary focus:ring-primary"
-              />
-              <span>
-                I acknowledge Golden Choice Logistics Corp. fleet telemetry and audit compliance guidelines.
-              </span>
-            </label>
-
-            <button
-              type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded bg-primary text-on-primary hover:bg-dark-navy font-label text-label-lg transition-colors"
-            >
-              <span>Create Account &amp; Enter Portal</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </form>
-
-          <div className="pt-4 border-t border-border flex items-center justify-between text-body-sm">
-            <span className="text-on-surface-variant">Already registered?</span>
-            <button
-              type="button"
-              onClick={() => navigate('login')}
-              className="font-label text-label-lg text-primary hover:underline"
-            >
-              Sign In Instead →
-            </button>
           </div>
         </div>
       </section>
