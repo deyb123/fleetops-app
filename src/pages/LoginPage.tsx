@@ -178,17 +178,17 @@ export const LoginPage: React.FC = () => {
                 Sign In
               </button>
             </form>
-          </div>
 
-          <div className="text-center text-body-sm text-on-surface-variant">
-            <span>Need a staff account? </span>
-            <button
-              type="button"
-              onClick={() => navigate('signup')}
-              className="font-medium text-dark-navy underline hover:text-primary"
-            >
-              Create an account
-            </button>
+            <div className="mt-5 pt-4 border-t border-border text-center text-xs text-on-surface-variant">
+              <span>Need a staff account? </span>
+              <button
+                type="button"
+                onClick={() => navigate('signup')}
+                className="font-medium text-dark-navy underline hover:text-primary"
+              >
+                Create an account
+              </button>
+            </div>
           </div>
         </div>
       </section>
