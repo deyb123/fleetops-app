@@ -78,7 +78,7 @@ export const VehiclesPage: React.FC = () => {
     setEditOdometer(String(v.odometer));
     setEditCorridor(v.corridor);
     setEditPhoto(v.imageUrl);
-    setIsEditingDrawer(false);
+    setIsEditingDrawer(true);
   };
 
   const filteredVehicles = useMemo(() => {
