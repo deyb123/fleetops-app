@@ -522,7 +522,7 @@ export const VehiclesPage: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-dark-navy/75 via-transparent to-transparent" />
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                     <span className="px-2.5 py-0.5 rounded bg-dark-navy/90 text-on-dark-navy font-mono text-[12px] font-semibold">
-                      {v.unitNumber} · {v.plateNumber}
+                      {v.unitNumber}
                     </span>
                     <span
                       className={`px-2.5 py-0.5 rounded-full font-label text-label-sm ${v.status === 'Available'
@@ -535,9 +535,6 @@ export const VehiclesPage: React.FC = () => {
                       {v.status}
                     </span>
                   </div>
-                  <p className="absolute bottom-3 left-3 right-3 text-surface font-title text-title-sm truncate">
-                    {v.model}
-                  </p>
                 </div>
 
                 <div className="p-gutter-lg space-y-gutter-md">
